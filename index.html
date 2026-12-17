@@ -108,12 +108,6 @@
 
     .vivid-card {
       box-shadow: 0 10px 26px -14px rgba(56, 189, 248, 0.3) !important;
-      background: linear-gradient(145deg, var(--bg-card-top), var(--bg-card-bot));
-      border: 1px solid var(--border-card);
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.25s ease;
-    }
-    .vivid-card:hover {
-      border-color: rgba(192, 132, 252, 0.72);
     }
     .vivid-card:focus,
     .vivid-card:active {
@@ -122,8 +116,6 @@
 
     .banner-vivid {
       box-shadow: 0 12px 30px -12px rgba(99, 102, 241, 0.55) !important;
-      background: linear-gradient(125deg, #1b2a6b 0%, #111b47 48%, #2a1854 100%);
-      border: 1px solid rgba(129, 140, 248, 0.45);
     }
     .banner-vivid:focus,
     .banner-vivid:active {
@@ -225,6 +217,14 @@
       background: linear-gradient(90deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
       color: #060b1e !important;
     }
+    .vivid-card {
+      background: linear-gradient(145deg, var(--bg-card-top), var(--bg-card-bot));
+      border: 1px solid var(--border-card);
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.25s ease;
+    }
+    .vivid-card:hover {
+      border-color: rgba(192, 132, 252, 0.72);
+    }
 
     .nav-pill-btn {
       display: inline-flex;
@@ -294,7 +294,10 @@
       justify-content: center;
       overflow: hidden;
     }
-
+    .banner-vivid {
+      background: linear-gradient(125deg, #1b2a6b 0%, #111b47 48%, #2a1854 100%);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+    }
     html.light-theme .banner-vivid {
       background: linear-gradient(125deg, #e0e7ff 0%, #f1f5f9 52%, #fae8ff 100%);
       border-color: rgba(99, 102, 241, 0.3);
@@ -312,6 +315,15 @@
     @keyframes fastSmoothMarquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
+    }
+
+    /* Scrollable chat box inside new page */
+    .chat-scroll-box {
+      height: 360px;
+      max-height: 55dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y !important;
     }
   </style>
 </head>
@@ -459,14 +471,14 @@
         <div id="bannerDefaultContent" class="flex min-h-[156px] flex-col justify-between p-4 sm:min-h-[195px] sm:p-6">
           <div>
             <h2 id="bannerTitleText" class="text-lg font-black text-white sm:text-2xl">
-              မြန်ဆန်စိတ်ချရသော Diamond &amp; UC
+              မြန်ဆန်စိတ်ချရသော Diamond & UC
             </h2>
             <p id="bannerSubText" class="mt-1 text-xs font-semibold text-sky-200/90">
               24/7 INSTANT RECHARGE
             </p>
           </div>
           <div id="bannerBonusBadge" class="mt-3 w-fit rounded-full border border-amber-300/35 bg-black/30 px-3 py-1 text-[10px] font-bold text-amber-200">
-            ⚡ INSTANT WALLET &amp; DIRECT TOP-UP
+            ⚡ INSTANT WALLET & DIRECT TOP-UP
           </div>
         </div>
       </section>
@@ -645,152 +657,65 @@
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: WALLET TOP-UP (Screenshot 12489 Style) -->
-    <section id="view-topup" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-3.5 px-3.5 pt-4 pb-12">
-      <div class="flex items-center justify-between gap-2">
+    <!-- FULL SCREEN PAGE: WALLET TOP-UP (MMK ONLY, WAVE + KBZPay 09779877940 Thet Tun Zaw, METHOD BELOW AMOUNT, NO NOTE / NO CURRENT WALLET / NO REF) -->
+    <section id="view-topup" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
+      <div class="flex items-center justify-between">
         <button type="button" class="step-back-btn nav-pill-btn">
-          <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+          <i data-lucide="x" class="h-3.5 w-3.5"></i>
           <span class="lbl-back">Back</span>
         </button>
-        <h2 id="topupPageTitle" class="text-base font-extrabold text-white">ငွေဖြည့်မည်</h2>
-        <button id="openTopupHistoryFromTopupBtn" type="button" class="nav-pill-btn">
-          <i data-lucide="history" class="h-3.5 w-3.5"></i>
-          <span id="lblTopupHistoryPill">မှတ်တမ်း</span>
-        </button>
+        <h2 id="topupPageTitle" class="text-base font-extrabold text-white">Wallet Top-Up</h2>
       </div>
 
-      <div class="vivid-card space-y-4 rounded-2xl p-4 sm:p-5">
-        <div class="flex items-center justify-between rounded-xl border border-sky-300/25 bg-[#070b1e] px-3.5 py-2.5 text-xs">
-          <span id="lblCurrentWallet" class="font-semibold text-slate-300">Current Wallet</span>
-          <span id="pageWalletBalance" class="text-sm font-black text-amber-300">0 Ks</span>
+      <div class="vivid-card space-y-4 rounded-2xl p-5 text-xs">
+        <div class="rounded-xl border border-sky-300/25 bg-[#070b1e] p-3.5">
+          <p id="lblCurrencyFixed" class="text-[11px] font-bold text-sky-300">ငွေကြေးအမျိုးအစား (Currency)</p>
+          <p class="mt-1 text-sm font-black text-white">မြန်မာကျပ် (MMK)</p>
         </div>
 
-        <!-- ငွေလွှဲအမျိုးအစားရွေးပါ -->
-        <div>
-          <label id="lblCurrencySelect" class="mb-1.5 block text-xs font-bold text-white">ငွေလွှဲအမျိုးအစားရွေးပါ</label>
-          <select id="topupCurrencySelect" class="w-full rounded-xl border border-indigo-400/35 px-3.5 py-2.5 text-xs font-bold">
-            <option value="MMK">မြန်မာကျပ် 🇲🇲</option>
-            <option value="THB">ထိုင်းဘတ် 🇹🇭</option>
-          </select>
-        </div>
-
-        <!-- ငွေလွှဲနံပါတ် / အကောင့် ကတ်များ -->
         <div class="space-y-2.5">
-          <p id="lblPaymentAccounts" class="text-xs font-bold text-white">ငွေလွှဲနံပါတ်</p>
+          <p id="lblTransferAccounts" class="font-bold text-sky-300">ငွေလွှဲနံပါတ်များ</p>
 
-          <!-- WavePay Card -->
-          <div class="rounded-2xl border border-indigo-400/25 bg-[#070b1e] p-3.5">
-            <div class="flex items-center justify-between gap-2.5">
-              <div class="flex items-center gap-3">
-                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-slate-950 font-black text-xs shadow">
-                  WAVE
-                </div>
-                <div>
-                  <p id="wavePhoneText" class="select-all font-mono text-sm font-black text-white">09441571113</p>
-                  <p id="waveHolderText" class="text-xs font-semibold text-sky-300">Thant Sin Htay Naing</p>
-                </div>
-              </div>
-              <button type="button" data-copy-val="09441571113" class="copy-acc-btn rounded-xl bg-blue-600 px-3.5 py-1.5 text-xs font-extrabold text-white hover:bg-blue-500">
-                Copy
-              </button>
+          <div class="flex items-center justify-between gap-2 rounded-xl border border-amber-300/30 bg-[#070b1e] p-3.5">
+            <div>
+              <span class="inline-block rounded-md bg-amber-400/20 px-2 py-0.5 text-[10px] font-black text-amber-300">WavePay</span>
+              <p class="mt-1 font-mono text-sm font-black text-white">09779877940</p>
+              <p class="text-[11px] font-semibold text-amber-200">Thet Tun Zaw</p>
             </div>
-            <button type="button" data-qr-method="WavePay" class="open-qr-btn mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-400/25 bg-[#101836] py-2 text-xs font-bold text-sky-200 hover:bg-indigo-900/50">
-              <i data-lucide="qr-code" class="h-4 w-4"></i>
-              <span class="lbl-qr-view">QR ကြည့်ရန်</span>
+            <button type="button" data-copy-phone="09779877940" class="copy-phone-btn rounded-xl border border-amber-300/40 bg-amber-400/15 px-3.5 py-2 text-xs font-extrabold text-amber-200 hover:bg-amber-400/25">
+              Copy
             </button>
           </div>
 
-          <!-- KBZPay Card -->
-          <div class="rounded-2xl border border-indigo-400/25 bg-[#070b1e] p-3.5">
-            <div class="flex items-center justify-between gap-2.5">
-              <div class="flex items-center gap-3">
-                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-700 text-white font-black text-[11px] leading-tight text-center shadow">
-                  KBZ<br/>Pay
-                </div>
-                <div>
-                  <p id="kpayPhoneText" class="select-all font-mono text-sm font-black text-white">09441571113</p>
-                  <p id="kpayHolderText" class="text-xs font-semibold text-sky-300">Thant Sin Htay Naing</p>
-                </div>
-              </div>
-              <button type="button" data-copy-val="09441571113" class="copy-acc-btn rounded-xl bg-blue-600 px-3.5 py-1.5 text-xs font-extrabold text-white hover:bg-blue-500">
-                Copy
-              </button>
+          <div class="flex items-center justify-between gap-2 rounded-xl border border-sky-300/30 bg-[#070b1e] p-3.5">
+            <div>
+              <span class="inline-block rounded-md bg-sky-400/20 px-2 py-0.5 text-[10px] font-black text-sky-300">KBZPay</span>
+              <p class="mt-1 font-mono text-sm font-black text-white">09779877940</p>
+              <p class="text-[11px] font-semibold text-sky-200">Thet Tun Zaw</p>
             </div>
-            <button type="button" data-qr-method="KBZPay" class="open-qr-btn mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-400/25 bg-[#101836] py-2 text-xs font-bold text-sky-200 hover:bg-indigo-900/50">
-              <i data-lucide="qr-code" class="h-4 w-4"></i>
-              <span class="lbl-qr-view">QR ကြည့်ရန်</span>
+            <button type="button" data-copy-phone="09779877940" class="copy-phone-btn rounded-xl border border-sky-300/40 bg-sky-400/15 px-3.5 py-2 text-xs font-extrabold text-sky-200 hover:bg-sky-400/25">
+              Copy
             </button>
-          </div>
-
-          <!-- Note Card -->
-          <div class="rounded-2xl border border-amber-300/30 bg-[#070b1e] p-3.5">
-            <div class="flex items-start justify-between gap-2.5">
-              <div class="flex items-start gap-3">
-                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-indigo-400/25 bg-[#101836] px-1 text-center text-[9px] font-bold leading-tight text-sky-200">
-                  သေချာဖတ်ပါ
-                </div>
-                <div>
-                  <p id="topupNoteTitle" class="text-xs font-black text-amber-300">Note !!!</p>
-                  <p id="topupNoteBody" class="mt-0.5 text-xs leading-relaxed text-slate-200">
-                    ငွေသွင်းတာဝင်ဖို့ ကြာချိန် ၃ နာရီအတွင်းပါ အဆင်ပြေမှထည့်ပါ Telegram မှာမဝင်သေးဘူးလား လာမမေးပါနဲ့ !!!
-                  </p>
-                </div>
-              </div>
-              <button type="button" data-copy-note="1" class="copy-acc-btn shrink-0 rounded-xl bg-blue-600 px-3.5 py-1.5 text-xs font-extrabold text-white hover:bg-blue-500">
-                Copy
-              </button>
-            </div>
           </div>
         </div>
 
-        <!-- QR Preview Box (Toggled by QR ကြည့်ရန်) -->
-        <div id="topupQrPreviewBox" class="hidden rounded-2xl border border-sky-300/40 bg-[#070b1e] p-4 text-center">
-          <div class="mb-2 flex items-center justify-between">
-            <span id="topupQrTitle" class="text-xs font-black text-sky-300">QR Code</span>
-            <button id="closeTopupQrBtn" type="button" class="text-xs font-bold text-rose-300 hover:underline">Close</button>
-          </div>
-          <img id="topupQrImg" src="" alt="Payment QR" class="mx-auto max-h-56 rounded-xl border border-indigo-400/25 object-contain" />
-          <p id="topupQrFallbackText" class="mt-2 text-xs text-slate-300"></p>
-        </div>
-
-        <!-- Top-Up Form -->
-        <form id="fullTopupForm" class="space-y-3 border-t border-indigo-400/20 pt-4">
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label id="lblPayMethod" class="mb-1 block text-xs font-semibold text-slate-300">Payment Method</label>
-              <select id="fullTopupMethod" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-xs">
-                <option value="KBZPay">KBZPay</option>
-                <option value="WavePay">WavePay</option>
-              </select>
-            </div>
-            <div>
-              <label id="lblTopupAmount" class="mb-1 block text-xs font-semibold text-slate-300">Amount (Min 5,000 Ks)</label>
-              <input id="fullTopupAmount" type="number" min="5000" step="100" required placeholder="5000" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-xs" />
-            </div>
-          </div>
-
-          <!-- Payment Screenshot (ငွေလွှဲ Id ပါတဲ့ပုံ) -->
+        <form id="fullTopupForm" class="space-y-3.5 border-t border-indigo-400/20 pt-3.5">
           <div>
-            <label id="lblScreenshotSection" class="mb-1.5 block text-xs font-bold text-white">
-              Payment Screenshot (ငွေလွှဲ Id ပါတဲ့ပုံ)
-            </label>
-            <input id="topupScreenshotFile" type="file" accept="image/*" class="hidden" />
-            <button id="pickScreenshotBtn" type="button" class="flex w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-sky-400/45 bg-[#070b1e] px-4 py-6 text-center hover:border-sky-300">
-              <i data-lucide="cloud-upload" class="h-8 w-8 text-blue-400"></i>
-              <span id="lblPickScreenshotText" class="mt-1.5 text-xs font-extrabold text-blue-400">ငွေလွှဲပုံထည့်ရန်နှိပ်ပါ</span>
-            </button>
-            <div id="topupScreenshotPreviewWrap" class="mt-2.5 hidden rounded-xl border border-indigo-400/25 bg-[#070b1e] p-2.5">
-              <div class="mb-1.5 flex items-center justify-between text-[11px]">
-                <span id="topupScreenshotFileName" class="truncate font-semibold text-sky-200"></span>
-                <button id="clearTopupScreenshotBtn" type="button" class="font-bold text-rose-300 hover:underline">Remove</button>
-              </div>
-              <img id="topupScreenshotPreviewImg" src="" alt="Screenshot preview" class="max-h-48 w-full rounded-lg object-contain" />
+            <label id="lblTransferType" class="mb-1.5 block text-xs font-bold text-slate-200">ငွေလွှဲအမျိုးအစား</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button id="pickWaveBtn" type="button" data-wallet-channel="WavePay" class="wallet-channel-btn rounded-xl border border-amber-300 bg-amber-400/20 py-2.5 text-xs font-black text-amber-200">
+                WavePay
+              </button>
+              <button id="pickKbzBtn" type="button" data-wallet-channel="KBZPay" class="wallet-channel-btn rounded-xl border border-indigo-400/30 bg-[#070b1e] py-2.5 text-xs font-bold text-slate-300">
+                KBZPay
+              </button>
             </div>
+            <input id="fullTopupChannel" type="hidden" value="WavePay" />
           </div>
 
           <div>
-            <label id="lblSlipRef" class="mb-1 block text-xs font-semibold text-slate-300">Slip Reference / Transaction ID</label>
-            <input id="fullTopupSlip" type="text" required placeholder="Last 6 digits or Transaction ID" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-xs" />
+            <label id="lblTopupAmount" class="mb-1 block text-xs font-bold text-slate-200">ငွေပမာဏ (MMK • Min 5,000 Ks)</label>
+            <input id="fullTopupAmount" type="number" min="5000" step="100" required placeholder="5000" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm" />
           </div>
 
           <button id="submitTopupBtn" type="submit" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black">
@@ -863,7 +788,7 @@
       <div id="giveawayHistoryBox" class="vivid-card space-y-2.5 rounded-2xl p-4 text-xs"></div>
     </section>
 
-    <!-- FULL SCREEN PAGE: SUPPORT -->
+    <!-- FULL SCREEN PAGE: SUPPORT (WITH SUPPORT DESCRIPTION AT THE VERY BOTTOM) -->
     <section id="view-support" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="step-back-btn nav-pill-btn">
@@ -874,15 +799,21 @@
       </div>
 
       <div class="vivid-card space-y-3 rounded-2xl p-4 text-xs">
-        <h3 id="lblOfficialChannels" class="font-black text-sky-300">Official Channels &amp; Admin Links</h3>
-        <div id="supportLinksGrid" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
-        <div id="supportFooterDesc" class="rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3.5 text-[11px] leading-relaxed text-slate-300"></div>
+        <h3 id="lblOfficialChannels" class="font-black text-sky-300">Official Channels & Admin Links</h3>
+        <div id="supportLinksGrid" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
+
+        <div id="supportBottomDescBox" class="mt-3 rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3.5 leading-relaxed text-slate-300">
+          <p id="supportDescTitle" class="font-bold text-amber-200">Support Desk Information</p>
+          <p id="supportDescBody" class="mt-1 text-[11px] text-slate-300/90">
+            Diamond/UC top-up၊ Wallet ငွေဖြည့်မှု သို့မဟုတ် Order အခြေအနေနှင့် ပတ်သက်၍ အကူအညီလိုအပ်ပါက အထက်ပါ Official Support Link များမှတစ်ဆင့် ဆက်သွယ်မေးမြန်းနိုင်ပါသည်။
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: ADMIN CHAT (FULL HEIGHT) -->
-    <section id="view-chat" class="mx-auto hidden h-[100dvh] w-full max-w-3xl flex-col px-3.5 pt-3 pb-3">
-      <div class="mb-2.5 flex shrink-0 items-center justify-between">
+    <!-- FULL SCREEN PAGE: ADMIN CHAT (SCROLLABLE INSIDE CHAT BOX) -->
+    <section id="view-chat" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
+      <div class="flex items-center justify-between">
         <button type="button" class="step-back-btn nav-pill-btn">
           <i data-lucide="x" class="h-3.5 w-3.5"></i>
           <span class="lbl-back">Back</span>
@@ -890,45 +821,50 @@
         <h2 id="adminChatPageTitle" class="text-base font-extrabold text-white">Admin Chat</h2>
       </div>
 
-      <div class="vivid-card flex min-h-0 flex-1 flex-col rounded-2xl p-3.5 text-xs">
-        <h3 id="lblDirectChat" class="mb-2 shrink-0 font-black text-amber-300">Direct Chat with Admin</h3>
-        <div id="supportChatBox" class="min-h-0 flex-1 space-y-2 overflow-y-auto rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3"></div>
-        <form id="supportChatForm" class="mt-3 flex shrink-0 gap-2">
+      <div class="vivid-card space-y-3 rounded-2xl p-4 text-xs">
+        <div class="flex items-center justify-between">
+          <h3 id="lblDirectChat" class="font-black text-amber-300">Direct Chat with Admin</h3>
+          <span id="lblChatScrollHint" class="text-[10px] text-slate-400">Scroll inside box</span>
+        </div>
+
+        <div id="supportChatBox" class="chat-scroll-box space-y-2.5 rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3.5"></div>
+
+        <form id="supportChatForm" class="flex gap-2">
           <input id="supportChatInput" type="text" placeholder="Admin ထံ စာပို့ရန်..." class="flex-1 rounded-xl border border-indigo-400/30 px-3 py-2 text-xs" />
           <button id="btnChatSend" type="submit" class="vivid-btn rounded-xl px-4 py-2 font-extrabold">Send</button>
         </form>
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: INBOX NOTI & SERVER MAINTENANCE (NEW / READ SPLIT) -->
+    <!-- FULL SCREEN PAGE: INBOX NOTI & SERVER MAINTENANCE (NEW vs READ AUTO-MOVE ON EXIT) -->
     <section id="view-noti" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="step-back-btn nav-pill-btn">
           <i data-lucide="x" class="h-3.5 w-3.5"></i>
           <span class="lbl-back">Back</span>
         </button>
-        <h2 id="notiPageTitle" class="text-base font-extrabold text-white">Inbox Noti &amp; Server Maintenance</h2>
+        <h2 id="notiPageTitle" class="text-base font-extrabold text-white">Inbox Noti & Server Maintenance</h2>
       </div>
 
       <div id="maintenanceStatusCard" class="rounded-2xl border border-amber-300/30 bg-amber-400/10 p-4 text-xs text-amber-200"></div>
 
-      <!-- NEW NOTIFICATIONS (Unread) -->
-      <div class="vivid-card space-y-2.5 rounded-2xl border-sky-400/35 p-4 text-xs">
-        <div class="flex items-center justify-between">
-          <h3 id="lblNotiNewSection" class="font-black text-sky-300">🔵 NEW (မဖတ်ရသေးသော Noti)</h3>
-          <span id="countNewAlerts" class="rounded-full bg-sky-400/20 px-2 py-0.5 text-[10px] font-bold text-sky-200">0</span>
-        </div>
-        <div id="notiNewList" class="space-y-2"></div>
+      <!-- NEW / READ TABS -->
+      <div class="grid grid-cols-2 gap-2 rounded-2xl border border-indigo-400/25 bg-[#070b1e] p-1.5 text-xs">
+        <button id="notiTabNewBtn" type="button" class="vivid-btn flex items-center justify-center gap-1.5 rounded-xl py-2 font-black">
+          <span id="lblNotiTabNew">New</span>
+          <span id="notiNewTabCount" class="rounded-full bg-black/25 px-2 py-0.5 text-[10px] font-black">0</span>
+        </button>
+        <button id="notiTabReadBtn" type="button" class="flex items-center justify-center gap-1.5 rounded-xl py-2 font-bold text-slate-300 hover:text-white">
+          <span id="lblNotiTabRead">Read</span>
+          <span id="notiReadTabCount" class="rounded-full bg-indigo-400/20 px-2 py-0.5 text-[10px] font-bold text-sky-200">0</span>
+        </button>
       </div>
 
-      <!-- READ NOTIFICATIONS (Read) -->
-      <div class="vivid-card space-y-2.5 rounded-2xl border-emerald-400/30 p-4 text-xs">
-        <div class="flex items-center justify-between">
-          <h3 id="lblNotiReadSection" class="font-black text-emerald-300">✅ READ (ဖတ်ပြီးသော Noti)</h3>
-          <span id="countReadAlerts" class="rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] font-bold text-emerald-200">0</span>
-        </div>
-        <div id="notiReadList" class="space-y-2"></div>
-      </div>
+      <!-- NEW LIST -->
+      <div id="notiNewPanel" class="vivid-card space-y-2.5 rounded-2xl p-4 text-xs"></div>
+
+      <!-- READ LIST -->
+      <div id="notiReadPanel" class="vivid-card hidden space-y-2.5 rounded-2xl p-4 text-xs"></div>
     </section>
 
     <!-- FULL SCREEN PAGE: ACCOUNT -->
@@ -1021,7 +957,7 @@
           <i data-lucide="x" class="h-3.5 w-3.5"></i>
           <span class="lbl-back">Back</span>
         </button>
-        <h2 id="rulesPageTitle" class="text-base font-extrabold text-white">Store Rules &amp; Info</h2>
+        <h2 id="rulesPageTitle" class="text-base font-extrabold text-white">Store Rules & Info</h2>
       </div>
 
       <div id="rulesContentBox" class="vivid-card space-y-2.5 rounded-2xl p-5 text-xs leading-relaxed text-slate-200"></div>
@@ -1045,7 +981,7 @@
             </span>
             <div>
               <p id="menuItemAccountTitle" class="font-bold text-white">Account</p>
-              <p id="menuItemAccountSub" class="text-[11px] text-slate-400">Name, Gmail, Password, UID &amp; Forgot password</p>
+              <p id="menuItemAccountSub" class="text-[11px] text-slate-400">Name, Gmail, Password, UID & Forgot password</p>
             </div>
           </div>
           <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
@@ -1130,7 +1066,7 @@
             </span>
             <div>
               <p id="menuItemSupportTitle" class="font-bold text-white">Support</p>
-              <p id="menuItemSupportSub" class="text-[11px] text-slate-400">Telegram Channel &amp; Admin Links</p>
+              <p id="menuItemSupportSub" class="text-[11px] text-slate-400">Telegram Channel & Admin Links</p>
             </div>
           </div>
           <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
@@ -1155,7 +1091,7 @@
               <i data-lucide="file-text" class="h-4 w-4"></i>
             </span>
             <div>
-              <p id="menuItemRulesTitle" class="font-bold text-white">Store Rules &amp; Info</p>
+              <p id="menuItemRulesTitle" class="font-bold text-white">Store Rules & Info</p>
               <p id="menuItemRulesSub" class="text-[11px] text-slate-400">ဝယ်ယူမှု စည်းမျဉ်းများ</p>
             </div>
           </div>
@@ -1212,26 +1148,22 @@
       appId: "REPLACE_WITH_APP_ID"
     };
 
+    const WALLET_PAY_PHONE = "09779877940";
+    const WALLET_PAY_HOLDER = "Thet Tun Zaw";
+
     const DEFAULT_IMAGES = {
       logoUrl: "",
       mlbbCardUrl: "",
       pubgCardUrl: "",
-      ffCardUrl: "",
-      waveQrUrl: "",
-      kpayQrUrl: ""
+      ffCardUrl: ""
     };
 
     const DEFAULT_CONTACTS = {
       tgChannel: "https://t.me/safezone_channel",
       tgAccount: "https://t.me/safezone_admin",
-      viberNumber: "09441571113",
+      viberNumber: "09779877940",
       fbPage: "https://facebook.com/safezonegaming",
-      tiktokLink: "https://tiktok.com/@safezonegaming",
-      waveNumber: "09441571113",
-      waveName: "Thant Sin Htay Naing",
-      kpayNumber: "09441571113",
-      kpayName: "Thant Sin Htay Naing",
-      topupNote: "ငွေသွင်းတာဝင်ဖို့ ကြာချိန် ၃ နာရီအတွင်းပါ အဆင်ပြေမှထည့်ပါ Telegram မှာမဝင်သေးဘူးလား လာမမေးပါနဲ့ !!!"
+      tiktokLink: "https://tiktok.com/@safezonegaming"
     };
 
     const CSV_PRICE_URL = "";
@@ -1312,19 +1244,11 @@
         selectedPkg: "Selected",
         nonePkg: "None",
         buyNow: "Buy Now",
-        topupTitle: "ငွေဖြည့်မည်",
-        topupHistoryPill: "မှတ်တမ်း",
-        currentWallet: "Current Wallet",
-        lblCurrencySelect: "ငွေလွှဲအမျိုးအစားရွေးပါ",
-        paymentAccounts: "ငွေလွှဲနံပါတ်",
-        qrViewLabel: "QR ကြည့်ရန်",
-        copyBtnLabel: "Copy",
-        copiedToast: "Copy ကူးပြီးပါပြီ။",
-        screenshotSection: "Payment Screenshot (ငွေလွှဲ Id ပါတဲ့ပုံ)",
-        pickScreenshotText: "ငွေလွှဲပုံထည့်ရန်နှိပ်ပါ",
-        payMethod: "Payment Method",
-        topupAmount: "Amount (Min 5,000 Ks)",
-        slipRef: "Slip Reference / Transaction ID",
+        topupTitle: "Wallet Top-Up",
+        lblCurrencyFixed: "ငွေကြေးအမျိုးအစား (Currency)",
+        lblTransferAccounts: "ငွေလွှဲနံပါတ်များ",
+        lblTransferType: "ငွေလွှဲအမျိုးအစား",
+        topupAmount: "ငွေပမာဏ (MMK • Min 5,000 Ks)",
         submitTopup: "Submit Top-Up",
         topupHistoryTitle: "Wallet Top-Up History",
         noTopupHistory: "ငွေဖြည့်ထားသော History မရှိသေးပါ။",
@@ -1342,18 +1266,19 @@
         noPastGiveaways: "ယခင် Giveaway မှတ်တမ်း မရှိသေးပါ။",
         supportTitle: "Support",
         officialChannels: "Official Channels & Admin Links",
-        supportFooterDesc: "Support & Help Info: Order ကြန့်ကြာမှု၊ ငွေဖြည့်ကိစ္စ သို့မဟုတ် အကောင့်အကူအညီ လိုအပ်ပါက အထက်ပါ Official Channel / Admin Link များ သို့မဟုတ် Admin Chat မှတစ်ဆင့် တိုက်ရိုက်ဆက်သွယ် မေးမြန်းနိုင်ပါသည်။",
+        supportDescTitle: "Support Desk Information",
+        supportDescBody: "Diamond/UC top-up၊ Wallet ငွေဖြည့်မှု သို့မဟုတ် Order အခြေအနေနှင့် ပတ်သက်၍ အကူအညီလိုအပ်ပါက အထက်ပါ Official Support Link များမှတစ်ဆင့် ဆက်သွယ်မေးမြန်းနိုင်ပါသည်။",
         adminChatTitle: "Admin Chat",
         directChat: "Direct Chat with Admin",
+        chatScrollHint: "ဘောင်ထဲတွင် အပေါ်/အောက် ဆွဲဖတ်နိုင်သည်",
         chatPlaceholder: "Admin ထံ စာပို့ရန်...",
         sendBtn: "Send",
         noMessages: "No messages yet.",
         notiTitle: "Inbox Noti & Server Maintenance",
-        lblNotiNewSection: "🔵 NEW (မဖတ်ရသေးသော Noti)",
-        lblNotiReadSection: "✅ READ (ဖတ်ပြီးသော Noti)",
-        emptyNewAlerts: "မဖတ်ရသေးသော Notification မရှိပါ။",
-        emptyReadAlerts: "ဖတ်ပြီးသား Notification မရှိသေးပါ။",
-        markReadBtn: "ဖတ်ပြီးပြီအဖြစ် မှတ်ရန်",
+        lblNotiTabNew: "New",
+        lblNotiTabRead: "Read",
+        emptyNewNoti: "ဖတ်ရန်ကျန်သော Notification / Server Maintenance အသစ် မရှိပါ။",
+        emptyReadNoti: "ဖတ်ပြီးသား Read Notification မရှိသေးပါ။",
         serviceOkTitle: "✅ Service Status",
         serviceOkDesc: "All services are running normally.",
         accountTitle: "Account",
@@ -1370,7 +1295,7 @@
         rulesList: [
           "• Player ID နှင့် Server / Zone ID ကို မှန်ကန်စွာ စစ်ဆေးပြီးမှ ဝယ်ယူပါ။",
           "• မှားယွင်းထည့်သွင်းသော ID များအတွက် ပြန်အမ်းရန် ခက်ခဲနိုင်ပါသည်။",
-          "• Wallet Top-Up ပြုလုပ်ရာတွင် Slip Reference / Transaction ID နှင့် Screenshot ကို မှန်ကန်စွာ ထည့်သွင်းပါ။",
+          "• Wallet Top-Up ပြုလုပ်ရာတွင် ငွေလွှဲအမျိုးအစားနှင့် ငွေပမာဏကို မှန်ကန်စွာ ဖြည့်သွင်းပါ။",
           "• ကြန့်ကြာမှု သို့မဟုတ် အကူအညီ လိုအပ်ပါက Support သို့မဟုတ် Admin Chat မှ ဆက်သွယ်နိုင်ပါသည်။"
         ],
         menuAccountTitle: "Account",
@@ -1440,18 +1365,10 @@
         nonePkg: "None",
         buyNow: "Buy Now",
         topupTitle: "Wallet Top-Up",
-        topupHistoryPill: "History",
-        currentWallet: "Current Wallet",
-        lblCurrencySelect: "Select Transfer Currency",
-        paymentAccounts: "Payment Accounts",
-        qrViewLabel: "View QR",
-        copyBtnLabel: "Copy",
-        copiedToast: "Copied to clipboard.",
-        screenshotSection: "Payment Screenshot (with Transfer ID)",
-        pickScreenshotText: "Tap to upload payment screenshot",
-        payMethod: "Payment Method",
-        topupAmount: "Amount (Min 5,000 Ks)",
-        slipRef: "Slip Reference / Transaction ID",
+        lblCurrencyFixed: "Currency",
+        lblTransferAccounts: "Transfer Numbers",
+        lblTransferType: "Transfer Type",
+        topupAmount: "Amount (MMK • Min 5,000 Ks)",
         submitTopup: "Submit Top-Up",
         topupHistoryTitle: "Wallet Top-Up History",
         noTopupHistory: "No wallet top-up history yet.",
@@ -1469,18 +1386,19 @@
         noPastGiveaways: "No past giveaways yet.",
         supportTitle: "Support",
         officialChannels: "Official Channels & Admin Links",
-        supportFooterDesc: "Support & Help Info: If you need assistance with orders, wallet top-ups, or account issues, reach out via the official channels/admin links above or use Admin Chat.",
+        supportDescTitle: "Support Desk Information",
+        supportDescBody: "For help with Diamond/UC top-ups, wallet transfers, or order status, please reach out through our official support channels listed above.",
         adminChatTitle: "Admin Chat",
         directChat: "Direct Chat with Admin",
+        chatScrollHint: "Scroll inside box",
         chatPlaceholder: "Send a message to Admin...",
         sendBtn: "Send",
         noMessages: "No messages yet.",
         notiTitle: "Inbox Noti & Server Maintenance",
-        lblNotiNewSection: "🔵 NEW (Unread Notifications)",
-        lblNotiReadSection: "✅ READ (Read Notifications)",
-        emptyNewAlerts: "No unread notifications.",
-        emptyReadAlerts: "No read notifications yet.",
-        markReadBtn: "Mark as Read",
+        lblNotiTabNew: "New",
+        lblNotiTabRead: "Read",
+        emptyNewNoti: "No unread notifications or server maintenance updates.",
+        emptyReadNoti: "No read notifications yet.",
         serviceOkTitle: "✅ Service Status",
         serviceOkDesc: "All services are running normally.",
         accountTitle: "Account",
@@ -1497,7 +1415,7 @@
         rulesList: [
           "• Double-check your Player ID and Server / Zone ID before placing an order.",
           "• Orders sent to an incorrect ID may not be refundable.",
-          "• Enter the exact Slip Reference / Transaction ID and screenshot when submitting a Wallet Top-Up.",
+          "• Select your transfer channel and enter a valid MMK amount for Wallet Top-Up.",
           "• Contact Support or Admin Chat if you need help."
         ],
         menuAccountTitle: "Account",
@@ -1538,7 +1456,21 @@
 
     const savedTheme = localStorage.getItem("sz_theme") === "light" ? "light" : "dark";
     const savedLang = localStorage.getItem("sz_lang") === "en" ? "en" : "my";
-    const savedReadIds = JSON.parse(localStorage.getItem("sz_read_noti_ids") || "[]");
+
+    const READ_NOTI_KEY = "sz_read_noti_ids_v1";
+    function loadReadNotiIds() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(READ_NOTI_KEY) || "[]");
+        return new Set(Array.isArray(arr) ? arr.map(String) : []);
+      } catch {
+        return new Set();
+      }
+    }
+    function persistReadNotiIds(setObj) {
+      try {
+        localStorage.setItem(READ_NOTI_KEY, JSON.stringify(Array.from(setObj)));
+      } catch {}
+    }
 
     const state = {
       theme: savedTheme,
@@ -1560,24 +1492,10 @@
       orders: [],
       topups: [],
       chats: [],
-      alerts: [
-        {
-          id: "alert-maint-1",
-          title: "Server Maintenance Notice",
-          body: "MLBB & PUBG top-up servers are running smoothly. Scheduled maintenance will be announced here first.",
-          createdAt: Date.now() - 3600000
-        },
-        {
-          id: "alert-topup-1",
-          title: "Wallet Top-Up Reminder",
-          body: "Please attach your payment screenshot with transaction ID when topping up your SafeZone Wallet.",
-          createdAt: Date.now() - 1800000
-        }
-      ],
-      readAlertIds: new Set(Array.isArray(savedReadIds) ? savedReadIds : []),
-      unreadAlertCount: 0,
-      screenshotDataUrl: "",
-      screenshotName: "",
+      alerts: [],
+      readNotiIds: loadReadNotiIds(),
+      notiTab: "new",
+      pendingReadIdsOnExit: new Set(),
       contacts: { ...DEFAULT_CONTACTS },
       giveaway: { enabled: false, title: "", details: "", prize: "", history: [] },
       maintenance: { active: false, message: "" },
@@ -1587,15 +1505,6 @@
 
     const $ = (id) => document.getElementById(id);
     const t = (key) => I18N[state.lang][key] ?? I18N.my[key] ?? "";
-
-    function persistReadAlertIds() {
-      localStorage.setItem("sz_read_noti_ids", JSON.stringify([...state.readAlertIds]));
-    }
-
-    function recomputeUnreadCount() {
-      state.unreadAlertCount = state.alerts.filter((a) => !state.readAlertIds.has(String(a.id))).length;
-      updateAlertBadge();
-    }
 
     function clearSelection() {
       try {
@@ -1619,6 +1528,58 @@
       return `${Number(n || 0).toLocaleString()} Ks`;
     }
 
+    function getUnreadAlerts() {
+      return state.alerts.filter((a) => !state.readNotiIds.has(String(a.id)));
+    }
+
+    function getReadAlerts() {
+      return state.alerts.filter((a) => state.readNotiIds.has(String(a.id)));
+    }
+
+    function updateAlertBadge() {
+      const unreadCount = getUnreadAlerts().length;
+      const badge = $("notiBadgeCount");
+      if (unreadCount > 0) {
+        badge.textContent = String(unreadCount);
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+      if ($("notiNewTabCount")) $("notiNewTabCount").textContent = String(unreadCount);
+      if ($("notiReadTabCount")) $("notiReadTabCount").textContent = String(getReadAlerts().length);
+    }
+
+    function flushNotiOnExit() {
+      if (state.currentView === "view-noti" && state.pendingReadIdsOnExit.size > 0) {
+        state.pendingReadIdsOnExit.forEach((id) => state.readNotiIds.add(String(id)));
+        state.pendingReadIdsOnExit.clear();
+        persistReadNotiIds(state.readNotiIds);
+        updateAlertBadge();
+        renderSupportAndAlerts();
+      }
+    }
+
+    function enterNotiPage() {
+      state.pendingReadIdsOnExit.clear();
+      getUnreadAlerts().forEach((a) => state.pendingReadIdsOnExit.add(String(a.id)));
+      state.notiTab = "new";
+      syncNotiTabsUI();
+      renderSupportAndAlerts();
+      navigateTo("view-noti");
+    }
+
+    function syncNotiTabsUI() {
+      const isNew = state.notiTab === "new";
+      $("notiTabNewBtn").className = isNew
+        ? "vivid-btn flex items-center justify-center gap-1.5 rounded-xl py-2 font-black"
+        : "flex items-center justify-center gap-1.5 rounded-xl py-2 font-bold text-slate-300 hover:text-white";
+      $("notiTabReadBtn").className = !isNew
+        ? "vivid-btn flex items-center justify-center gap-1.5 rounded-xl py-2 font-black"
+        : "flex items-center justify-center gap-1.5 rounded-xl py-2 font-bold text-slate-300 hover:text-white";
+      $("notiNewPanel").classList.toggle("hidden", !isNew);
+      $("notiReadPanel").classList.toggle("hidden", isNew);
+    }
+
     function updateBackButtonLabels() {
       const prevView = state.navStack.length > 1 ? state.navStack[state.navStack.length - 2] : "view-home";
       document.querySelectorAll(".lbl-back").forEach((el) => {
@@ -1629,6 +1590,9 @@
     }
 
     function renderViewDOM(viewId) {
+      if (state.currentView === "view-noti" && viewId !== "view-noti") {
+        flushNotiOnExit();
+      }
       clearSelection();
       if (document.activeElement && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
         document.activeElement.blur();
@@ -1788,17 +1752,10 @@
       $("directBuyNowBtn").textContent = t("buyNow");
 
       $("topupPageTitle").textContent = t("topupTitle");
-      $("lblTopupHistoryPill").textContent = t("topupHistoryPill");
-      $("lblCurrentWallet").textContent = t("currentWallet");
-      $("lblCurrencySelect").textContent = t("lblCurrencySelect");
-      $("lblPaymentAccounts").textContent = t("paymentAccounts");
-      document.querySelectorAll(".lbl-qr-view").forEach((el) => (el.textContent = t("qrViewLabel")));
-      document.querySelectorAll(".copy-acc-btn").forEach((el) => (el.textContent = t("copyBtnLabel")));
-      $("lblScreenshotSection").textContent = t("screenshotSection");
-      $("lblPickScreenshotText").textContent = t("pickScreenshotText");
-      $("lblPayMethod").textContent = t("payMethod");
+      $("lblCurrencyFixed").textContent = t("lblCurrencyFixed");
+      $("lblTransferAccounts").textContent = t("lblTransferAccounts");
+      $("lblTransferType").textContent = t("lblTransferType");
       $("lblTopupAmount").textContent = t("topupAmount");
-      $("lblSlipRef").textContent = t("slipRef");
       $("submitTopupBtn").textContent = t("submitTopup");
 
       $("topupHistoryPageTitle").textContent = t("topupHistoryTitle");
@@ -1811,15 +1768,18 @@
       $("giveawayPageTitle").textContent = t("giveawayTitle");
       $("supportPageTitle").textContent = t("supportTitle");
       $("lblOfficialChannels").textContent = t("officialChannels");
-      $("supportFooterDesc").textContent = t("supportFooterDesc");
+      $("supportDescTitle").textContent = t("supportDescTitle");
+      $("supportDescBody").textContent = t("supportDescBody");
+
       $("adminChatPageTitle").textContent = t("adminChatTitle");
       $("lblDirectChat").textContent = t("directChat");
+      $("lblChatScrollHint").textContent = t("chatScrollHint");
       $("supportChatInput").placeholder = t("chatPlaceholder");
       $("btnChatSend").textContent = t("sendBtn");
 
       $("notiPageTitle").textContent = t("notiTitle");
-      $("lblNotiNewSection").textContent = t("lblNotiNewSection");
-      $("lblNotiReadSection").textContent = t("lblNotiReadSection");
+      $("lblNotiTabNew").textContent = t("lblNotiTabNew");
+      $("lblNotiTabRead").textContent = t("lblNotiTabRead");
 
       $("accountPageTitle").textContent = t("accountTitle");
       $("lblAccountName").textContent = t("lblAccountName");
@@ -1852,15 +1812,14 @@
       $("menuLangDesc").textContent = t("menuLangDesc");
       $("menuItemSupportTitle").textContent = t("menuSupportTitle");
       $("menuItemSupportSub").textContent = t("menuSupportSub");
-      $("menuItemAdminChatTitle").textContent = t("menuAdminChatTitle");
+      $("menuItemAdminChatTitle").textContent = t("menuItemAdminChatTitle");
       $("menuItemAdminChatSub").textContent = t("menuItemAdminChatSub");
-      $("menuItemRulesTitle").textContent = t("menuRulesTitle");
-      $("menuItemRulesSub").textContent = t("menuRulesSub");
+      $("menuItemRulesTitle").textContent = t("menuItemRulesTitle");
+      $("menuItemRulesSub").textContent = t("menuItemRulesSub");
       $("menuLogoutText").textContent = t("logoutText");
       $("footerRightsText").textContent = t("rightsText");
 
       applyTheme(state.theme);
-      syncTopupPaymentCards();
       renderBalancesAndProfile();
       renderHomeTopGames();
       renderAllGamesCatalog();
@@ -1868,21 +1827,7 @@
       renderTrackOrdersPage();
       renderGiveawayPage();
       renderSupportAndAlerts();
-    }
-
-    function syncTopupPaymentCards() {
-      const c = state.contacts || DEFAULT_CONTACTS;
-      $("wavePhoneText").textContent = c.waveNumber || DEFAULT_CONTACTS.waveNumber;
-      $("waveHolderText").textContent = c.waveName || DEFAULT_CONTACTS.waveName;
-      $("kpayPhoneText").textContent = c.kpayNumber || DEFAULT_CONTACTS.kpayNumber;
-      $("kpayHolderText").textContent = c.kpayName || DEFAULT_CONTACTS.kpayName;
-      $("topupNoteBody").textContent = c.topupNote || DEFAULT_CONTACTS.topupNote;
-
-      document.querySelectorAll("[data-copy-val]").forEach((btn) => {
-        if (btn.closest("#view-topup")) {
-          btn.dataset.copyVal = c.waveNumber || DEFAULT_CONTACTS.waveNumber;
-        }
-      });
+      updateAlertBadge();
     }
 
     function updateConnectionLight() {
@@ -1890,16 +1835,6 @@
       $("connLightDot").className = online
         ? "h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"
         : "h-2.5 w-2.5 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]";
-    }
-
-    function updateAlertBadge() {
-      const badge = $("notiBadgeCount");
-      if (state.unreadAlertCount > 0) {
-        badge.textContent = String(state.unreadAlertCount);
-        badge.classList.remove("hidden");
-      } else {
-        badge.classList.add("hidden");
-      }
     }
 
     function renderHomeOrderSummary() {
@@ -1929,7 +1864,6 @@
       $("topUserName").textContent = displayName;
       $("topWalletAmount").textContent = `${bal.toLocaleString()} Ks +`;
       $("cardWalletBalanceText").textContent = `${bal.toLocaleString()} Ks • ${t("cardWalletSubSuffix")}`;
-      $("pageWalletBalance").textContent = fmtKs(bal);
 
       $("accountDetailName").textContent = displayName;
       $("accountDetailEmail").textContent = email;
@@ -2209,17 +2143,25 @@
       }
     }
 
+    function selectWalletChannel(channel) {
+      $("fullTopupChannel").value = channel;
+      const isWave = channel === "WavePay";
+      $("pickWaveBtn").className = isWave
+        ? "wallet-channel-btn rounded-xl border border-amber-300 bg-amber-400/20 py-2.5 text-xs font-black text-amber-200"
+        : "wallet-channel-btn rounded-xl border border-indigo-400/30 bg-[#070b1e] py-2.5 text-xs font-bold text-slate-300";
+      $("pickKbzBtn").className = !isWave
+        ? "wallet-channel-btn rounded-xl border border-sky-300 bg-sky-400/20 py-2.5 text-xs font-black text-sky-200"
+        : "wallet-channel-btn rounded-xl border border-indigo-400/30 bg-[#070b1e] py-2.5 text-xs font-bold text-slate-300";
+    }
+
     async function handleTopupSubmit(e) {
       e.preventDefault();
       if (!state.user && !state.demoMode) return;
       const amount = Number($("fullTopupAmount").value || 0);
-      const method = $("fullTopupMethod").value;
-      const currency = $("topupCurrencySelect").value;
-      const slip = $("fullTopupSlip").value.trim();
+      const method = $("fullTopupChannel").value || "WavePay";
       if (amount < MIN_TOPUP) {
         return showToast(state.lang === "en" ? `Minimum top-up is ${fmtKs(MIN_TOPUP)}.` : `အနည်းဆုံး ${fmtKs(MIN_TOPUP)} ဖြည့်ရပါမည်။`, true);
       }
-      if (!slip) return showToast(state.lang === "en" ? "Enter Slip Reference." : "Slip Reference ထည့်ပါ။", true);
 
       try {
         const now = Date.now();
@@ -2229,14 +2171,12 @@
           userUid: uid,
           userEmail: state.profile.email || state.user?.email || "demo.gamer@gmail.com",
           customerName: state.profile.displayName || "Gamer",
+          currency: "MMK",
           amount,
-          currency,
           paymentMethod: method,
-          slipUrl: state.screenshotDataUrl || slip,
-          screenshotName: state.screenshotName || "",
-          slipRef: slip,
+          receiverPhone: WALLET_PAY_PHONE,
+          receiverName: WALLET_PAY_HOLDER,
           status: state.demoMode ? "Approved (Demo)" : "Pending",
-          adminNote: state.demoMode ? "Demo instant credit" : "",
           createdAt: now
         };
 
@@ -2252,22 +2192,13 @@
         }
 
         $("fullTopupForm").reset();
-        resetTopupScreenshot();
+        selectWalletChannel("WavePay");
         showToast(state.demoMode ? "Top-up added. Check Wallet Top-Up History." : "Top-up request submitted.");
         renderWalletTopupHistoryPage();
         navigateTo("view-topup-history");
       } catch (err) {
         showToast(err.message || "Top-up error", true);
       }
-    }
-
-    function resetTopupScreenshot() {
-      state.screenshotDataUrl = "";
-      state.screenshotName = "";
-      if ($("topupScreenshotFile")) $("topupScreenshotFile").value = "";
-      if ($("topupScreenshotPreviewWrap")) $("topupScreenshotPreviewWrap").classList.add("hidden");
-      if ($("topupScreenshotPreviewImg")) $("topupScreenshotPreviewImg").src = "";
-      if ($("topupScreenshotFileName")) $("topupScreenshotFileName").textContent = "";
     }
 
     function renderWalletTopupHistoryPage() {
@@ -2285,8 +2216,8 @@
           (item) => `
           <div class="flex items-center justify-between rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3">
             <div>
-              <p class="font-bold text-white">${item.paymentMethod || "Wallet"} Top-Up ${item.currency ? `(${item.currency})` : ""}</p>
-              <p class="text-[11px] text-slate-400">Slip: ${item.slipRef || "-"} • ${new Date(item.createdAt || 0).toLocaleString()}</p>
+              <p class="font-bold text-white">${item.paymentMethod || "WavePay"} • MMK</p>
+              <p class="text-[11px] text-slate-400">${item.receiverPhone || WALLET_PAY_PHONE} (${item.receiverName || WALLET_PAY_HOLDER}) • ${new Date(item.createdAt || 0).toLocaleString()}</p>
             </div>
             <div class="text-right">
               <p class="font-bold text-emerald-300">+${fmtKs(item.amount)}</p>
@@ -2380,14 +2311,17 @@
       }
     }
 
-    function markAlertRead(alertId) {
-      const key = String(alertId);
-      if (!state.readAlertIds.has(key)) {
-        state.readAlertIds.add(key);
-        persistReadAlertIds();
-        recomputeUnreadCount();
-        renderSupportAndAlerts();
-      }
+    function renderNotiCard(a, badgeLabel, badgeStyle) {
+      return `
+        <div class="rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-bold text-white">${a.title || "Service Alert"}</p>
+            <span class="rounded-full px-2 py-0.5 text-[10px] font-black ${badgeStyle}">${badgeLabel}</span>
+          </div>
+          <p class="mt-1.5 leading-relaxed text-slate-200/90">${a.body || ""}</p>
+          <p class="mt-1.5 text-[10px] text-slate-400">${a.createdAt ? new Date(a.createdAt).toLocaleString() : ""}</p>
+        </div>
+      `;
     }
 
     function renderSupportAndAlerts() {
@@ -2414,72 +2348,31 @@
         })
         .join("");
 
-      $("supportFooterDesc").textContent = t("supportFooterDesc");
-
       const maint = state.maintenance || {};
       $("maintenanceStatusCard").innerHTML = maint.active
         ? `<p class="font-black">⚠️ Server Maintenance Active</p><p class="mt-1">${maint.message || "Server maintenance in progress."}</p>`
         : `<p class="font-black text-emerald-300">${t("serviceOkTitle")}</p><p class="mt-1 text-slate-200/85">${maint.message || t("serviceOkDesc")}</p>`;
 
-      const newItems = state.alerts.filter((a) => !state.readAlertIds.has(String(a.id)));
-      const readItems = state.alerts.filter((a) => state.readAlertIds.has(String(a.id)));
+      const unreadList = getUnreadAlerts();
+      const readList = getReadAlerts();
 
-      $("countNewAlerts").textContent = String(newItems.length);
-      $("countReadAlerts").textContent = String(readItems.length);
-
-      if (!newItems.length) {
-        $("notiNewList").innerHTML = `<p class="text-slate-400">${t("emptyNewAlerts")}</p>`;
+      if (!unreadList.length) {
+        $("notiNewPanel").innerHTML = `<p class="py-3 text-center text-slate-400">${t("emptyNewNoti")}</p>`;
       } else {
-        $("notiNewList").innerHTML = newItems
-          .map(
-            (a) => `
-            <div data-noti-item="${a.id}" class="cursor-pointer rounded-xl border border-sky-400/35 bg-[#070b1e] p-3 transition hover:border-sky-300">
-              <div class="flex items-start justify-between gap-2">
-                <p class="font-bold text-amber-200">${a.title || "Service Alert"}</p>
-                <span class="shrink-0 rounded-full bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold text-sky-200">NEW</span>
-              </div>
-              <p class="mt-1 text-slate-200/90">${a.body || ""}</p>
-              <div class="mt-2 flex items-center justify-between text-[10px] text-slate-400">
-                <span>${a.createdAt ? new Date(a.createdAt).toLocaleString() : ""}</span>
-                <button type="button" data-mark-read="${a.id}" class="rounded-lg border border-sky-300/40 bg-sky-400/15 px-2.5 py-1 font-bold text-sky-200 hover:bg-sky-400/25">
-                  ${t("markReadBtn")}
-                </button>
-              </div>
-            </div>
-          `
-          )
-          .join("");
-
-        $("notiNewList").querySelectorAll("[data-noti-item]").forEach((card) => {
-          card.addEventListener("click", () => markAlertRead(card.dataset.notiItem));
-        });
-        $("notiNewList").querySelectorAll("[data-mark-read]").forEach((btn) => {
-          btn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            markAlertRead(btn.dataset.markRead);
-          });
-        });
-      }
-
-      if (!readItems.length) {
-        $("notiReadList").innerHTML = `<p class="text-slate-400">${t("emptyReadAlerts")}</p>`;
-      } else {
-        $("notiReadList").innerHTML = readItems
-          .map(
-            (a) => `
-            <div class="rounded-xl border border-indigo-400/15 bg-[#070b1e]/80 p-3 opacity-85">
-              <div class="flex items-start justify-between gap-2">
-                <p class="font-bold text-slate-200">${a.title || "Service Alert"}</p>
-                <span class="shrink-0 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">READ</span>
-              </div>
-              <p class="mt-1 text-slate-300/85">${a.body || ""}</p>
-              <p class="mt-1.5 text-[10px] text-slate-400">${a.createdAt ? new Date(a.createdAt).toLocaleString() : ""}</p>
-            </div>
-          `
-          )
+        $("notiNewPanel").innerHTML = unreadList
+          .map((a) => renderNotiCard(a, "NEW", "bg-amber-400/20 text-amber-200"))
           .join("");
       }
 
+      if (!readList.length) {
+        $("notiReadPanel").innerHTML = `<p class="py-3 text-center text-slate-400">${t("emptyReadNoti")}</p>`;
+      } else {
+        $("notiReadPanel").innerHTML = readList
+          .map((a) => renderNotiCard(a, "READ", "bg-emerald-400/15 text-emerald-300"))
+          .join("");
+      }
+
+      updateAlertBadge();
       renderSupportChatBox();
     }
 
@@ -2495,8 +2388,9 @@
           const mine = m.sender === "user";
           return `
             <div class="flex ${mine ? "justify-end" : "justify-start"}">
-              <div class="max-w-[80%] rounded-xl px-3 py-1.5 ${mine ? "bg-indigo-600 text-white" : "bg-slate-800 text-sky-100"}">
-                <p>${m.text}</p>
+              <div class="max-w-[82%] rounded-2xl px-3.5 py-2 ${mine ? "bg-indigo-600 text-white" : "border border-sky-300/20 bg-slate-800/95 text-sky-100"}">
+                <p class="leading-relaxed">${m.text}</p>
+                ${m.createdAt ? `<p class="mt-1 text-[9px] opacity-65">${new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p>` : ""}
               </div>
             </div>
           `;
@@ -2544,15 +2438,6 @@
         if (cfg.contacts) {
           state.contacts = { ...DEFAULT_CONTACTS, ...cfg.contacts };
         }
-        if (cfg.waveNumber) state.contacts.waveNumber = cfg.waveNumber;
-        if (cfg.waveName) state.contacts.waveName = cfg.waveName;
-        if (cfg.kpayNumber) state.contacts.kpayNumber = cfg.kpayNumber;
-        if (cfg.kpayName) state.contacts.kpayName = cfg.kpayName;
-        if (cfg.topupNote) state.contacts.topupNote = cfg.topupNote;
-        if (cfg.waveQrUrl) DEFAULT_IMAGES.waveQrUrl = cfg.waveQrUrl;
-        if (cfg.kpayQrUrl) DEFAULT_IMAGES.kpayQrUrl = cfg.kpayQrUrl;
-        syncTopupPaymentCards();
-
         if (Array.isArray(cfg.games) && cfg.games.length) {
           state.games = cfg.games;
           renderHomeTopGames();
@@ -2610,12 +2495,9 @@
         const list = [];
         snap.forEach((c, idx) => {
           const val = c.val() || {};
-          list.push({ id: c.key || val.id || `alert-${idx}`, ...val });
+          list.push({ id: String(c.key || val.id || idx), ...val });
         });
-        if (list.length) {
-          state.alerts = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        }
-        recomputeUnreadCount();
+        state.alerts = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         renderSupportAndAlerts();
       });
     }
@@ -2687,7 +2569,6 @@
         history.replaceState({ viewId: "view-home", depth: 1 }, "");
       } catch {}
       renderViewDOM("view-home");
-      recomputeUnreadCount();
       renderBalancesAndProfile();
       renderHomeTopGames();
       renderAllGamesCatalog();
@@ -2695,6 +2576,7 @@
       renderTrackOrdersPage();
       renderGiveawayPage();
       renderSupportAndAlerts();
+      updateAlertBadge();
     }
 
     function exitToAuthGate() {
@@ -2721,6 +2603,7 @@
     }
 
     $("enterDemoModeBtn").addEventListener("click", () => {
+      const now = Date.now();
       state.profile = {
         uid: "demo-uid-001",
         displayName: "TharGyi",
@@ -2729,12 +2612,31 @@
         status: "active"
       };
       state.orders = [
-        { orderId: "d-1", game: "MLBB", packageName: "86 Diamonds", playerId: "12345678", serverId: "2045", price: 5200, paymentMethod: "WALLET", status: "Pending", createdAt: Date.now() - 100000 },
-        { orderId: "d-2", game: "MLBB", packageName: "Weekly Diamond Pass", playerId: "12345678", serverId: "2045", price: 6200, paymentMethod: "WALLET", status: "Done", createdAt: Date.now() - 200000 },
-        { orderId: "d-3", game: "PUBG", packageName: "60 UC", playerId: "55112233", serverId: "", price: 4200, paymentMethod: "WALLET", status: "Reject", reason: "Invalid ID", createdAt: Date.now() - 300000 }
+        { orderId: "d-1", game: "MLBB", packageName: "86 Diamonds", playerId: "12345678", serverId: "2045", price: 5200, paymentMethod: "WALLET", status: "Pending", createdAt: now - 100000 },
+        { orderId: "d-2", game: "MLBB", packageName: "Weekly Diamond Pass", playerId: "12345678", serverId: "2045", price: 6200, paymentMethod: "WALLET", status: "Done", createdAt: now - 200000 },
+        { orderId: "d-3", game: "PUBG", packageName: "60 UC", playerId: "55112233", serverId: "", price: 4200, paymentMethod: "WALLET", status: "Reject", reason: "Invalid ID", createdAt: now - 300000 }
       ];
       state.topups = [
-        { txId: "t-1", amount: 25000, paymentMethod: "KBZPay", slipRef: "884120", status: "Approved", createdAt: Date.now() - 400000 }
+        { txId: "t-1", amount: 25000, paymentMethod: "WavePay", receiverPhone: WALLET_PAY_PHONE, receiverName: WALLET_PAY_HOLDER, status: "Approved", createdAt: now - 400000 }
+      ];
+      state.alerts = [
+        {
+          id: "demo-noti-1",
+          title: "Application Update v1.2",
+          body: "Store UI improvement နှင့် Wallet Top-Up flow အသစ်ကို update တင်ထားပါသည်။",
+          createdAt: now - 60000
+        },
+        {
+          id: "demo-noti-2",
+          title: "Server Maintenance Notice",
+          body: "MLBB Server top-up line များ ပုံမှန်အတိုင်း ပုံမှန်လည်ပတ်နေပါသည်။",
+          createdAt: now - 120000
+        }
+      ];
+      state.chats = [
+        { sender: "admin", text: "မင်္ဂလာပါ၊ SafeZone Store မှ ကြိုဆိုပါတယ်။", createdAt: now - 300000 },
+        { sender: "user", text: "Wallet ဖြည့်ထားတာ စစ်ပေးပါဦး။", createdAt: now - 240000 },
+        { sender: "admin", text: "ဟုတ်ကဲ့ပါ၊ ခဏစောင့်ပေးပါနော်။", createdAt: now - 180000 }
       ];
       enterStoreShell(true);
       showToast(state.lang === "en" ? "Demo Mode enabled." : "Demo Mode ဝင်ရောက်ပြီးပါပြီ။");
@@ -2798,6 +2700,43 @@
       } catch (err) {
         showToast(err.message || "Reset error", true);
       }
+    });
+
+    // Copy phone buttons in Wallet Top-Up
+    document.querySelectorAll(".copy-phone-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const phone = btn.dataset.copyPhone || WALLET_PAY_PHONE;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(phone);
+          } else {
+            const tmp = document.createElement("input");
+            tmp.value = phone;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand("copy");
+            document.body.removeChild(tmp);
+          }
+          showToast(`Copied ${phone} (${WALLET_PAY_HOLDER})`);
+        } catch {
+          showToast(phone);
+        }
+      });
+    });
+
+    // WavePay / KBZPay channel buttons
+    document.querySelectorAll(".wallet-channel-btn").forEach((btn) => {
+      btn.addEventListener("click", () => selectWalletChannel(btn.dataset.walletChannel));
+    });
+
+    // Notification New / Read tabs
+    $("notiTabNewBtn").addEventListener("click", () => {
+      state.notiTab = "new";
+      syncNotiTabsUI();
+    });
+    $("notiTabReadBtn").addEventListener("click", () => {
+      state.notiTab = "read";
+      syncNotiTabsUI();
     });
 
     // Account Edit handlers
@@ -2887,74 +2826,6 @@
       }
     });
 
-    // Wallet Top-Up Copy / QR / Screenshot handlers
-    document.querySelectorAll(".copy-acc-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const textToCopy = btn.dataset.copyNote ? $("topupNoteBody").textContent : (btn.dataset.copyVal || "");
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(textToCopy);
-          } else {
-            const ta = document.createElement("textarea");
-            ta.value = textToCopy;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-          }
-          showToast(t("copiedToast"));
-        } catch {
-          showToast(t("copiedToast"));
-        }
-      });
-    });
-
-    document.querySelectorAll(".open-qr-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const method = btn.dataset.qrMethod || "QR";
-        const qrUrl = method === "WavePay" ? DEFAULT_IMAGES.waveQrUrl : DEFAULT_IMAGES.kpayQrUrl;
-        $("topupQrTitle").textContent = `${method} QR Code`;
-        $("topupQrPreviewBox").classList.remove("hidden");
-        if (qrUrl) {
-          $("topupQrImg").src = qrUrl;
-          $("topupQrImg").classList.remove("hidden");
-          $("topupQrFallbackText").textContent = "";
-        } else {
-          $("topupQrImg").classList.add("hidden");
-          $("topupQrFallbackText").textContent = `${method} QR image မထည့်ရသေးပါ။ (${method === "WavePay" ? state.contacts.waveNumber : state.contacts.kpayNumber})`;
-        }
-      });
-    });
-
-    $("closeTopupQrBtn").addEventListener("click", () => {
-      $("topupQrPreviewBox").classList.add("hidden");
-    });
-
-    $("pickScreenshotBtn").addEventListener("click", () => {
-      $("topupScreenshotFile").click();
-    });
-
-    $("topupScreenshotFile").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      state.screenshotName = file.name;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.screenshotDataUrl = String(reader.result || "");
-        $("topupScreenshotFileName").textContent = file.name;
-        $("topupScreenshotPreviewImg").src = state.screenshotDataUrl;
-        $("topupScreenshotPreviewWrap").classList.remove("hidden");
-      };
-      reader.readAsDataURL(file);
-    });
-
-    $("clearTopupScreenshotBtn").addEventListener("click", resetTopupScreenshot);
-
-    $("openTopupHistoryFromTopupBtn").addEventListener("click", () => {
-      renderWalletTopupHistoryPage();
-      navigateTo("view-topup-history");
-    });
-
     // Theme & Language toggles
     const toggleTheme = () => applyTheme(state.theme === "dark" ? "light" : "dark");
     $("authThemeSwitch").addEventListener("click", toggleTheme);
@@ -2996,12 +2867,7 @@
       navigateTo("view-support");
     });
 
-    $("openNotiPageBtn").addEventListener("click", () => {
-      recomputeUnreadCount();
-      renderSupportAndAlerts();
-      navigateTo("view-noti");
-    });
-
+    $("openNotiPageBtn").addEventListener("click", enterNotiPage);
     $("openMenuPageBtn").addEventListener("click", () => navigateTo("view-menu"));
 
     $("menuItemAccountBtn").addEventListener("click", () => {
@@ -3084,7 +2950,7 @@
     });
 
     const isFormControl = (el) =>
-      el && el.closest && Boolean(el.closest("input, textarea, select"));
+      el && el.closest && Boolean(el.closest("input, textarea, select, .chat-scroll-box"));
 
     function forceClearHighlight() {
       try {
@@ -3133,7 +2999,7 @@
     applyImgSlot($("topLogoImg"), $("topLogoFallback"), DEFAULT_IMAGES.logoUrl);
     $("copyrightYear").textContent = String(new Date().getFullYear());
     updateConnectionLight();
-    recomputeUnreadCount();
+    updateAlertBadge();
     applyLanguage(state.lang);
     loadCsvPackagesIfConfigured();
     attachPublicListeners();
