@@ -151,7 +151,7 @@
   <!-- MAIN APP SHELL -->
   <div id="mainAppShell" class="hidden flex-1 flex-col">
 
-    <!-- HOME-ONLY HEADER + MARQUEE (Hidden automatically on sub-pages) -->
+    <!-- HOME-ONLY HEADER + MARQUEE -->
     <div id="homeChromeWrap">
       <header class="sticky top-0 z-30 border-b border-indigo-400/20 bg-[#080d24]/95 backdrop-blur-md">
         <div class="mx-auto flex max-w-md items-center justify-between gap-2 px-3 py-2.5 sm:max-w-3xl">
@@ -175,7 +175,6 @@
             </div>
           </div>
 
-          <!-- Non-clickable Wallet Pill + Maintenance/Service Noti + Menu -->
           <div class="flex shrink-0 items-center gap-2">
             <div aria-disabled="true" class="pointer-events-none flex select-none items-center rounded-full border border-sky-300/35 bg-[#111b44] px-2.5 py-1 text-xs font-extrabold text-sky-200">
               <span id="topWalletAmount" class="whitespace-nowrap">0 Ks +</span>
@@ -193,7 +192,7 @@
         </div>
       </header>
 
-      <!-- Fast Smooth Marquee (Never pauses on click) -->
+      <!-- Fast Smooth Marquee -->
       <div class="flex w-full items-center gap-2 overflow-hidden border-b border-indigo-400/15 bg-[#0b1230] px-3 py-1.5 text-[11px] text-sky-100">
         <span class="shrink-0 text-amber-300">
           <i data-lucide="megaphone" class="h-3.5 w-3.5"></i>
@@ -210,16 +209,15 @@
     <!-- HOME VIEW -->
     <main id="view-home" class="mx-auto w-full max-w-md flex-1 space-y-4 px-3.5 pt-4 pb-8 sm:max-w-3xl">
 
-      <!-- Wide Promo Banner -->
+      <!-- Clean Wide Promo Banner -->
       <section id="wideBannerBox" class="banner-vivid relative overflow-hidden rounded-3xl">
-        <img id="bannerBgImg" src="" alt="Banner" class="hidden h-48 w-full object-cover sm:h-60" />
-        <div id="bannerDefaultContent" class="flex min-h-[165px] flex-col justify-between p-4 sm:min-h-[205px] sm:p-6">
+        <img id="bannerBgImg" src="" alt="Banner" class="hidden h-44 w-full object-cover sm:h-56" />
+        <div id="bannerDefaultContent" class="flex min-h-[156px] flex-col justify-between p-4 sm:min-h-[195px] sm:p-6">
           <div>
-            <span id="bannerTagText" class="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-300">SAFEZONE VIP TOP-UP</span>
-            <h2 id="bannerTitleText" class="mt-1 text-lg font-black text-white sm:text-2xl">
+            <h2 id="bannerTitleText" class="text-lg font-black text-white sm:text-2xl">
               မြန်ဆန်စိတ်ချရသော Diamond & UC
             </h2>
-            <p id="bannerSubText" class="mt-0.5 text-xs font-semibold text-sky-200/90">
+            <p id="bannerSubText" class="mt-1 text-xs font-semibold text-sky-200/90">
               24/7 INSTANT RECHARGE
             </p>
           </div>
@@ -253,7 +251,7 @@
             </span>
             <div class="min-w-0 flex-1">
               <p class="text-[10px] font-extrabold tracking-tight text-white">TRACK ORDERS</p>
-              <p class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-purple-200/90">
+              <p id="cardOrdersSubText" class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-purple-200/90">
                 အော်ဒါ စစ်ဆေး
               </p>
             </div>
@@ -296,30 +294,30 @@
       <section class="space-y-3 pt-1">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-black tracking-wide text-white sm:text-base">TOP UP GAMES</h2>
-          <button id="viewAllGamesBtn" type="button" class="vivid-btn inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-black shadow-md shadow-indigo-500/25 hover:opacity-95">
+          <button id="viewAllGamesBtn" type="button" class="vivid-btn inline-flex items-center gap-1 rounded-full px-3.5 py-1 text-[11px] font-black shadow-md shadow-indigo-500/25 hover:opacity-95">
             <span>View All</span>
-            <i data-lucide="sparkles" class="h-3 w-3"></i>
+            <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
           </button>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <button type="button" data-open-game="MLBB" class="vivid-card overflow-hidden rounded-2xl p-2 text-left">
-            <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-sky-900 via-indigo-900 to-slate-950 sm:h-36">
+            <div class="flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-sky-900 via-indigo-900 to-slate-950">
               <img id="mlbbCardImg" src="" alt="Mobile Legends" class="hidden h-full w-full object-cover" />
               <span id="mlbbCardPlaceholder" class="vivid-title text-sm font-black tracking-wider">MLBB LOGO</span>
             </div>
-            <p class="mt-2.5 text-center text-xs font-black tracking-wide text-white">MOBILE LEGENDS</p>
+            <p class="mt-2 text-center text-xs font-black tracking-wide text-white">MOBILE LEGENDS</p>
             <div class="vivid-btn mt-2 rounded-xl py-1.5 text-center text-[11px] font-extrabold">
               Top Up Diamond
             </div>
           </button>
 
           <button type="button" data-open-game="PUBG" class="vivid-card overflow-hidden rounded-2xl p-2 text-left">
-            <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-purple-900 via-indigo-950 to-slate-950 sm:h-36">
+            <div class="flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-purple-900 via-indigo-950 to-slate-950">
               <img id="pubgCardImg" src="" alt="PUBG MOBILE" class="hidden h-full w-full object-cover" />
               <span id="pubgCardPlaceholder" class="vivid-title text-sm font-black tracking-wider">PUBG LOGO</span>
             </div>
-            <p class="mt-2.5 text-center text-xs font-black tracking-wide text-white">PUBG MOBILE</p>
+            <p class="mt-2 text-center text-xs font-black tracking-wide text-white">PUBG MOBILE</p>
             <div class="vivid-btn mt-2 rounded-xl py-1.5 text-center text-[11px] font-extrabold">
               Top Up UC
             </div>
@@ -446,7 +444,7 @@
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: TRACK ORDERS (Separate Done / Reject / Pending Boxes) -->
+    <!-- FULL SCREEN PAGE: TRACK ORDERS -->
     <section id="view-orders" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-8">
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
@@ -456,7 +454,6 @@
         <h2 class="text-base font-extrabold text-white">Track Orders</h2>
       </div>
 
-      <!-- Pending Box -->
       <div class="vivid-card space-y-2.5 rounded-2xl border-amber-300/35 p-4 text-xs">
         <div class="flex items-center justify-between">
           <h3 class="font-black text-amber-300">⏳ PENDING</h3>
@@ -465,7 +462,6 @@
         <div id="boxPendingOrders" class="space-y-2"></div>
       </div>
 
-      <!-- Done Box -->
       <div class="vivid-card space-y-2.5 rounded-2xl border-emerald-400/35 p-4 text-xs">
         <div class="flex items-center justify-between">
           <h3 class="font-black text-emerald-300">✅ DONE</h3>
@@ -474,7 +470,6 @@
         <div id="boxDoneOrders" class="space-y-2"></div>
       </div>
 
-      <!-- Reject Box -->
       <div class="vivid-card space-y-2.5 rounded-2xl border-rose-400/35 p-4 text-xs">
         <div class="flex items-center justify-between">
           <h3 class="font-black text-rose-300">❌ REJECT</h3>
@@ -484,7 +479,7 @@
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: GIVEAWAY AREA (Separate from Noti; active only when Admin enables) -->
+    <!-- FULL SCREEN PAGE: GIVEAWAY AREA -->
     <section id="view-giveaway" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-8">
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
@@ -496,7 +491,7 @@
       <div id="giveawayAreaBox" class="vivid-card space-y-3 rounded-2xl p-5 text-xs"></div>
     </section>
 
-    <!-- FULL SCREEN PAGE: SUPPORT (TG Channel, TG Account, Viber, FB Page, TikTok + Admin Chat) -->
+    <!-- FULL SCREEN PAGE: SUPPORT -->
     <section id="view-support" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-8">
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
@@ -506,13 +501,11 @@
         <h2 class="text-base font-extrabold text-white">Support</h2>
       </div>
 
-      <!-- Official Contact Links -->
       <div class="vivid-card space-y-2.5 rounded-2xl p-4 text-xs">
         <h3 class="font-black text-sky-300">Official Channels & Contacts</h3>
         <div id="supportLinksGrid" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
       </div>
 
-      <!-- Direct Chat with Admin -->
       <div class="vivid-card space-y-3 rounded-2xl p-4 text-xs">
         <h3 class="font-black text-amber-300">Direct Chat with Admin</h3>
         <div id="supportChatBox" class="h-52 space-y-2 overflow-y-auto rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3"></div>
@@ -523,7 +516,7 @@
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: NOTIFICATIONS (Server Maintenance / Admin Line / Top-up Alerts) -->
+    <!-- FULL SCREEN PAGE: NOTIFICATIONS -->
     <section id="view-noti" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-8">
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
@@ -547,7 +540,6 @@
       </div>
 
       <div class="vivid-card space-y-4 rounded-2xl p-4 text-xs">
-        <!-- 1. Account & Tier Info -->
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-400/20 pb-3">
           <div>
             <p id="menuUserName" class="text-sm font-black text-white"></p>
@@ -559,7 +551,6 @@
           </button>
         </div>
 
-        <!-- 2. Wallet & Top-Up Shortcut -->
         <div class="flex items-center justify-between rounded-xl border border-sky-300/20 bg-[#070b1e] p-3">
           <div>
             <p class="font-bold text-slate-300">Wallet Balance: <span id="menuWalletVal" class="text-amber-300">0 Ks</span></p>
@@ -570,7 +561,6 @@
           </button>
         </div>
 
-        <!-- 3. My Orders Quick View -->
         <div>
           <div class="mb-2 flex items-center justify-between">
             <h3 class="font-bold text-sky-300">My Orders</h3>
@@ -581,7 +571,6 @@
           <div id="menuOrdersList" class="space-y-2"></div>
         </div>
 
-        <!-- 4. Admin Support Chat -->
         <div class="border-t border-indigo-400/20 pt-3">
           <div class="mb-2 flex items-center justify-between">
             <h3 class="font-bold text-sky-300">Admin Chat</h3>
@@ -596,7 +585,6 @@
           </form>
         </div>
 
-        <!-- 5. Store Rules & Info -->
         <div class="rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3 text-[11px] text-slate-300/85">
           <p class="font-bold text-amber-300">Store Rules & Info</p>
           <p class="mt-1">• Player ID / Server ID မှန်ကန်စွာ စစ်ဆေးပြီးမှ ဝယ်ယူပါ။</p>
@@ -757,6 +745,22 @@
       return { name: "SZ Member", rate: 0, pct: "0%" };
     }
 
+    function renderHomeOrderSummary() {
+      const pendingCount = state.orders.filter((o) => {
+        const s = String(o.status || "pending").toLowerCase();
+        return s === "pending" || s === "processing";
+      }).length;
+      const doneCount = state.orders.filter((o) => String(o.status || "").toLowerCase() === "done").length;
+
+      if (pendingCount > 0) {
+        $("cardOrdersSubText").textContent = `Pending ${pendingCount} • စစ်ဆေး`;
+      } else if (doneCount > 0) {
+        $("cardOrdersSubText").textContent = `Done ${doneCount} • စစ်ဆေး`;
+      } else {
+        $("cardOrdersSubText").textContent = "အော်ဒါ စစ်ဆေး";
+      }
+    }
+
     function renderBalancesAndProfile() {
       const tier = getTier();
       const bal = Number(state.profile.walletBalance || 0);
@@ -772,10 +776,10 @@
       $("menuUserName").textContent = displayName;
       $("menuUserEmail").textContent = state.demoMode ? "demo.gamer@safezone.local" : (state.user?.email || "");
       $("menuTierInfo").textContent = `${tier.name} • Discount ${tier.pct}`;
+      renderHomeOrderSummary();
       renderGamePackages();
     }
 
-    // Full-screen page switcher: hides Home header & marquee on every sub-page
     function showPage(viewId) {
       const isHome = viewId === "view-home";
       $("homeChromeWrap").classList.toggle("hidden", !isHome);
@@ -1270,20 +1274,18 @@
         snap.forEach((c) => list.push(c.val()));
         if (!list.length) return;
         const b = list[list.length - 1];
-        if (b.tag) $("bannerTagText").textContent = b.tag;
         if (b.title) $("bannerTitleText").textContent = b.title;
         if (b.subtitle) $("bannerSubText").textContent = b.subtitle;
         if (b.imageUrl) {
           $("bannerBgImg").src = b.imageUrl;
           $("bannerBgImg").classList.remove("hidden");
-          $("bannerDefaultContent").classList.add("hidden");
+          $("bannerDefaultContent").classList.toggle("hidden", Boolean(b.cleanImage || b.hideOverlay));
         } else {
           $("bannerBgImg").classList.add("hidden");
           $("bannerDefaultContent").classList.remove("hidden");
         }
       });
 
-      // Service / Maintenance / Top-up Alerts
       onValue(ref(db, "alerts"), (snap) => {
         const list = [];
         snap.forEach((c) => list.push(c.val()));
@@ -1474,7 +1476,6 @@
       }
     });
 
-    // Navigation Bindings
     document.querySelectorAll(".back-home-btn").forEach((b) => b.addEventListener("click", () => showPage("view-home")));
 
     $("cardWalletBtn").addEventListener("click", () => {
