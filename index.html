@@ -48,24 +48,23 @@
       overflow-x: hidden;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+      -webkit-tap-highlight-color: transparent !important;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* Hide purple/blue tap highlight & focus outline on non-input interactive elements */
-    button,
-    a,
-    [role="button"],
-    .vivid-card {
+    *:not(input):not(textarea):not(select) {
       -webkit-tap-highlight-color: transparent !important;
       -webkit-user-select: none !important;
       user-select: none !important;
+      -webkit-touch-callout: none !important;
       outline: none !important;
-      box-shadow: none;
     }
+
     button:focus,
     button:focus-visible,
     button:active,
@@ -79,17 +78,21 @@
       --tw-ring-shadow: 0 0 #0000 !important;
       --tw-ring-offset-shadow: 0 0 #0000 !important;
     }
+
     .vivid-card {
       box-shadow: 0 10px 26px -14px rgba(56, 189, 248, 0.3) !important;
     }
     .banner-vivid {
       box-shadow: 0 12px 30px -12px rgba(99, 102, 241, 0.55) !important;
     }
+
     ::selection {
-      background: transparent;
+      background: transparent !important;
+      color: inherit !important;
     }
     ::-moz-selection {
-      background: transparent;
+      background: transparent !important;
+      color: inherit !important;
     }
 
     html.light-theme .text-white {
@@ -143,8 +146,8 @@
     textarea {
       background-color: var(--surface-dark) !important;
       color: var(--text-main) !important;
-      -webkit-user-select: text;
-      user-select: text;
+      -webkit-user-select: text !important;
+      user-select: text !important;
     }
     input::selection,
     textarea::selection {
@@ -495,7 +498,7 @@
             </div>
             <p class="mt-2 text-center text-xs font-black tracking-wide text-white">MOBILE LEGENDS</p>
             <div id="mlbbCtaLabel" class="vivid-btn mt-2 rounded-xl py-1.5 text-center text-[11px] font-extrabold">
-              Top Up Diamond
+              Top Up
             </div>
           </button>
 
@@ -506,24 +509,23 @@
             </div>
             <p class="mt-2 text-center text-xs font-black tracking-wide text-white">PUBG MOBILE</p>
             <div id="pubgCtaLabel" class="vivid-btn mt-2 rounded-xl py-1.5 text-center text-[11px] font-extrabold">
-              Top Up UC
+              Top Up
             </div>
           </button>
         </div>
       </section>
     </main>
 
-    <!-- FULL SCREEN PAGE: VIEW ALL GAMES (Search Bar + 3-Column Framed Grid) -->
+    <!-- FULL SCREEN PAGE: VIEW ALL GAMES -->
     <section id="view-all-games" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
-        <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200 hover:bg-indigo-900/50">
+        <button type="button" class="step-back-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200 hover:bg-indigo-900/50">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
           <span class="lbl-home">Home</span>
         </button>
         <h2 id="allGamesPageTitle" class="text-base font-extrabold text-white">Select Game</h2>
       </div>
 
-      <!-- Search Bar by starting letters -->
       <div class="vivid-card rounded-2xl p-3">
         <div class="relative flex items-center">
           <i data-lucide="search" class="pointer-events-none absolute left-3 h-4 w-4 text-sky-300"></i>
@@ -531,7 +533,7 @@
             id="gameSearchInput"
             type="text"
             autocomplete="off"
-            placeholder="Game name အစ စာလုံးဖြင့် ရှာရန် (e.g. M, P, F)..."
+            placeholder="Game name အစ စာလုံးဖြင့် ရှာရန် (e.g. M, P)..."
             class="w-full rounded-xl border border-indigo-400/30 py-2 pl-9 pr-8 text-xs focus:border-sky-300 focus:outline-none"
           />
           <button id="clearGameSearchBtn" type="button" title="Clear" class="hidden absolute right-2.5 text-slate-400 hover:text-white">
@@ -546,9 +548,9 @@
     <!-- FULL SCREEN PAGE: GAME SERVER & PACKAGES -->
     <section id="view-game" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
-        <button id="backFromGameBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200 hover:bg-indigo-900/50">
+        <button type="button" class="step-back-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200 hover:bg-indigo-900/50">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span id="lblBackFromGame">Back</span>
+          <span class="lbl-back">Back</span>
         </button>
         <h2 id="gamePageTitle" class="text-base font-extrabold text-white">Game Packages</h2>
       </div>
@@ -614,9 +616,9 @@
     <!-- FULL SCREEN PAGE: WALLET TOP-UP -->
     <section id="view-topup" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
-        <button id="backFromTopupBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
+        <button type="button" class="step-back-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span id="lblBackFromTopup">Back</span>
+          <span class="lbl-back">Back</span>
         </button>
         <h2 id="topupPageTitle" class="text-base font-extrabold text-white">Wallet Top-Up</h2>
       </div>
@@ -659,9 +661,9 @@
     <!-- FULL SCREEN PAGE: WALLET TOP-UP HISTORY -->
     <section id="view-topup-history" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
-        <button id="backToMenuFromTopupHistBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
+        <button type="button" class="step-back-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span class="lbl-menu">Menu</span>
+          <span class="lbl-back">Back</span>
         </button>
         <h2 id="topupHistoryPageTitle" class="text-base font-extrabold text-white">Wallet Top-Up History</h2>
       </div>
@@ -674,9 +676,9 @@
     <!-- FULL SCREEN PAGE: TRACK ORDER -->
     <section id="view-orders" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
-        <button id="backFromOrdersBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
+        <button type="button" class="step-back-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span id="lblBackFromOrders">Back</span>
+          <span class="lbl-back">Back</span>
         </button>
         <h2 id="ordersPageTitle" class="text-base font-extrabold text-white">Track Order</h2>
       </div>
@@ -709,9 +711,9 @@
     <!-- FULL SCREEN PAGE: GIVEAWAY AREA -->
     <section id="view-giveaway" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
-        <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
+        <button type="button" class="step-back-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span class="lbl-home">Home</span>
+          <span class="lbl-back">Back</span>
         </button>
         <h2 id="giveawayPageTitle" class="text-base font-extrabold text-white">Giveaway Area</h2>
       </div>
@@ -722,9 +724,9 @@
     <!-- FULL SCREEN PAGE: SUPPORT -->
     <section id="view-support" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
-        <button id="backFromSupportBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
+        <button type="button" class="step-back-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span id="lblBackFromSupport">Back</span>
+          <span class="lbl-back">Back</span>
         </button>
         <h2 id="supportPageTitle" class="text-base font-extrabold text-white">Support</h2>
       </div>
@@ -738,9 +740,9 @@
     <!-- FULL SCREEN PAGE: ADMIN CHAT -->
     <section id="view-chat" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
-        <button id="backToMenuFromChatBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
+        <button type="button" class="step-back-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span class="lbl-menu">Menu</span>
+          <span class="lbl-back">Back</span>
         </button>
         <h2 id="adminChatPageTitle" class="text-base font-extrabold text-white">Admin Chat</h2>
       </div>
@@ -758,9 +760,9 @@
     <!-- FULL SCREEN PAGE: NOTIFICATIONS -->
     <section id="view-noti" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
-        <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
+        <button type="button" class="step-back-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span class="lbl-home">Home</span>
+          <span class="lbl-back">Back</span>
         </button>
         <h2 id="notiPageTitle" class="text-base font-extrabold text-white">Service & Maintenance Alerts</h2>
       </div>
@@ -771,9 +773,9 @@
     <!-- FULL SCREEN PAGE: ACCOUNT -->
     <section id="view-account" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
-        <button id="backToMenuFromAccountBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
+        <button type="button" class="step-back-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span class="lbl-menu">Menu</span>
+          <span class="lbl-back">Back</span>
         </button>
         <h2 id="accountPageTitle" class="text-base font-extrabold text-white">Account</h2>
       </div>
@@ -854,9 +856,9 @@
     <!-- FULL SCREEN PAGE: STORE RULES & INFO -->
     <section id="view-rules" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
-        <button id="backToMenuFromRulesBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
+        <button type="button" class="step-back-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span class="lbl-menu">Menu</span>
+          <span class="lbl-back">Back</span>
         </button>
         <h2 id="rulesPageTitle" class="text-base font-extrabold text-white">Store Rules & Info</h2>
       </div>
@@ -867,9 +869,9 @@
     <!-- FULL SCREEN PAGE: MENU -->
     <section id="view-menu" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
-        <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
+        <button type="button" class="step-back-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span class="lbl-home">Home</span>
+          <span class="lbl-back">Back</span>
         </button>
         <h2 class="lbl-menu text-base font-extrabold text-white">Menu</h2>
       </div>
@@ -1346,10 +1348,9 @@
       profile: { uid: "demo-uid-001", displayName: "", email: "", walletBalance: 0, status: "active" },
       games: [...DEFAULT_GAMES],
       game: "MLBB",
-      gameReturnView: "view-home",
-      topupReturnView: "view-home",
-      ordersReturnView: "view-home",
-      supportReturnView: "view-home",
+      currentView: "view-home",
+      navStack: ["view-home"],
+      ignoringPopstate: false,
       packages: { MLBB: [...FALLBACK_PACKAGES.MLBB], PUBG: [...FALLBACK_PACKAGES.PUBG] },
       selectedPkg: null,
       orders: [],
@@ -1367,6 +1368,13 @@
     const $ = (id) => document.getElementById(id);
     const t = (key) => I18N[state.lang][key] ?? I18N.my[key] ?? "";
 
+    function clearSelection() {
+      try {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0) sel.removeAllRanges();
+      } catch {}
+    }
+
     function showToast(msg, isErr = false) {
       const el = $("toast");
       el.textContent = msg;
@@ -1381,6 +1389,94 @@
     function fmtKs(n) {
       return `${Number(n || 0).toLocaleString()} Ks`;
     }
+
+    function renderViewDOM(viewId) {
+      clearSelection();
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+      state.currentView = viewId;
+      const isHome = viewId === "view-home";
+      $("homeChromeWrap").classList.toggle("hidden", !isHome);
+      $("homeFooterWrap").classList.toggle("hidden", !isHome);
+
+      [
+        "view-home",
+        "view-all-games",
+        "view-game",
+        "view-topup",
+        "view-topup-history",
+        "view-orders",
+        "view-giveaway",
+        "view-support",
+        "view-chat",
+        "view-noti",
+        "view-account",
+        "view-rules",
+        "view-menu"
+      ].forEach((id) => {
+        $(id).classList.toggle("hidden", id !== viewId);
+      });
+
+      const prevView = state.navStack.length > 1 ? state.navStack[state.navStack.length - 2] : "view-home";
+      document.querySelectorAll(".lbl-back").forEach((el) => {
+        el.textContent = prevView === "view-home" ? t("home") : t("back");
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    function navigateTo(viewId, resetStack = false) {
+      if (resetStack) {
+        state.navStack = [viewId];
+      } else if (state.navStack[state.navStack.length - 1] !== viewId) {
+        state.navStack.push(viewId);
+        try {
+          history.pushState({ viewId, depth: state.navStack.length }, "");
+        } catch {}
+      }
+      renderViewDOM(viewId);
+    }
+
+    function stepBackOne() {
+      if (state.navStack.length > 1) {
+        state.navStack.pop();
+        const target = state.navStack[state.navStack.length - 1] || "view-home";
+        renderViewDOM(target);
+        return true;
+      }
+      if (state.currentView !== "view-home") {
+        state.navStack = ["view-home"];
+        renderViewDOM("view-home");
+        return true;
+      }
+      return false;
+    }
+
+    window.addEventListener("popstate", () => {
+      if (state.ignoringPopstate) {
+        state.ignoringPopstate = false;
+        return;
+      }
+      if ($("mainAppShell").classList.contains("hidden")) return;
+
+      if (state.navStack.length > 1) {
+        state.navStack.pop();
+        const target = state.navStack[state.navStack.length - 1] || "view-home";
+        renderViewDOM(target);
+        state.ignoringPopstate = true;
+        try {
+          history.pushState({ viewId: target, depth: state.navStack.length }, "");
+        } catch {}
+      } else if (state.currentView !== "view-home") {
+        state.navStack = ["view-home"];
+        renderViewDOM("view-home");
+        state.ignoringPopstate = true;
+        try {
+          history.pushState({ viewId: "view-home", depth: 1 }, "");
+        } catch {}
+      }
+    });
 
     function applyTheme(theme) {
       state.theme = theme === "light" ? "light" : "dark";
@@ -1455,10 +1551,10 @@
 
       document.querySelectorAll(".lbl-home").forEach((el) => (el.textContent = t("home")));
       document.querySelectorAll(".lbl-menu").forEach((el) => (el.textContent = t("menu")));
-      $("lblBackFromGame").textContent = state.gameReturnView === "view-all-games" ? t("back") : t("home");
-      $("lblBackFromTopup").textContent = state.topupReturnView === "view-menu" ? t("menu") : t("home");
-      $("lblBackFromOrders").textContent = state.ordersReturnView === "view-menu" ? t("menu") : t("home");
-      $("lblBackFromSupport").textContent = state.supportReturnView === "view-menu" ? t("menu") : t("home");
+      const prevView = state.navStack.length > 1 ? state.navStack[state.navStack.length - 2] : "view-home";
+      document.querySelectorAll(".lbl-back").forEach((el) => {
+        el.textContent = prevView === "view-home" ? t("home") : t("back");
+      });
 
       $("allGamesPageTitle").textContent = t("allGamesTitle");
       $("gameSearchInput").placeholder = t("gameSearchPlaceholder");
@@ -1601,34 +1697,6 @@
       renderGamePackages();
     }
 
-    function showPage(viewId) {
-      if (document.activeElement && typeof document.activeElement.blur === "function") {
-        document.activeElement.blur();
-      }
-      const isHome = viewId === "view-home";
-      $("homeChromeWrap").classList.toggle("hidden", !isHome);
-      $("homeFooterWrap").classList.toggle("hidden", !isHome);
-
-      [
-        "view-home",
-        "view-all-games",
-        "view-game",
-        "view-topup",
-        "view-topup-history",
-        "view-orders",
-        "view-giveaway",
-        "view-support",
-        "view-chat",
-        "view-noti",
-        "view-account",
-        "view-rules",
-        "view-menu"
-      ].forEach((id) => {
-        $(id).classList.toggle("hidden", id !== viewId);
-      });
-      window.scrollTo(0, 0);
-    }
-
     function applyImgSlot(imgEl, placeholderEl, url) {
       if (url) {
         imgEl.src = url;
@@ -1691,23 +1759,21 @@
       grid.querySelectorAll("[data-catalog-game]").forEach((btn) => {
         btn.addEventListener("click", () => {
           btn.blur();
-          openGamePage(btn.dataset.catalogGame, "view-all-games");
+          openGamePage(btn.dataset.catalogGame);
         });
       });
     }
 
-    function openGamePage(gameKey, returnView = "view-home") {
+    function openGamePage(gameKey) {
       const meta = state.games.find((g) => g.key === gameKey) || { key: gameKey, title: gameKey, needsZone: true };
       state.game = meta.key;
-      state.gameReturnView = returnView;
       state.selectedPkg = null;
-      $("lblBackFromGame").textContent = returnView === "view-all-games" ? t("back") : t("home");
       $("gamePageTitle").textContent = meta.title;
       $("gameServerIdWrap").classList.toggle("hidden", meta.needsZone === false);
       $("gameSelectedPkgName").textContent = t("nonePkg");
       $("gameSelectedPkgFinal").textContent = "0 Ks";
       renderGamePackages();
-      showPage("view-game");
+      navigateTo("view-game");
     }
 
     function renderGamePackages() {
@@ -1845,10 +1911,8 @@
 
         $("directSlipInput").value = "";
         showToast(state.lang === "en" ? "Package order submitted." : "Package order တင်ပြီးပါပြီ။");
-        state.ordersReturnView = "view-home";
-        $("lblBackFromOrders").textContent = t("home");
         renderTrackOrdersPage();
-        showPage("view-orders");
+        navigateTo("view-orders");
       } catch (err) {
         showToast(err.message || "Order error", true);
       }
@@ -1896,7 +1960,7 @@
         $("fullTopupForm").reset();
         showToast(state.demoMode ? "Top-up added. Check Wallet Top-Up History." : "Top-up request submitted.");
         renderWalletTopupHistoryPage();
-        showPage("view-topup-history");
+        navigateTo("view-topup-history");
       } catch (err) {
         showToast(err.message || "Top-up error", true);
       }
@@ -2244,7 +2308,11 @@
       $("authGateScreen").classList.add("hidden");
       $("mainAppShell").classList.remove("hidden");
       $("mainAppShell").classList.add("flex");
-      showPage("view-home");
+      state.navStack = ["view-home"];
+      try {
+        history.replaceState({ viewId: "view-home", depth: 1 }, "");
+      } catch {}
+      renderViewDOM("view-home");
       renderBalancesAndProfile();
       renderAllGamesCatalog();
       renderWalletTopupHistoryPage();
@@ -2256,6 +2324,7 @@
 
     function exitToAuthGate() {
       state.demoMode = false;
+      state.navStack = ["view-home"];
       $("demoPill").classList.add("hidden");
       $("mainAppShell").classList.add("hidden");
       $("mainAppShell").classList.remove("flex");
@@ -2454,7 +2523,7 @@
     $("homeLangToggleBtn").addEventListener("click", toggleLang);
     $("menuLangToggleBtn").addEventListener("click", toggleLang);
 
-    // Search in Select Game (View All)
+    // Search in Select Game
     $("gameSearchInput").addEventListener("input", renderAllGamesCatalog);
     $("clearGameSearchBtn").addEventListener("click", () => {
       $("gameSearchInput").value = "";
@@ -2462,91 +2531,72 @@
       $("gameSearchInput").focus();
     });
 
-    // Safe step-by-step Back Navigation
-    document.querySelectorAll(".back-home-btn").forEach((b) => {
-      b.addEventListener("click", () => showPage("view-home"));
+    // Step-by-step Back button handlers
+    document.querySelectorAll(".step-back-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        btn.blur();
+        stepBackOne();
+      });
     });
 
-    $("backFromGameBtn").addEventListener("click", () => showPage(state.gameReturnView || "view-home"));
-    $("backFromTopupBtn").addEventListener("click", () => showPage(state.topupReturnView || "view-home"));
-    $("backFromOrdersBtn").addEventListener("click", () => showPage(state.ordersReturnView || "view-home"));
-    $("backFromSupportBtn").addEventListener("click", () => showPage(state.supportReturnView || "view-home"));
-
-    $("cardWalletBtn").addEventListener("click", () => {
-      state.topupReturnView = "view-home";
-      $("lblBackFromTopup").textContent = t("home");
-      showPage("view-topup");
-    });
+    $("cardWalletBtn").addEventListener("click", () => navigateTo("view-topup"));
     $("cardOrdersBtn").addEventListener("click", () => {
-      state.ordersReturnView = "view-home";
-      $("lblBackFromOrders").textContent = t("home");
       renderTrackOrdersPage();
-      showPage("view-orders");
+      navigateTo("view-orders");
     });
     $("cardGiveawayBtn").addEventListener("click", () => {
       renderGiveawayPage();
-      showPage("view-giveaway");
+      navigateTo("view-giveaway");
     });
     $("cardSupportBtn").addEventListener("click", () => {
-      state.supportReturnView = "view-home";
-      $("lblBackFromSupport").textContent = t("home");
       renderSupportAndAlerts();
-      showPage("view-support");
+      navigateTo("view-support");
     });
 
     $("openNotiPageBtn").addEventListener("click", () => {
       state.unreadAlertCount = 0;
       updateAlertBadge();
       renderSupportAndAlerts();
-      showPage("view-noti");
+      navigateTo("view-noti");
     });
 
-    $("openMenuPageBtn").addEventListener("click", () => showPage("view-menu"));
+    $("openMenuPageBtn").addEventListener("click", () => navigateTo("view-menu"));
 
     $("menuItemAccountBtn").addEventListener("click", () => {
       renderBalancesAndProfile();
-      showPage("view-account");
+      navigateTo("view-account");
     });
-    $("menuItemWalletBtn").addEventListener("click", () => {
-      state.topupReturnView = "view-menu";
-      $("lblBackFromTopup").textContent = t("menu");
-      showPage("view-topup");
-    });
+    $("menuItemWalletBtn").addEventListener("click", () => navigateTo("view-topup"));
     $("menuItemTopupHistoryBtn").addEventListener("click", () => {
       renderWalletTopupHistoryPage();
-      showPage("view-topup-history");
+      navigateTo("view-topup-history");
     });
     $("menuItemOrdersBtn").addEventListener("click", () => {
-      state.ordersReturnView = "view-menu";
-      $("lblBackFromOrders").textContent = t("menu");
       renderTrackOrdersPage();
-      showPage("view-orders");
+      navigateTo("view-orders");
     });
     $("menuItemSupportBtn").addEventListener("click", () => {
-      state.supportReturnView = "view-menu";
-      $("lblBackFromSupport").textContent = t("menu");
       renderSupportAndAlerts();
-      showPage("view-support");
+      navigateTo("view-support");
     });
     $("menuItemAdminChatBtn").addEventListener("click", () => {
       renderSupportChatBox();
-      showPage("view-chat");
+      navigateTo("view-chat");
     });
-    $("menuItemRulesBtn").addEventListener("click", () => showPage("view-rules"));
-
-    $("backToMenuFromAccountBtn").addEventListener("click", () => showPage("view-menu"));
-    $("backToMenuFromTopupHistBtn").addEventListener("click", () => showPage("view-menu"));
-    $("backToMenuFromChatBtn").addEventListener("click", () => showPage("view-menu"));
-    $("backToMenuFromRulesBtn").addEventListener("click", () => showPage("view-menu"));
+    $("menuItemRulesBtn").addEventListener("click", () => navigateTo("view-rules"));
 
     document.querySelectorAll("[data-open-game]").forEach((btn) => {
-      btn.addEventListener("click", () => openGamePage(btn.dataset.openGame, "view-home"));
+      btn.addEventListener("click", () => {
+        btn.blur();
+        openGamePage(btn.dataset.openGame);
+      });
     });
 
     $("viewAllGamesBtn").addEventListener("click", () => {
       if ($("gameSearchInput")) $("gameSearchInput").value = "";
       renderAllGamesCatalog();
-      showPage("view-all-games");
+      navigateTo("view-all-games");
     });
 
     $("directPayMethod").addEventListener("change", (e) => {
@@ -2599,8 +2649,33 @@
       showToast(state.lang === "en" ? "Logged out." : "Log Out ထွက်ပြီးပါပြီ။");
     });
 
+    // Block accidental text selection / drag highlight on non-input elements
+    const isFormControl = (el) =>
+      el && el.closest && Boolean(el.closest("input, textarea, select"));
+
+    document.addEventListener("selectstart", (e) => {
+      if (!isFormControl(e.target)) {
+        clearSelection();
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener("pointerdown", () => {
+      clearSelection();
+    });
+
+    document.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!isFormControl(e.target)) {
+          clearSelection();
+        }
+      },
+      { passive: true }
+    );
+
     document.addEventListener("contextmenu", (e) => {
-      if (!["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) e.preventDefault();
+      if (!isFormControl(e.target)) e.preventDefault();
     });
 
     window.addEventListener("online", updateConnectionLight);
