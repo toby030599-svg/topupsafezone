@@ -84,6 +84,29 @@
       --tw-ring-offset-shadow: 0 0 #0000 !important;
     }
 
+    /* Touch device တွေမှာ scroll ဆွဲရင်း hover border ခရမ်းရောင် မတက်အောင် ပိတ်ထားခြင်း */
+    @media (hover: none) {
+      button:hover,
+      a:hover,
+      .vivid-card:hover,
+      .nav-pill-btn:hover,
+      .pkg-item:hover {
+        border-color: inherit !important;
+        background-color: inherit !important;
+      }
+      .vivid-card:hover {
+        border-color: var(--border-card) !important;
+      }
+      .nav-pill-btn:hover {
+        border-color: rgba(125, 211, 252, 0.35) !important;
+        background: linear-gradient(135deg, rgba(17, 27, 68, 0.95), rgba(30, 41, 92, 0.9)) !important;
+      }
+      .pkg-item:hover {
+        border-color: rgba(129, 140, 248, 0.2) !important;
+        background-color: #070b1e !important;
+      }
+    }
+
     .vivid-card {
       box-shadow: 0 10px 26px -14px rgba(56, 189, 248, 0.3) !important;
     }
@@ -1639,7 +1662,7 @@
       $("menuItemSupportTitle").textContent = t("menuSupportTitle");
       $("menuItemSupportSub").textContent = t("menuSupportSub");
       $("menuItemAdminChatTitle").textContent = t("menuAdminChatTitle");
-      $("menuItemAdminChatSub").textContent = t("menuAdminChatSub");
+      $("menuItemAdminChatSub").textContent = t("menuItemAdminChatSub");
       $("menuItemRulesTitle").textContent = t("menuRulesTitle");
       $("menuItemRulesSub").textContent = t("menuRulesSub");
       $("menuLogoutText").textContent = t("logoutText");
