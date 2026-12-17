@@ -9,16 +9,39 @@
   <style>
     :root {
       --bg-deep: #070b1e;
-      --bg-card: #101836;
+      --bg-top: #1d2b64;
+      --bg-card-top: rgba(19, 29, 66, 0.96);
+      --bg-card-bot: rgba(9, 14, 34, 0.98);
+      --border-card: rgba(125, 211, 252, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --surface-dark: #060a1b;
+      --header-bg: rgba(8, 13, 36, 0.95);
+      --marquee-bg: #0b1230;
     }
+
+    html.light-theme {
+      --bg-deep: #e2e8f0;
+      --bg-top: #f8fafc;
+      --bg-card-top: rgba(255, 255, 255, 0.96);
+      --bg-card-bot: rgba(241, 245, 249, 0.98);
+      --border-card: rgba(79, 70, 229, 0.22);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --surface-dark: #f1f5f9;
+      --header-bg: rgba(255, 255, 255, 0.95);
+      --marquee-bg: #eef2ff;
+    }
+
     html {
       scroll-behavior: smooth;
       overflow-x: hidden;
       overflow-y: auto;
     }
+
     body {
-      background: radial-gradient(circle at 50% 0%, #1d2b64 0%, var(--bg-deep) 62%);
-      color: #f8fafc;
+      background: radial-gradient(circle at 50% 0%, var(--bg-top) 0%, var(--bg-deep) 65%);
+      color: var(--text-main);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100dvh;
       overflow-x: hidden;
@@ -27,12 +50,60 @@
       -webkit-user-select: none;
       user-select: none;
       -webkit-touch-callout: none;
+      transition: background 0.25s ease, color 0.25s ease;
     }
+
+    html.light-theme .text-white {
+      color: #0f172a !important;
+    }
+    html.light-theme .text-slate-200,
+    html.light-theme .text-slate-300,
+    html.light-theme .text-slate-300\/80,
+    html.light-theme .text-slate-300\/75,
+    html.light-theme .text-slate-200\/85,
+    html.light-theme .text-slate-200\/90 {
+      color: #334155 !important;
+    }
+    html.light-theme .text-slate-400 {
+      color: #64748b !important;
+    }
+    html.light-theme .text-sky-100,
+    html.light-theme .text-sky-200,
+    html.light-theme .text-sky-200\/90 {
+      color: #0369a1 !important;
+    }
+    html.light-theme .text-sky-300 {
+      color: #0284c7 !important;
+    }
+    html.light-theme .text-purple-200,
+    html.light-theme .text-purple-300 {
+      color: #6d28d9 !important;
+    }
+    html.light-theme .text-amber-200,
+    html.light-theme .text-amber-300 {
+      color: #b45309 !important;
+    }
+    html.light-theme .text-cyan-200,
+    html.light-theme .text-cyan-300 {
+      color: #0e7490 !important;
+    }
+    html.light-theme .text-emerald-300 {
+      color: #047857 !important;
+    }
+    html.light-theme .bg-\[\#070b1e\],
+    html.light-theme .bg-\[\#0c132e\],
+    html.light-theme .bg-\[\#0c132e\]\/95,
+    html.light-theme .bg-\[\#101836\],
+    html.light-theme .bg-\[\#111b44\] {
+      background-color: rgba(255, 255, 255, 0.9) !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+    }
+
     input,
     select,
     textarea {
-      background-color: #060a1b !important;
-      color: #f8fafc !important;
+      background-color: var(--surface-dark) !important;
+      color: var(--text-main) !important;
       -webkit-user-select: text;
       user-select: text;
     }
@@ -40,29 +111,72 @@
     input:-webkit-autofill:hover,
     input:-webkit-autofill:focus,
     select:-webkit-autofill {
-      -webkit-text-fill-color: #f8fafc !important;
-      -webkit-box-shadow: 0 0 0px 1000px #060a1b inset !important;
-      box-shadow: 0 0 0px 1000px #060a1b inset !important;
+      -webkit-text-fill-color: var(--text-main) !important;
+      -webkit-box-shadow: 0 0 0px 1000px var(--surface-dark) inset !important;
+      box-shadow: 0 0 0px 1000px var(--surface-dark) inset !important;
       transition: background-color 5000s ease-in-out 0s;
     }
+
     .vivid-title {
+      background: linear-gradient(90deg, #0284c7 0%, #9333ea 52%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html:not(.light-theme) .vivid-title {
       background: linear-gradient(90deg, #7dd3fc 0%, #c084fc 52%, #fbbf24 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
     .vivid-btn {
       background: linear-gradient(90deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
-      color: #060b1e;
+      color: #060b1e !important;
     }
     .vivid-card {
-      background: linear-gradient(145deg, rgba(19, 29, 66, 0.96), rgba(9, 14, 34, 0.98));
-      border: 1px solid rgba(125, 211, 252, 0.28);
-      box-shadow: 0 10px 26px -14px rgba(56, 189, 248, 0.35);
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      background: linear-gradient(145deg, var(--bg-card-top), var(--bg-card-bot));
+      border: 1px solid var(--border-card);
+      box-shadow: 0 10px 26px -14px rgba(56, 189, 248, 0.3);
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.25s ease;
     }
     .vivid-card:hover {
       border-color: rgba(192, 132, 252, 0.72);
     }
+
+    .theme-switch-track {
+      position: relative;
+      width: 58px;
+      height: 30px;
+      border-radius: 9999px;
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+    }
+    .theme-switch-track.is-light {
+      background: #bae6fd;
+      border-color: #0284c7;
+    }
+    .theme-switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+    .theme-switch-track.is-light .theme-switch-thumb {
+      transform: translateX(28px);
+      background: #fef08a;
+      color: #92400e;
+    }
+
     .logo-shield {
       clip-path: polygon(50% 0%, 93% 22%, 93% 76%, 50% 100%, 7% 76%, 7% 22%);
       background: linear-gradient(145deg, #38bdf8, #c084fc, #fbbf24);
@@ -83,6 +197,14 @@
       border: 1px solid rgba(129, 140, 248, 0.45);
       box-shadow: 0 12px 30px -12px rgba(99, 102, 241, 0.55);
     }
+    html.light-theme .banner-vivid {
+      background: linear-gradient(125deg, #e0e7ff 0%, #f1f5f9 52%, #fae8ff 100%);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+    html.light-theme .banner-vivid h2 {
+      color: #0f172a !important;
+    }
+
     .marquee-track {
       display: flex;
       width: max-content;
@@ -101,6 +223,23 @@
   <section id="authGateScreen" class="flex min-h-dvh items-center justify-center px-4 py-8">
     <div class="w-full max-w-md rounded-3xl border border-sky-300/25 bg-[#0c132e]/95 p-6 shadow-2xl backdrop-blur-xl">
 
+      <!-- Top Bar: Language Toggle + Sliding Theme Switch -->
+      <div class="mb-4 flex items-center justify-between gap-2">
+        <button id="authLangToggleBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#070b1e] px-3 py-1.5 text-xs font-bold text-sky-200">
+          <i data-lucide="languages" class="h-3.5 w-3.5"></i>
+          <span id="authLangLabel">EN</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <span id="authThemeLabel" class="text-[11px] font-bold text-slate-300">Dark</span>
+          <button id="authThemeSwitch" type="button" role="switch" aria-checked="false" aria-label="Toggle Dark or Light Mode" class="theme-switch-track">
+            <span class="theme-switch-thumb">
+              <i id="authThemeIcon" data-lucide="moon" class="h-3.5 w-3.5"></i>
+            </span>
+          </button>
+        </div>
+      </div>
+
       <div class="mb-5 flex flex-col items-center text-center">
         <div class="logo-shield h-24 w-24 shadow-lg shadow-sky-500/20">
           <div class="logo-shield-inner">
@@ -110,12 +249,12 @@
         </div>
 
         <div class="mt-3.5 w-full rounded-2xl border border-indigo-400/25 bg-[#070b1e] px-3 py-2.5">
-          <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-sky-300">VIP GAMING PORTAL</p>
+          <p id="authPortalTag" class="text-[10px] font-bold uppercase tracking-[0.22em] text-sky-300">VIP GAMING PORTAL</p>
           <h1 class="vivid-title mt-0.5 whitespace-nowrap text-base font-black tracking-tight sm:text-lg">
             SafeZone Gaming Store Top-up
           </h1>
         </div>
-        <p class="mt-2 text-xs text-slate-300/80">အကောင့် ဝင်/ဖွင့်ပြီးမှ Store ထဲသို့ ဝင်ရောက်ပါမည်</p>
+        <p id="authSubtitle" class="mt-2 text-xs text-slate-300/80">အကောင့် ဝင်/ဖွင့်ပြီးမှ Store ထဲသို့ ဝင်ရောက်ပါမည်</p>
       </div>
 
       <div class="mb-4 grid grid-cols-2 gap-2 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-1">
@@ -125,15 +264,15 @@
 
       <form id="gateAuthForm" class="space-y-3">
         <div id="gateNameWrap" class="hidden">
-          <label class="mb-1 block text-xs font-medium text-slate-300">Display Name</label>
+          <label id="lblDisplayName" class="mb-1 block text-xs font-medium text-slate-300">Display Name</label>
           <input id="gateNameInput" type="text" placeholder="Your Gamer Name" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-sky-300 focus:outline-none" />
         </div>
         <div>
-          <label class="mb-1 block text-xs font-medium text-slate-300">Email</label>
+          <label id="lblEmail" class="mb-1 block text-xs font-medium text-slate-300">Email</label>
           <input id="gateEmailInput" type="email" required placeholder="name@example.com" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-sky-300 focus:outline-none" />
         </div>
         <div>
-          <label class="mb-1 block text-xs font-medium text-slate-300">Password</label>
+          <label id="lblPassword" class="mb-1 block text-xs font-medium text-slate-300">Password</label>
           <input id="gatePasswordInput" type="password" required minlength="6" placeholder="••••••••" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-sky-300 focus:outline-none" />
         </div>
         <button id="gateAuthSubmitBtn" type="submit" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black shadow-lg shadow-indigo-500/20 hover:opacity-95">
@@ -158,7 +297,7 @@
 
     <!-- HOME-ONLY HEADER + MARQUEE -->
     <div id="homeChromeWrap">
-      <header class="sticky top-0 z-30 border-b border-indigo-400/20 bg-[#080d24]/95 backdrop-blur-md">
+      <header class="sticky top-0 z-30 border-b border-indigo-400/20 backdrop-blur-md" style="background: var(--header-bg);">
         <div class="mx-auto flex max-w-md items-center justify-between gap-2 px-3 py-2.5 sm:max-w-3xl">
 
           <div class="flex min-w-0 items-center gap-2.5">
@@ -180,10 +319,14 @@
             </div>
           </div>
 
-          <div class="flex shrink-0 items-center gap-2">
+          <div class="flex shrink-0 items-center gap-1.5">
             <div aria-disabled="true" class="pointer-events-none flex select-none items-center rounded-full border border-sky-300/35 bg-[#111b44] px-2.5 py-1 text-xs font-extrabold text-sky-200">
               <span id="topWalletAmount" class="whitespace-nowrap">0 Ks +</span>
             </div>
+
+            <button id="homeLangToggleBtn" type="button" title="Switch Language" class="flex h-8 items-center justify-center rounded-full border border-indigo-400/30 bg-[#111b44] px-2 text-[10px] font-extrabold text-sky-200 hover:bg-indigo-900/60">
+              <span id="homeLangLabel">EN</span>
+            </button>
 
             <button id="openNotiPageBtn" type="button" title="Service & Maintenance Alerts" class="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#111b44] text-amber-300 hover:bg-indigo-900/60">
               <i data-lucide="bell" class="h-4 w-4"></i>
@@ -198,7 +341,7 @@
       </header>
 
       <!-- Fast Smooth Marquee -->
-      <div class="flex w-full items-center gap-2 overflow-hidden border-b border-indigo-400/15 bg-[#0b1230] px-3 py-1.5 text-[11px] text-sky-100">
+      <div class="flex w-full items-center gap-2 overflow-hidden border-b border-indigo-400/15 px-3 py-1.5 text-[11px] text-sky-100" style="background: var(--marquee-bg);">
         <span class="shrink-0 text-amber-300">
           <i data-lucide="megaphone" class="h-3.5 w-3.5"></i>
         </span>
@@ -226,7 +369,7 @@
               24/7 INSTANT RECHARGE
             </p>
           </div>
-          <div class="mt-3 w-fit rounded-full border border-amber-300/35 bg-black/30 px-3 py-1 text-[10px] font-bold text-amber-200">
+          <div id="bannerBonusBadge" class="mt-3 w-fit rounded-full border border-amber-300/35 bg-black/30 px-3 py-1 text-[10px] font-bold text-amber-200">
             🔥 WALLET BONUS +3% UP TO 500,000 Ks
           </div>
         </div>
@@ -240,7 +383,7 @@
               <i data-lucide="wallet" class="h-4 w-4"></i>
             </span>
             <div class="min-w-0 flex-1">
-              <p class="text-[10px] font-extrabold tracking-tight text-white">WALLET BALANCE</p>
+              <p id="cardWalletTitle" class="text-[10px] font-extrabold tracking-tight text-white">WALLET BALANCE</p>
               <p id="cardWalletBalanceText" class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-sky-200/90">
                 0 ကျပ် • ငွေဖြည့်
               </p>
@@ -255,7 +398,7 @@
               <i data-lucide="package-check" class="h-4 w-4"></i>
             </span>
             <div class="min-w-0 flex-1">
-              <p class="text-[10px] font-extrabold tracking-tight text-white">TRACK ORDERS</p>
+              <p id="cardOrdersTitle" class="text-[10px] font-extrabold tracking-tight text-white">TRACK ORDERS</p>
               <p id="cardOrdersSubText" class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-purple-200/90">
                 အော်ဒါ စစ်ဆေး
               </p>
@@ -270,8 +413,8 @@
               <i data-lucide="gift" class="h-4 w-4"></i>
             </span>
             <div class="min-w-0 flex-1">
-              <p class="text-[10px] font-extrabold tracking-tight text-white">GIVEAWAY AREA</p>
-              <p class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-amber-200/90">
+              <p id="cardGiveawayTitle" class="text-[10px] font-extrabold tracking-tight text-white">GIVEAWAY AREA</p>
+              <p id="cardGiveawaySub" class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-amber-200/90">
                 ကံစမ်းရန် • View
               </p>
             </div>
@@ -285,8 +428,8 @@
               <i data-lucide="headphones" class="h-4 w-4"></i>
             </span>
             <div class="min-w-0 flex-1">
-              <p class="text-[10px] font-extrabold tracking-tight text-white">SUPPORT</p>
-              <p class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-cyan-200/90">
+              <p id="cardSupportTitle" class="text-[10px] font-extrabold tracking-tight text-white">SUPPORT</p>
+              <p id="cardSupportSub" class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-cyan-200/90">
                 ဆက်သွယ်ရန် • 24/7
               </p>
             </div>
@@ -298,9 +441,9 @@
       <!-- TOP UP GAMES + Clean View All Button -->
       <section class="space-y-3 pt-1">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-black tracking-wide text-white sm:text-base">TOP UP GAMES</h2>
+          <h2 id="homeGamesHeading" class="text-sm font-black tracking-wide text-white sm:text-base">TOP UP GAMES</h2>
           <button id="viewAllGamesBtn" type="button" class="inline-flex items-center gap-1 rounded-xl border border-sky-300/35 bg-[#111b44] px-3 py-1 text-[11px] font-bold text-sky-200 hover:border-purple-300/60 hover:bg-indigo-900/50">
-            <span>View All</span>
+            <span id="viewAllBtnText">View All</span>
             <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
           </button>
         </div>
@@ -312,7 +455,7 @@
               <span id="mlbbCardPlaceholder" class="vivid-title text-sm font-black tracking-wider">MLBB LOGO</span>
             </div>
             <p class="mt-2 text-center text-xs font-black tracking-wide text-white">MOBILE LEGENDS</p>
-            <div class="vivid-btn mt-2 rounded-xl py-1.5 text-center text-[11px] font-extrabold">
+            <div id="mlbbCtaLabel" class="vivid-btn mt-2 rounded-xl py-1.5 text-center text-[11px] font-extrabold">
               Top Up Diamond
             </div>
           </button>
@@ -323,7 +466,7 @@
               <span id="pubgCardPlaceholder" class="vivid-title text-sm font-black tracking-wider">PUBG LOGO</span>
             </div>
             <p class="mt-2 text-center text-xs font-black tracking-wide text-white">PUBG MOBILE</p>
-            <div class="vivid-btn mt-2 rounded-xl py-1.5 text-center text-[11px] font-extrabold">
+            <div id="pubgCtaLabel" class="vivid-btn mt-2 rounded-xl py-1.5 text-center text-[11px] font-extrabold">
               Top Up UC
             </div>
           </button>
@@ -331,17 +474,17 @@
       </section>
     </main>
 
-    <!-- FULL SCREEN PAGE: VIEW ALL GAMES (Scrollable catalog for current & future games) -->
+    <!-- FULL SCREEN PAGE: VIEW ALL GAMES -->
     <section id="view-all-games" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200 hover:bg-indigo-900/50">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span>Home</span>
+          <span class="lbl-home">Home</span>
         </button>
-        <h2 class="text-base font-extrabold text-white">All Games</h2>
+        <h2 id="allGamesPageTitle" class="text-base font-extrabold text-white">All Games</h2>
       </div>
 
-      <p class="text-xs text-slate-300/80">
+      <p id="allGamesPageDesc" class="text-xs text-slate-300/80">
         ရွေးချယ်ဝယ်ယူလိုသော ဂိမ်းကို နှိပ်ပါ (ဂိမ်းအသစ်များ ထပ်တိုးလာပါက ဤစာရင်းတွင် အလိုအလျောက် ပေါ်လာပါမည်)
       </p>
 
@@ -353,7 +496,7 @@
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200 hover:bg-indigo-900/50">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span>Home</span>
+          <span class="lbl-home">Home</span>
         </button>
         <h2 id="gamePageTitle" class="text-base font-extrabold text-white">Game Packages</h2>
       </div>
@@ -361,7 +504,7 @@
       <div class="vivid-card space-y-4 rounded-2xl p-4">
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
-            <label class="mb-1 block text-xs font-semibold text-slate-300">Server / Region</label>
+            <label id="lblServerRegion" class="mb-1 block text-xs font-semibold text-slate-300">Server / Region</label>
             <select id="gameServerSelect" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-xs">
               <option value="Myanmar / Global">Myanmar / Global</option>
               <option value="Indonesia">Indonesia</option>
@@ -370,11 +513,11 @@
             </select>
           </div>
           <div>
-            <label class="mb-1 block text-xs font-semibold text-slate-300">Player ID</label>
+            <label id="lblPlayerId" class="mb-1 block text-xs font-semibold text-slate-300">Player ID</label>
             <input id="gamePlayerIdInput" type="text" placeholder="e.g. 123456789" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-xs" />
           </div>
           <div id="gameServerIdWrap">
-            <label class="mb-1 block text-xs font-semibold text-slate-300">Zone / Server ID</label>
+            <label id="lblZoneId" class="mb-1 block text-xs font-semibold text-slate-300">Zone / Server ID</label>
             <input id="gameServerIdInput" type="text" placeholder="e.g. 1234" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-xs" />
           </div>
         </div>
@@ -388,7 +531,7 @@
           </div>
           <label class="flex items-center gap-1.5 text-xs text-slate-300">
             <input id="gameRiskCheckbox" type="checkbox" class="rounded border-indigo-400/40" />
-            <span>Risk ID</span>
+            <span id="lblRiskId">Risk ID</span>
           </label>
         </div>
 
@@ -396,7 +539,7 @@
 
         <div class="space-y-3 border-t border-indigo-400/20 pt-4">
           <div class="flex items-center justify-between text-xs">
-            <span class="text-slate-300/80">Selected: <strong id="gameSelectedPkgName" class="text-white">None</strong></span>
+            <span class="text-slate-300/80"><span id="lblSelectedPkg">Selected</span>: <strong id="gameSelectedPkgName" class="text-white">None</strong></span>
             <span class="text-sm font-extrabold text-amber-300" id="gameSelectedPkgFinal">0 Ks</span>
           </div>
 
@@ -421,47 +564,47 @@
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span>Home</span>
+          <span class="lbl-home">Home</span>
         </button>
-        <h2 class="text-base font-extrabold text-white">Wallet Balance & Top-Up</h2>
+        <h2 id="topupPageTitle" class="text-base font-extrabold text-white">Wallet Balance & Top-Up</h2>
       </div>
 
       <div class="vivid-card space-y-4 rounded-2xl p-5">
         <div class="flex items-center justify-between rounded-xl border border-sky-300/25 bg-[#070b1e] p-3.5">
-          <span class="text-xs font-semibold text-slate-300">Current Wallet</span>
+          <span id="lblCurrentWallet" class="text-xs font-semibold text-slate-300">Current Wallet</span>
           <span id="pageWalletBalance" class="text-base font-black text-amber-300">0 Ks</span>
         </div>
 
         <div class="space-y-1 rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3.5 text-xs text-slate-200">
-          <p class="font-bold text-sky-300">Payment Accounts</p>
+          <p id="lblPaymentAccounts" class="font-bold text-sky-300">Payment Accounts</p>
           <p id="kpayInfoText">KBZPay: 09-770000000 (SafeZone)</p>
           <p id="waveInfoText">WavePay: 09-770000000 (SafeZone)</p>
         </div>
 
         <form id="fullTopupForm" class="space-y-3">
           <div>
-            <label class="mb-1 block text-xs font-semibold text-slate-300">Payment Method</label>
+            <label id="lblPayMethod" class="mb-1 block text-xs font-semibold text-slate-300">Payment Method</label>
             <select id="fullTopupMethod" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-sm">
               <option value="KBZPay">KBZPay</option>
               <option value="WavePay">WavePay</option>
             </select>
           </div>
           <div>
-            <label class="mb-1 block text-xs font-semibold text-slate-300">Amount (Min 5,000 Ks)</label>
+            <label id="lblTopupAmount" class="mb-1 block text-xs font-semibold text-slate-300">Amount (Min 5,000 Ks)</label>
             <input id="fullTopupAmount" type="number" min="5000" step="100" required placeholder="5000" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="mb-1 block text-xs font-semibold text-slate-300">Slip Reference / Image URL</label>
+            <label id="lblSlipRef" class="mb-1 block text-xs font-semibold text-slate-300">Slip Reference / Image URL</label>
             <input id="fullTopupSlip" type="text" required placeholder="Last 6 digits or slip link" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-sm" />
           </div>
-          <button type="submit" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black">
+          <button id="submitTopupBtn" type="submit" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black">
             Submit Top-Up
           </button>
         </form>
       </div>
 
       <div class="vivid-card space-y-2.5 rounded-2xl p-4 text-xs">
-        <h3 class="font-bold text-sky-300">Wallet History</h3>
+        <h3 id="lblWalletHistory" class="font-bold text-sky-300">Wallet History</h3>
         <div id="fullWalletHistoryBox" class="space-y-2"></div>
       </div>
     </section>
@@ -471,14 +614,14 @@
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span>Home</span>
+          <span class="lbl-home">Home</span>
         </button>
-        <h2 class="text-base font-extrabold text-white">Track Orders</h2>
+        <h2 id="ordersPageTitle" class="text-base font-extrabold text-white">Track Orders</h2>
       </div>
 
       <div class="vivid-card space-y-2.5 rounded-2xl border-amber-300/35 p-4 text-xs">
         <div class="flex items-center justify-between">
-          <h3 class="font-black text-amber-300">⏳ PENDING</h3>
+          <h3 id="lblBucketPending" class="font-black text-amber-300">⏳ PENDING</h3>
           <span id="countPendingOrders" class="rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-bold text-amber-200">0</span>
         </div>
         <div id="boxPendingOrders" class="space-y-2"></div>
@@ -486,7 +629,7 @@
 
       <div class="vivid-card space-y-2.5 rounded-2xl border-emerald-400/35 p-4 text-xs">
         <div class="flex items-center justify-between">
-          <h3 class="font-black text-emerald-300">✅ DONE</h3>
+          <h3 id="lblBucketDone" class="font-black text-emerald-300">✅ DONE</h3>
           <span id="countDoneOrders" class="rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] font-bold text-emerald-200">0</span>
         </div>
         <div id="boxDoneOrders" class="space-y-2"></div>
@@ -494,7 +637,7 @@
 
       <div class="vivid-card space-y-2.5 rounded-2xl border-rose-400/35 p-4 text-xs">
         <div class="flex items-center justify-between">
-          <h3 class="font-black text-rose-300">❌ REJECT</h3>
+          <h3 id="lblBucketReject" class="font-black text-rose-300">❌ REJECT</h3>
           <span id="countRejectOrders" class="rounded-full bg-rose-400/20 px-2 py-0.5 text-[10px] font-bold text-rose-200">0</span>
         </div>
         <div id="boxRejectOrders" class="space-y-2"></div>
@@ -506,9 +649,9 @@
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span>Home</span>
+          <span class="lbl-home">Home</span>
         </button>
-        <h2 class="text-base font-extrabold text-white">Giveaway Area</h2>
+        <h2 id="giveawayPageTitle" class="text-base font-extrabold text-white">Giveaway Area</h2>
       </div>
       <div id="giveawayAreaBox" class="vivid-card space-y-3 rounded-2xl p-5 text-xs"></div>
       <div id="giveawayHistoryBox" class="vivid-card space-y-2.5 rounded-2xl p-4 text-xs"></div>
@@ -519,22 +662,22 @@
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span>Home</span>
+          <span class="lbl-home">Home</span>
         </button>
-        <h2 class="text-base font-extrabold text-white">Support</h2>
+        <h2 id="supportPageTitle" class="text-base font-extrabold text-white">Support</h2>
       </div>
 
       <div class="vivid-card space-y-2.5 rounded-2xl p-4 text-xs">
-        <h3 class="font-black text-sky-300">Official Channels & Contacts</h3>
+        <h3 id="lblOfficialChannels" class="font-black text-sky-300">Official Channels & Contacts</h3>
         <div id="supportLinksGrid" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
       </div>
 
       <div class="vivid-card space-y-3 rounded-2xl p-4 text-xs">
-        <h3 class="font-black text-amber-300">Direct Chat with Admin</h3>
+        <h3 id="lblDirectChat" class="font-black text-amber-300">Direct Chat with Admin</h3>
         <div id="supportChatBox" class="h-56 space-y-2 overflow-y-auto rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3"></div>
         <form id="supportChatForm" class="flex gap-2">
           <input id="supportChatInput" type="text" placeholder="Admin ထံ စာပို့ရန်..." class="flex-1 rounded-xl border border-indigo-400/30 px-3 py-2 text-xs" />
-          <button type="submit" class="vivid-btn rounded-xl px-4 py-2 font-extrabold">Send</button>
+          <button id="btnChatSend" type="submit" class="vivid-btn rounded-xl px-4 py-2 font-extrabold">Send</button>
         </form>
       </div>
     </section>
@@ -544,58 +687,102 @@
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span>Home</span>
+          <span class="lbl-home">Home</span>
         </button>
-        <h2 class="text-base font-extrabold text-white">Service & Maintenance Alerts</h2>
+        <h2 id="notiPageTitle" class="text-base font-extrabold text-white">Service & Maintenance Alerts</h2>
       </div>
       <div id="maintenanceStatusCard" class="rounded-2xl border border-amber-300/30 bg-amber-400/10 p-4 text-xs text-amber-200"></div>
       <div id="notiAlertsList" class="vivid-card space-y-2.5 rounded-2xl p-4 text-xs"></div>
     </section>
 
-    <!-- FULL SCREEN PAGE: ACCOUNT & TIER DETAIL (Opened when clicking Account in Menu) -->
+    <!-- FULL SCREEN PAGE: ACCOUNT (Clean overview layout, not collapsed accordion) -->
     <section id="view-account" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button id="backToMenuFromAccountBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span>Menu</span>
+          <span class="lbl-menu">Menu</span>
         </button>
-        <h2 class="text-base font-extrabold text-white">Account & Tier</h2>
+        <h2 id="accountPageTitle" class="text-base font-extrabold text-white">Account</h2>
       </div>
 
-      <div class="vivid-card space-y-3 rounded-2xl p-5 text-xs">
-        <p id="accountDetailName" class="text-base font-black text-white"></p>
-        <p id="accountDetailEmail" class="text-slate-300"></p>
-        <p id="accountDetailTier" class="font-bold text-sky-300"></p>
-        <p id="accountDetailWallet" class="font-bold text-amber-300"></p>
+      <div class="vivid-card divide-y divide-indigo-400/15 rounded-2xl px-4 text-xs">
+        <div class="flex items-center justify-between py-3.5">
+          <span id="lblAccountName" class="text-slate-400">Name</span>
+          <span id="accountDetailName" class="font-bold text-white"></span>
+        </div>
+        <div class="flex items-center justify-between py-3.5">
+          <span id="lblAccountEmail" class="text-slate-400">Email</span>
+          <span id="accountDetailEmail" class="font-semibold text-slate-200"></span>
+        </div>
+        <div class="flex items-center justify-between py-3.5">
+          <span id="lblAccountTier" class="text-slate-400">Member Tier</span>
+          <span id="accountDetailTier" class="font-bold text-sky-300"></span>
+        </div>
+        <div class="flex items-center justify-between py-3.5">
+          <span id="lblAccountWallet" class="text-slate-400">Wallet Balance</span>
+          <span id="accountDetailWallet" class="font-extrabold text-amber-300"></span>
+        </div>
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: STORE RULES DETAIL (Opened when clicking Rules in Menu) -->
+    <!-- FULL SCREEN PAGE: STORE RULES DETAIL -->
     <section id="view-rules" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button id="backToMenuFromRulesBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span>Menu</span>
+          <span class="lbl-menu">Menu</span>
         </button>
-        <h2 class="text-base font-extrabold text-white">Store Rules & Info</h2>
+        <h2 id="rulesPageTitle" class="text-base font-extrabold text-white">Store Rules & Info</h2>
       </div>
 
-      <div class="vivid-card space-y-2.5 rounded-2xl p-5 text-xs leading-relaxed text-slate-200">
-        <p>• Player ID နှင့် Server / Zone ID ကို မှန်ကန်စွာ စစ်ဆေးပြီးမှ ဝယ်ယူပါ။</p>
-        <p>• မှားယွင်းထည့်သွင်းသော ID များအတွက် ပြန်အမ်းရန် ခက်ခဲနိုင်ပါသည်။</p>
-        <p>• Wallet Top-Up ပြုလုပ်ရာတွင် Slip Reference / Transaction ID ကို မှန်ကန်စွာ ထည့်သွင်းပါ။</p>
-        <p>• ကြန့်ကြာမှု သို့မဟုတ် အကူအညီ လိုအပ်ပါက Support မှ Admin ထံ တိုက်ရိုက် ဆက်သွယ်နိုင်ပါသည်။</p>
-      </div>
+      <div id="rulesContentBox" class="vivid-card space-y-2.5 rounded-2xl p-5 text-xs leading-relaxed text-slate-200"></div>
     </section>
 
-    <!-- FULL SCREEN PAGE: CLEAN MENU (Navigation items only; opens sub-pages when tapped) -->
+    <!-- FULL SCREEN PAGE: CLEAN MENU (Navigation items + Sliding Theme Switch + Language Switcher) -->
     <section id="view-menu" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
-          <span>Home</span>
+          <span class="lbl-home">Home</span>
         </button>
-        <h2 class="text-base font-extrabold text-white">Menu</h2>
+        <h2 class="lbl-menu text-base font-extrabold text-white">Menu</h2>
+      </div>
+
+      <!-- Appearance & Language Controls -->
+      <div class="vivid-card space-y-3 rounded-2xl p-3.5 text-xs">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
+              <i data-lucide="sun-moon" class="h-4 w-4"></i>
+            </span>
+            <div>
+              <p id="menuThemeTitle" class="font-bold text-white">Dark / Light Mode</p>
+              <p id="menuThemeStateText" class="text-[11px] text-slate-400">Dark Mode</p>
+            </div>
+          </div>
+
+          <button id="menuThemeSwitch" type="button" role="switch" aria-checked="false" aria-label="Toggle Dark or Light Mode" class="theme-switch-track">
+            <span class="theme-switch-thumb">
+              <i id="menuThemeIcon" data-lucide="moon" class="h-3.5 w-3.5"></i>
+            </span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between border-t border-indigo-400/15 pt-3">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-400/20 text-sky-300">
+              <i data-lucide="languages" class="h-4 w-4"></i>
+            </span>
+            <div>
+              <p id="menuLangTitle" class="font-bold text-white">Language</p>
+              <p id="menuLangDesc" class="text-[11px] text-slate-400">မြန်မာ / English</p>
+            </div>
+          </div>
+
+          <button id="menuLangToggleBtn" type="button" class="rounded-xl border border-sky-300/35 bg-[#070b1e] px-3 py-1.5 text-xs font-extrabold text-sky-200">
+            <span id="menuLangBtnText">English</span>
+          </button>
+        </div>
       </div>
 
       <div class="space-y-2.5 text-xs">
@@ -605,8 +792,8 @@
               <i data-lucide="user-check" class="h-4 w-4"></i>
             </span>
             <div>
-              <p class="font-bold text-white">Account & Member Tier</p>
-              <p class="text-[11px] text-slate-400">အကောင့် အချက်အလက်နှင့် Discount အဆင့်</p>
+              <p id="menuItemAccountTitle" class="font-bold text-white">Account</p>
+              <p id="menuItemAccountSub" class="text-[11px] text-slate-400">အကောင့် အချက်အလက်နှင့် Tier</p>
             </div>
           </div>
           <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
@@ -618,8 +805,8 @@
               <i data-lucide="wallet" class="h-4 w-4"></i>
             </span>
             <div>
-              <p class="font-bold text-white">Wallet & Top-Up</p>
-              <p class="text-[11px] text-slate-400">ငွေဖြည့်ရန် နှင့် Wallet History</p>
+              <p id="menuItemWalletTitle" class="font-bold text-white">Wallet & Top-Up</p>
+              <p id="menuItemWalletSub" class="text-[11px] text-slate-400">ငွေဖြည့်ရန် နှင့် Wallet History</p>
             </div>
           </div>
           <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
@@ -631,8 +818,8 @@
               <i data-lucide="package-check" class="h-4 w-4"></i>
             </span>
             <div>
-              <p class="font-bold text-white">Track Orders</p>
-              <p class="text-[11px] text-slate-400">Pending / Done / Reject အော်ဒါများ</p>
+              <p id="menuItemOrdersTitle" class="font-bold text-white">Track Orders</p>
+              <p id="menuItemOrdersSub" class="text-[11px] text-slate-400">Pending / Done / Reject အော်ဒါများ</p>
             </div>
           </div>
           <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
@@ -644,8 +831,8 @@
               <i data-lucide="headphones" class="h-4 w-4"></i>
             </span>
             <div>
-              <p class="font-bold text-white">Support & Admin Chat</p>
-              <p class="text-[11px] text-slate-400">Telegram / Viber / FB / TikTok & Chat</p>
+              <p id="menuItemSupportTitle" class="font-bold text-white">Support & Admin Chat</p>
+              <p id="menuItemSupportSub" class="text-[11px] text-slate-400">Telegram / Viber / FB / TikTok & Chat</p>
             </div>
           </div>
           <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
@@ -657,8 +844,8 @@
               <i data-lucide="file-text" class="h-4 w-4"></i>
             </span>
             <div>
-              <p class="font-bold text-white">Store Rules & Info</p>
-              <p class="text-[11px] text-slate-400">ဝယ်ယူမှု စည်းမျဉ်းများ</p>
+              <p id="menuItemRulesTitle" class="font-bold text-white">Store Rules & Info</p>
+              <p id="menuItemRulesSub" class="text-[11px] text-slate-400">ဝယ်ယူမှု စည်းမျဉ်းများ</p>
             </div>
           </div>
           <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
@@ -666,13 +853,13 @@
 
         <button id="menuLogoutBtn" type="button" class="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl border border-rose-500/40 bg-rose-500/15 py-3 font-extrabold text-rose-300 hover:bg-rose-500/25">
           <i data-lucide="log-out" class="h-4 w-4"></i>
-          <span>Logout / Exit Demo</span>
+          <span id="menuLogoutText">Logout / Exit Demo</span>
         </button>
       </div>
     </section>
 
-    <footer id="homeFooterWrap" class="mt-auto border-t border-indigo-400/15 bg-[#070b1e]/90 py-4 text-center text-xs text-slate-400">
-      © <span id="copyrightYear">2026</span> SafeZone Gaming Store Top-up. All rights reserved.
+    <footer id="homeFooterWrap" class="mt-auto border-t border-indigo-400/15 py-4 text-center text-xs text-slate-400" style="background: var(--header-bg);">
+      © <span id="copyrightYear">2026</span> SafeZone Gaming Store Top-up. <span id="footerRightsText">All rights reserved.</span>
     </footer>
   </div>
 
@@ -730,10 +917,9 @@
     const IGN_ENDPOINT = "";
     const MIN_TOPUP = 5000;
 
-    // Add more games here or via Firebase `config.games` as your catalog grows
     const DEFAULT_GAMES = [
-      { key: "MLBB", title: "MOBILE LEGENDS", cta: "Top Up Diamond", needsZone: true, imageUrl: "" },
-      { key: "PUBG", title: "PUBG MOBILE", cta: "Top Up UC", needsZone: false, imageUrl: "" }
+      { key: "MLBB", title: "MOBILE LEGENDS", ctaMy: "Top Up Diamond", ctaEn: "Top Up Diamond", needsZone: true, imageUrl: "" },
+      { key: "PUBG", title: "PUBG MOBILE", ctaMy: "Top Up UC", ctaEn: "Top Up UC", needsZone: false, imageUrl: "" }
     ];
 
     const FALLBACK_PACKAGES = {
@@ -752,6 +938,213 @@
       ]
     };
 
+    const I18N = {
+      my: {
+        langToggleShort: "EN",
+        langSwitchTo: "English",
+        darkLabel: "Dark",
+        lightLabel: "Light",
+        darkModeName: "Dark Mode",
+        lightModeName: "Light Mode",
+        authSubtitle: "အကောင့် ဝင်/ဖွင့်ပြီးမှ Store ထဲသို့ ဝင်ရောက်ပါမည်",
+        modeLogin: "Login",
+        modeCreate: "Create Account",
+        lblDisplayName: "Display Name",
+        lblEmail: "Email",
+        lblPassword: "Password",
+        btnLoginEnter: "Login & Enter Store",
+        btnCreateEnter: "Create Account & Enter",
+        forgotPw: "Forgot password",
+        demoBtn: "⚡ Enter Demo Mode",
+        marqueeDefault: "SafeZone Gaming Store • Wallet ဖြင့် Diamond နှင့် UC များကို ၂၄ နာရီ ချက်ချင်းဝယ်ယူနိုင်ပါပြီ။",
+        bannerTitle: "မြန်ဆန်စိတ်ချရသော Diamond & UC",
+        bannerSub: "24/7 INSTANT RECHARGE",
+        bannerBadge: "🔥 WALLET BONUS +3% UP TO 500,000 Ks",
+        cardWalletTitle: "WALLET BALANCE",
+        cardWalletSubSuffix: "ငွေဖြည့်",
+        cardOrdersTitle: "TRACK ORDERS",
+        cardOrdersDefault: "အော်ဒါ စစ်ဆေး",
+        cardGiveawayTitle: "GIVEAWAY AREA",
+        cardGiveawaySub: "ကံစမ်းရန် • View",
+        cardSupportTitle: "SUPPORT",
+        cardSupportSub: "ဆက်သွယ်ရန် • 24/7",
+        homeGamesHeading: "TOP UP GAMES",
+        viewAllBtn: "View All",
+        home: "Home",
+        menu: "Menu",
+        allGamesTitle: "All Games",
+        allGamesDesc: "ရွေးချယ်ဝယ်ယူလိုသော ဂိမ်းကို နှိပ်ပါ (ဂိမ်းအသစ်များ ထပ်တိုးလာပါက ဤစာရင်းတွင် အလိုအလျောက် ပေါ်လာပါမည်)",
+        serverRegion: "Server / Region",
+        playerId: "Player ID",
+        zoneId: "Zone / Server ID",
+        checkIgn: "Check IGN",
+        ignNotChecked: "IGN not checked",
+        riskId: "Risk ID",
+        selectedPkg: "Selected",
+        nonePkg: "None",
+        buyNow: "Buy Now",
+        topupTitle: "Wallet Balance & Top-Up",
+        currentWallet: "Current Wallet",
+        paymentAccounts: "Payment Accounts",
+        payMethod: "Payment Method",
+        topupAmount: "Amount (Min 5,000 Ks)",
+        slipRef: "Slip Reference / Image URL",
+        submitTopup: "Submit Top-Up",
+        walletHistory: "Wallet History",
+        noWalletHistory: "No wallet history yet.",
+        ordersTitle: "Track Orders",
+        bucketPending: "⏳ PENDING",
+        bucketDone: "✅ DONE",
+        bucketReject: "❌ REJECT",
+        emptyPending: "Pending order မရှိသေးပါ။",
+        emptyDone: "Done ဖြစ်သော order မရှိသေးပါ။",
+        emptyReject: "Reject ဖြစ်သော order မရှိသေးပါ။",
+        giveawayTitle: "Giveaway Area",
+        giveawayEmptyTitle: "🎁 Giveaway Area",
+        giveawayEmptyDesc: "လက်ရှိတွင် Giveaway Event မစတင်သေးပါ။ Admin ဘက်မှ စတင်သည့်အခါ ဤနေရာတွင် ပေါ်လာပါမည်။",
+        pastGiveaways: "Past Giveaways",
+        noPastGiveaways: "ယခင် Giveaway မှတ်တမ်း မရှိသေးပါ။",
+        supportTitle: "Support",
+        officialChannels: "Official Channels & Contacts",
+        directChat: "Direct Chat with Admin",
+        chatPlaceholder: "Admin ထံ စာပို့ရန်...",
+        sendBtn: "Send",
+        noMessages: "No messages yet.",
+        notiTitle: "Service & Maintenance Alerts",
+        serviceOkTitle: "✅ Service Status",
+        serviceOkDesc: "All services are running normally.",
+        noAlerts: "Maintenance / Top-up alert ကြေညာချက် မရှိသေးပါ။",
+        accountTitle: "Account",
+        lblName: "Name",
+        lblTier: "Member Tier",
+        lblWallet: "Wallet Balance",
+        rulesTitle: "Store Rules & Info",
+        rulesList: [
+          "• Player ID နှင့် Server / Zone ID ကို မှန်ကန်စွာ စစ်ဆေးပြီးမှ ဝယ်ယူပါ။",
+          "• မှားယွင်းထည့်သွင်းသော ID များအတွက် ပြန်အမ်းရန် ခက်ခဲနိုင်ပါသည်။",
+          "• Wallet Top-Up ပြုလုပ်ရာတွင် Slip Reference / Transaction ID ကို မှန်ကန်စွာ ထည့်သွင်းပါ။",
+          "• ကြန့်ကြာမှု သို့မဟုတ် အကူအညီ လိုအပ်ပါက Support မှ Admin ထံ တိုက်ရိုက် ဆက်သွယ်နိုင်ပါသည်။"
+        ],
+        menuThemeTitle: "Dark / Light Mode",
+        menuLangTitle: "Language",
+        menuLangDesc: "မြန်မာ / English",
+        menuAccountTitle: "Account",
+        menuAccountSub: "အကောင့် အချက်အလက်နှင့် Tier",
+        menuWalletTitle: "Wallet & Top-Up",
+        menuWalletSub: "ငွေဖြည့်ရန် နှင့် Wallet History",
+        menuOrdersTitle: "Track Orders",
+        menuOrdersSub: "Pending / Done / Reject အော်ဒါများ",
+        menuSupportTitle: "Support & Admin Chat",
+        menuSupportSub: "Telegram / Viber / FB / TikTok & Chat",
+        menuRulesTitle: "Store Rules & Info",
+        menuRulesSub: "ဝယ်ယူမှု စည်းမျဉ်းများ",
+        logoutText: "Logout / Exit Demo",
+        rightsText: "All rights reserved."
+      },
+      en: {
+        langToggleShort: "MY",
+        langSwitchTo: "မြန်မာ",
+        darkLabel: "Dark",
+        lightLabel: "Light",
+        darkModeName: "Dark Mode",
+        lightModeName: "Light Mode",
+        authSubtitle: "Sign in or create an account to enter the store",
+        modeLogin: "Login",
+        modeCreate: "Create Account",
+        lblDisplayName: "Display Name",
+        lblEmail: "Email",
+        lblPassword: "Password",
+        btnLoginEnter: "Login & Enter Store",
+        btnCreateEnter: "Create Account & Enter",
+        forgotPw: "Forgot password",
+        demoBtn: "⚡ Enter Demo Mode",
+        marqueeDefault: "SafeZone Gaming Store • Instant 24/7 Diamond & UC top-up with Wallet.",
+        bannerTitle: "Fast & Trusted Diamond & UC",
+        bannerSub: "24/7 INSTANT RECHARGE",
+        bannerBadge: "🔥 WALLET BONUS +3% UP TO 500,000 Ks",
+        cardWalletTitle: "WALLET BALANCE",
+        cardWalletSubSuffix: "Top-Up",
+        cardOrdersTitle: "TRACK ORDERS",
+        cardOrdersDefault: "Check Orders",
+        cardGiveawayTitle: "GIVEAWAY AREA",
+        cardGiveawaySub: "Win Prizes • View",
+        cardSupportTitle: "SUPPORT",
+        cardSupportSub: "Contact • 24/7",
+        homeGamesHeading: "TOP UP GAMES",
+        viewAllBtn: "View All",
+        home: "Home",
+        menu: "Menu",
+        allGamesTitle: "All Games",
+        allGamesDesc: "Tap a game to top up. New games added to your catalog will appear here automatically.",
+        serverRegion: "Server / Region",
+        playerId: "Player ID",
+        zoneId: "Zone / Server ID",
+        checkIgn: "Check IGN",
+        ignNotChecked: "IGN not checked",
+        riskId: "Risk ID",
+        selectedPkg: "Selected",
+        nonePkg: "None",
+        buyNow: "Buy Now",
+        topupTitle: "Wallet Balance & Top-Up",
+        currentWallet: "Current Wallet",
+        paymentAccounts: "Payment Accounts",
+        payMethod: "Payment Method",
+        topupAmount: "Amount (Min 5,000 Ks)",
+        slipRef: "Slip Reference / Image URL",
+        submitTopup: "Submit Top-Up",
+        walletHistory: "Wallet History",
+        noWalletHistory: "No wallet history yet.",
+        ordersTitle: "Track Orders",
+        bucketPending: "⏳ PENDING",
+        bucketDone: "✅ DONE",
+        bucketReject: "❌ REJECT",
+        emptyPending: "No pending orders.",
+        emptyDone: "No completed orders.",
+        emptyReject: "No rejected orders.",
+        giveawayTitle: "Giveaway Area",
+        giveawayEmptyTitle: "🎁 Giveaway Area",
+        giveawayEmptyDesc: "No active giveaway right now. Events started by Admin will show here.",
+        pastGiveaways: "Past Giveaways",
+        noPastGiveaways: "No past giveaways yet.",
+        supportTitle: "Support",
+        officialChannels: "Official Channels & Contacts",
+        directChat: "Direct Chat with Admin",
+        chatPlaceholder: "Send a message to Admin...",
+        sendBtn: "Send",
+        noMessages: "No messages yet.",
+        notiTitle: "Service & Maintenance Alerts",
+        serviceOkTitle: "✅ Service Status",
+        serviceOkDesc: "All services are running normally.",
+        noAlerts: "No service or maintenance alerts yet.",
+        accountTitle: "Account",
+        lblName: "Name",
+        lblTier: "Member Tier",
+        lblWallet: "Wallet Balance",
+        rulesTitle: "Store Rules & Info",
+        rulesList: [
+          "• Double-check your Player ID and Server / Zone ID before placing an order.",
+          "• Orders sent to an incorrect ID may not be refundable.",
+          "• Enter the exact Slip Reference / Transaction ID when submitting a Wallet Top-Up.",
+          "• Contact Support if you need help or have any questions."
+        ],
+        menuThemeTitle: "Dark / Light Mode",
+        menuLangTitle: "Language",
+        menuLangDesc: "Myanmar / English",
+        menuAccountTitle: "Account",
+        menuAccountSub: "Profile info & member tier",
+        menuWalletTitle: "Wallet & Top-Up",
+        menuWalletSub: "Add funds & view wallet history",
+        menuOrdersTitle: "Track Orders",
+        menuOrdersSub: "Pending / Done / Reject orders",
+        menuSupportTitle: "Support & Admin Chat",
+        menuSupportSub: "Telegram / Viber / FB / TikTok & Chat",
+        menuRulesTitle: "Store Rules & Info",
+        menuRulesSub: "Store terms & guidelines",
+        logoutText: "Logout / Exit Demo",
+        rightsText: "All rights reserved."
+      }
+    };
+
     const hasRealFirebase =
       FIREBASE_CONFIG.apiKey &&
       !FIREBASE_CONFIG.apiKey.startsWith("REPLACE_WITH_") &&
@@ -766,7 +1159,12 @@
       db = getDatabase(app);
     }
 
+    const savedTheme = localStorage.getItem("sz_theme") === "light" ? "light" : "dark";
+    const savedLang = localStorage.getItem("sz_lang") === "en" ? "en" : "my";
+
     const state = {
+      theme: savedTheme,
+      lang: savedLang,
       demoMode: false,
       user: null,
       profile: { displayName: "", email: "", walletBalance: 0, status: "active" },
@@ -782,12 +1180,13 @@
       unreadAlertCount: 0,
       contacts: { ...DEFAULT_CONTACTS },
       giveaway: { enabled: false, title: "", details: "", prize: "", history: [] },
-      maintenance: { active: false, message: "All services are running normally." },
+      maintenance: { active: false, message: "" },
       authMode: "login",
       userUnsubs: []
     };
 
     const $ = (id) => document.getElementById(id);
+    const t = (key) => I18N[state.lang][key] ?? I18N.my[key] ?? "";
 
     function showToast(msg, isErr = false) {
       const el = $("toast");
@@ -802,6 +1201,150 @@
 
     function fmtKs(n) {
       return `${Number(n || 0).toLocaleString()} Ks`;
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === "light" ? "light" : "dark";
+      localStorage.setItem("sz_theme", state.theme);
+      const isLight = state.theme === "light";
+      document.documentElement.classList.toggle("light-theme", isLight);
+
+      [
+        { track: "authThemeSwitch", icon: "authThemeIcon", label: "authThemeLabel" },
+        { track: "menuThemeSwitch", icon: "menuThemeIcon", label: "menuThemeStateText" }
+      ].forEach(({ track, icon, label }) => {
+        const trackEl = $(track);
+        const iconEl = $(icon);
+        const labelEl = $(label);
+        if (trackEl) {
+          trackEl.classList.toggle("is-light", isLight);
+          trackEl.setAttribute("aria-checked", String(isLight));
+        }
+        if (iconEl) {
+          iconEl.setAttribute("data-lucide", isLight ? "sun" : "moon");
+        }
+        if (labelEl) {
+          labelEl.textContent =
+            track === "menuThemeSwitch"
+              ? (isLight ? t("lightModeName") : t("darkModeName"))
+              : (isLight ? t("lightLabel") : t("darkLabel"));
+        }
+      });
+
+      lucide.createIcons();
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang === "en" ? "en" : "my";
+      localStorage.setItem("sz_lang", state.lang);
+      document.documentElement.lang = state.lang;
+
+      $("authLangLabel").textContent = t("langToggleShort");
+      $("homeLangLabel").textContent = t("langToggleShort");
+      $("menuLangBtnText").textContent = t("langSwitchTo");
+
+      $("authSubtitle").textContent = t("authSubtitle");
+      $("lblDisplayName").textContent = t("lblDisplayName");
+      $("lblEmail").textContent = t("lblEmail");
+      $("lblPassword").textContent = t("lblPassword");
+      $("gateResetBtn").textContent = t("forgotPw");
+      $("enterDemoModeBtn").textContent = t("demoBtn");
+      applyAuthModeUI(state.authMode);
+
+      document.querySelectorAll(".marquee-item").forEach((el) => {
+        if (!el.dataset.customNotice) el.textContent = t("marqueeDefault");
+      });
+
+      if (!$("bannerTitleText").dataset.customBanner) $("bannerTitleText").textContent = t("bannerTitle");
+      if (!$("bannerSubText").dataset.customBanner) $("bannerSubText").textContent = t("bannerSub");
+      $("bannerBonusBadge").textContent = t("bannerBadge");
+
+      $("cardWalletTitle").textContent = t("cardWalletTitle");
+      $("cardOrdersTitle").textContent = t("cardOrdersTitle");
+      $("cardGiveawayTitle").textContent = t("cardGiveawayTitle");
+      $("cardGiveawaySub").textContent = t("cardGiveawaySub");
+      $("cardSupportTitle").textContent = t("cardSupportTitle");
+      $("cardSupportSub").textContent = t("cardSupportSub");
+
+      $("homeGamesHeading").textContent = t("homeGamesHeading");
+      $("viewAllBtnText").textContent = t("viewAllBtn");
+
+      const mlbbMeta = state.games.find((g) => g.key === "MLBB");
+      const pubgMeta = state.games.find((g) => g.key === "PUBG");
+      $("mlbbCtaLabel").textContent = state.lang === "en" ? (mlbbMeta?.ctaEn || "Top Up Diamond") : (mlbbMeta?.ctaMy || "Top Up Diamond");
+      $("pubgCtaLabel").textContent = state.lang === "en" ? (pubgMeta?.ctaEn || "Top Up UC") : (pubgMeta?.ctaMy || "Top Up UC");
+
+      document.querySelectorAll(".lbl-home").forEach((el) => (el.textContent = t("home")));
+      document.querySelectorAll(".lbl-menu").forEach((el) => (el.textContent = t("menu")));
+
+      $("allGamesPageTitle").textContent = t("allGamesTitle");
+      $("allGamesPageDesc").textContent = t("allGamesDesc");
+
+      $("lblServerRegion").textContent = t("serverRegion");
+      $("lblPlayerId").textContent = t("playerId");
+      $("lblZoneId").textContent = t("zoneId");
+      $("gameCheckIgnBtn").textContent = t("checkIgn");
+      if (!$("gameIgnLabel").dataset.checkedIgn) $("gameIgnLabel").textContent = t("ignNotChecked");
+      $("lblRiskId").textContent = t("riskId");
+      $("lblSelectedPkg").textContent = t("selectedPkg");
+      if (!state.selectedPkg) $("gameSelectedPkgName").textContent = t("nonePkg");
+      $("directBuyNowBtn").textContent = t("buyNow");
+
+      $("topupPageTitle").textContent = t("topupTitle");
+      $("lblCurrentWallet").textContent = t("currentWallet");
+      $("lblPaymentAccounts").textContent = t("paymentAccounts");
+      $("lblPayMethod").textContent = t("payMethod");
+      $("lblTopupAmount").textContent = t("topupAmount");
+      $("lblSlipRef").textContent = t("slipRef");
+      $("submitTopupBtn").textContent = t("submitTopup");
+      $("lblWalletHistory").textContent = t("walletHistory");
+
+      $("ordersPageTitle").textContent = t("ordersTitle");
+      $("lblBucketPending").textContent = t("bucketPending");
+      $("lblBucketDone").textContent = t("bucketDone");
+      $("lblBucketReject").textContent = t("bucketReject");
+
+      $("giveawayPageTitle").textContent = t("giveawayTitle");
+      $("supportPageTitle").textContent = t("supportTitle");
+      $("lblOfficialChannels").textContent = t("officialChannels");
+      $("lblDirectChat").textContent = t("directChat");
+      $("supportChatInput").placeholder = t("chatPlaceholder");
+      $("btnChatSend").textContent = t("sendBtn");
+
+      $("notiPageTitle").textContent = t("notiTitle");
+
+      $("accountPageTitle").textContent = t("accountTitle");
+      $("lblAccountName").textContent = t("lblName");
+      $("lblAccountEmail").textContent = t("lblEmail");
+      $("lblAccountTier").textContent = t("lblTier");
+      $("lblAccountWallet").textContent = t("lblWallet");
+
+      $("rulesPageTitle").textContent = t("rulesTitle");
+      $("rulesContentBox").innerHTML = t("rulesList").map((line) => `<p>${line}</p>`).join("");
+
+      $("menuThemeTitle").textContent = t("menuThemeTitle");
+      $("menuLangTitle").textContent = t("menuLangTitle");
+      $("menuLangDesc").textContent = t("menuLangDesc");
+      $("menuItemAccountTitle").textContent = t("menuAccountTitle");
+      $("menuItemAccountSub").textContent = t("menuAccountSub");
+      $("menuItemWalletTitle").textContent = t("menuWalletTitle");
+      $("menuItemWalletSub").textContent = t("menuWalletSub");
+      $("menuItemOrdersTitle").textContent = t("menuOrdersTitle");
+      $("menuItemOrdersSub").textContent = t("menuOrdersSub");
+      $("menuItemSupportTitle").textContent = t("menuSupportTitle");
+      $("menuItemSupportSub").textContent = t("menuSupportSub");
+      $("menuItemRulesTitle").textContent = t("menuRulesTitle");
+      $("menuItemRulesSub").textContent = t("menuRulesSub");
+      $("menuLogoutText").textContent = t("logoutText");
+      $("footerRightsText").textContent = t("rightsText");
+
+      applyTheme(state.theme);
+      renderBalancesAndProfile();
+      renderAllGamesCatalog();
+      renderWalletHistoryPage();
+      renderTrackOrdersPage();
+      renderGiveawayPage();
+      renderSupportAndAlerts();
     }
 
     function updateConnectionLight() {
@@ -838,11 +1381,11 @@
       const doneCount = state.orders.filter((o) => String(o.status || "").toLowerCase() === "done").length;
 
       if (pendingCount > 0) {
-        $("cardOrdersSubText").textContent = `Pending ${pendingCount} • စစ်ဆေး`;
+        $("cardOrdersSubText").textContent = `Pending ${pendingCount} • ${state.lang === "en" ? "Track" : "စစ်ဆေး"}`;
       } else if (doneCount > 0) {
-        $("cardOrdersSubText").textContent = `Done ${doneCount} • စစ်ဆေး`;
+        $("cardOrdersSubText").textContent = `Done ${doneCount} • ${state.lang === "en" ? "Track" : "စစ်ဆေး"}`;
       } else {
-        $("cardOrdersSubText").textContent = "အော်ဒါ စစ်ဆေး";
+        $("cardOrdersSubText").textContent = t("cardOrdersDefault");
       }
     }
 
@@ -856,13 +1399,13 @@
 
       $("topUserName").textContent = displayName;
       $("topWalletAmount").textContent = `${bal.toLocaleString()} Ks +`;
-      $("cardWalletBalanceText").textContent = `${bal.toLocaleString()} ကျပ် • ငွေဖြည့်`;
+      $("cardWalletBalanceText").textContent = `${bal.toLocaleString()} Ks • ${t("cardWalletSubSuffix")}`;
       $("pageWalletBalance").textContent = fmtKs(bal);
 
       $("accountDetailName").textContent = displayName;
       $("accountDetailEmail").textContent = email;
       $("accountDetailTier").textContent = `${tier.name} • Discount ${tier.pct}`;
-      $("accountDetailWallet").textContent = `Wallet Balance: ${fmtKs(bal)}`;
+      $("accountDetailWallet").textContent = fmtKs(bal);
 
       renderHomeOrderSummary();
       renderGamePackages();
@@ -910,6 +1453,7 @@
           const imgSrc =
             g.imageUrl ||
             (g.key === "MLBB" ? DEFAULT_IMAGES.mlbbCardUrl : g.key === "PUBG" ? DEFAULT_IMAGES.pubgCardUrl : "");
+          const ctaText = state.lang === "en" ? (g.ctaEn || g.cta || "Top Up Now") : (g.ctaMy || g.cta || "Top Up Now");
           return `
             <button type="button" data-catalog-game="${g.key}" class="vivid-card overflow-hidden rounded-2xl p-2.5 text-left">
               <div class="flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-sky-900 via-indigo-900 to-slate-950">
@@ -921,7 +1465,7 @@
               </div>
               <p class="mt-2.5 text-xs font-black tracking-wide text-white">${g.title}</p>
               <div class="vivid-btn mt-2 rounded-xl py-1.5 text-center text-[11px] font-extrabold">
-                ${g.cta || "Top Up Now"}
+                ${ctaText}
               </div>
             </button>
           `;
@@ -939,7 +1483,7 @@
       state.selectedPkg = null;
       $("gamePageTitle").textContent = meta.title;
       $("gameServerIdWrap").classList.toggle("hidden", meta.needsZone === false);
-      $("gameSelectedPkgName").textContent = "None";
+      $("gameSelectedPkgName").textContent = t("nonePkg");
       $("gameSelectedPkgFinal").textContent = "0 Ks";
       renderGamePackages();
       showPage("view-game");
@@ -1001,7 +1545,7 @@
         Object.keys(grouped).forEach((gKey) => {
           if (grouped[gKey].length) state.packages[gKey] = grouped[gKey];
           if (!state.games.some((gm) => gm.key === gKey)) {
-            state.games.push({ key: gKey, title: gKey, cta: "Top Up Now", needsZone: gKey !== "PUBG", imageUrl: "" });
+            state.games.push({ key: gKey, title: gKey, ctaMy: "Top Up Now", ctaEn: "Top Up Now", needsZone: gKey !== "PUBG", imageUrl: "" });
           }
         });
         renderAllGamesCatalog();
@@ -1014,18 +1558,20 @@
     async function handleDirectBuy() {
       if (!state.user && !state.demoMode) return;
       if (state.profile.status === "banned") return showToast("Account is restricted.", true);
-      if (!state.selectedPkg) return showToast("Package တစ်ခု အရင်ရွေးပါ။", true);
+      if (!state.selectedPkg) return showToast(state.lang === "en" ? "Please select a package first." : "Package တစ်ခု အရင်ရွေးပါ။", true);
 
       const meta = state.games.find((g) => g.key === state.game) || { needsZone: true };
       const playerId = $("gamePlayerIdInput").value.trim();
       const serverId = meta.needsZone !== false ? $("gameServerIdInput").value.trim() : "";
       if (!playerId || (meta.needsZone !== false && !serverId)) {
-        return showToast("Player ID နဲ့ Server ID ဖြည့်ပါ။", true);
+        return showToast(state.lang === "en" ? "Enter Player ID and Server ID." : "Player ID နဲ့ Server ID ဖြည့်ပါ။", true);
       }
 
       const method = $("directPayMethod").value;
       const slipRef = $("directSlipInput").value.trim();
-      if (method !== "WALLET" && !slipRef) return showToast("ငွေလွှဲ Slip / Ref ထည့်ပါ။", true);
+      if (method !== "WALLET" && !slipRef) {
+        return showToast(state.lang === "en" ? "Enter payment slip / reference." : "ငွေလွှဲ Slip / Ref ထည့်ပါ။", true);
+      }
 
       const tier = getTier();
       const basePrice = Number(state.selectedPkg.price);
@@ -1033,7 +1579,7 @@
       const bal = Number(state.profile.walletBalance || 0);
 
       if (method === "WALLET" && bal < finalPrice) {
-        return showToast("Wallet လက်ကျန်ငွေ မလုံလောက်ပါ။", true);
+        return showToast(state.lang === "en" ? "Insufficient wallet balance." : "Wallet လက်ကျန်ငွေ မလုံလောက်ပါ။", true);
       }
 
       try {
@@ -1103,7 +1649,7 @@
         }
 
         $("directSlipInput").value = "";
-        showToast("Order တင်ပြီးပါပြီ။ Track Orders တွင် စစ်ဆေးနိုင်ပါသည်။");
+        showToast(state.lang === "en" ? "Order submitted. Check Track Orders." : "Order တင်ပြီးပါပြီ။ Track Orders တွင် စစ်ဆေးနိုင်ပါသည်။");
         renderTrackOrdersPage();
         showPage("view-orders");
       } catch (err) {
@@ -1117,8 +1663,10 @@
       const amount = Number($("fullTopupAmount").value || 0);
       const method = $("fullTopupMethod").value;
       const slip = $("fullTopupSlip").value.trim();
-      if (amount < MIN_TOPUP) return showToast(`အနည်းဆုံး ${fmtKs(MIN_TOPUP)} ဖြည့်ရပါမည်။`, true);
-      if (!slip) return showToast("Slip Reference ထည့်ပါ။", true);
+      if (amount < MIN_TOPUP) {
+        return showToast(state.lang === "en" ? `Minimum top-up is ${fmtKs(MIN_TOPUP)}.` : `အနည်းဆုံး ${fmtKs(MIN_TOPUP)} ဖြည့်ရပါမည်။`, true);
+      }
+      if (!slip) return showToast(state.lang === "en" ? "Enter Slip Reference." : "Slip Reference ထည့်ပါ။", true);
 
       try {
         const now = Date.now();
@@ -1148,7 +1696,7 @@
         }
 
         $("fullTopupForm").reset();
-        showToast(state.demoMode ? "Demo Wallet ထဲ ငွေထည့်ပြီးပါပြီ။" : "Top-Up Request တင်ပြီးပါပြီ။");
+        showToast(state.demoMode ? "Demo wallet credited." : "Top-up request submitted.");
       } catch (err) {
         showToast(err.message || "Top-up error", true);
       }
@@ -1158,11 +1706,11 @@
       const box = $("fullWalletHistoryBox");
       if (!box) return;
       const items = [
-        ...state.topups.map((t) => ({
-          title: `Top-Up (${t.paymentMethod || "Wallet"})`,
-          amt: `+${fmtKs(t.amount)}`,
-          status: t.status || "Pending",
-          ts: t.createdAt || 0
+        ...state.topups.map((tItem) => ({
+          title: `Top-Up (${tItem.paymentMethod || "Wallet"})`,
+          amt: `+${fmtKs(tItem.amount)}`,
+          status: tItem.status || "Pending",
+          ts: tItem.createdAt || 0
         })),
         ...state.transactions.map((tx) => ({
           title: tx.note || tx.type || "Transaction",
@@ -1173,7 +1721,7 @@
       ].sort((a, b) => b.ts - a.ts);
 
       if (!items.length) {
-        box.innerHTML = `<p class="text-slate-400">No wallet history yet.</p>`;
+        box.innerHTML = `<p class="text-slate-400">${t("noWalletHistory")}</p>`;
         return;
       }
 
@@ -1231,9 +1779,9 @@
           .join("");
       };
 
-      $("boxPendingOrders").innerHTML = renderBucket(pending, "Pending order မရှိသေးပါ။", "text-amber-300");
-      $("boxDoneOrders").innerHTML = renderBucket(done, "Done ဖြစ်သော order မရှိသေးပါ။", "text-emerald-300");
-      $("boxRejectOrders").innerHTML = renderBucket(rejected, "Reject ဖြစ်သော order မရှိသေးပါ။", "text-rose-300");
+      $("boxPendingOrders").innerHTML = renderBucket(pending, t("emptyPending"), "text-amber-300");
+      $("boxDoneOrders").innerHTML = renderBucket(done, t("emptyDone"), "text-emerald-300");
+      $("boxRejectOrders").innerHTML = renderBucket(rejected, t("emptyReject"), "text-rose-300");
     }
 
     function renderGiveawayPage() {
@@ -1244,8 +1792,8 @@
       if (!state.giveaway || !state.giveaway.enabled) {
         box.innerHTML = `
           <div class="py-5 text-center">
-            <p class="text-sm font-black text-amber-300">🎁 Giveaway Area</p>
-            <p class="mt-1.5 text-slate-300/80">လက်ရှိတွင် Giveaway Event မစတင်သေးပါ။ Admin ဘက်မှ စတင်သည့်အခါ ဤနေရာတွင် ပေါ်လာပါမည်။</p>
+            <p class="text-sm font-black text-amber-300">${t("giveawayEmptyTitle")}</p>
+            <p class="mt-1.5 text-slate-300/80">${t("giveawayEmptyDesc")}</p>
           </div>
         `;
       } else {
@@ -1258,10 +1806,10 @@
 
       const pastList = Array.isArray(state.giveaway?.history) ? state.giveaway.history : [];
       if (!pastList.length) {
-        histBox.innerHTML = `<h3 class="font-bold text-sky-300">Past Giveaways</h3><p class="text-slate-400">ယခင် Giveaway မှတ်တမ်း မရှိသေးပါ။</p>`;
+        histBox.innerHTML = `<h3 class="font-bold text-sky-300">${t("pastGiveaways")}</h3><p class="text-slate-400">${t("noPastGiveaways")}</p>`;
       } else {
         histBox.innerHTML =
-          `<h3 class="font-bold text-sky-300">Past Giveaways</h3>` +
+          `<h3 class="font-bold text-sky-300">${t("pastGiveaways")}</h3>` +
           pastList
             .map(
               (g) => `
@@ -1303,10 +1851,10 @@
       const maint = state.maintenance || {};
       $("maintenanceStatusCard").innerHTML = maint.active
         ? `<p class="font-black">⚠️ Server Maintenance Active</p><p class="mt-1">${maint.message || "Server maintenance in progress."}</p>`
-        : `<p class="font-black text-emerald-300">✅ Service Status</p><p class="mt-1 text-slate-200/85">${maint.message || "All services are running normally."}</p>`;
+        : `<p class="font-black text-emerald-300">${t("serviceOkTitle")}</p><p class="mt-1 text-slate-200/85">${maint.message || t("serviceOkDesc")}</p>`;
 
       if (!state.alerts.length) {
-        $("notiAlertsList").innerHTML = `<p class="text-slate-400">Maintenance / Top-up alert ကြေညာချက် မရှိသေးပါ။</p>`;
+        $("notiAlertsList").innerHTML = `<p class="text-slate-400">${t("noAlerts")}</p>`;
       } else {
         $("notiAlertsList").innerHTML = state.alerts
           .map(
@@ -1328,7 +1876,7 @@
       const chatBox = $("supportChatBox");
       if (!chatBox) return;
       if (!state.chats.length) {
-        chatBox.innerHTML = `<p class="text-slate-400">No messages yet.</p>`;
+        chatBox.innerHTML = `<p class="text-slate-400">${t("noMessages")}</p>`;
         return;
       }
       chatBox.innerHTML = state.chats
@@ -1376,7 +1924,10 @@
       onValue(ref(db, "config"), (snap) => {
         const cfg = snap.val() || {};
         if (cfg.noticeText) {
-          document.querySelectorAll(".marquee-item").forEach((el) => (el.textContent = cfg.noticeText));
+          document.querySelectorAll(".marquee-item").forEach((el) => {
+            el.dataset.customNotice = "1";
+            el.textContent = cfg.noticeText;
+          });
         }
         if (cfg.kpayInfo) $("kpayInfoText").textContent = cfg.kpayInfo;
         if (cfg.waveInfo) $("waveInfoText").textContent = cfg.waveInfo;
@@ -1414,8 +1965,14 @@
         snap.forEach((c) => list.push(c.val()));
         if (!list.length) return;
         const b = list[list.length - 1];
-        if (b.title) $("bannerTitleText").textContent = b.title;
-        if (b.subtitle) $("bannerSubText").textContent = b.subtitle;
+        if (b.title) {
+          $("bannerTitleText").dataset.customBanner = "1";
+          $("bannerTitleText").textContent = b.title;
+        }
+        if (b.subtitle) {
+          $("bannerSubText").dataset.customBanner = "1";
+          $("bannerSubText").textContent = b.subtitle;
+        }
         if (b.imageUrl) {
           $("bannerBgImg").src = b.imageUrl;
           $("bannerBgImg").classList.remove("hidden");
@@ -1555,7 +2112,7 @@
       ];
       state.unreadAlertCount = 0;
       enterStoreShell(true);
-      showToast("Demo Mode ဝင်ရောက်ပြီးပါပြီ။");
+      showToast(state.lang === "en" ? "Demo Mode enabled." : "Demo Mode ဝင်ရောက်ပြီးပါပြီ။");
     });
 
     function applyAuthModeUI(mode) {
@@ -1563,7 +2120,9 @@
       const isCreate = mode === "create";
       $("gateNameWrap").classList.toggle("hidden", !isCreate);
       $("gateResetBtn").classList.toggle("hidden", isCreate);
-      $("gateAuthSubmitBtn").textContent = isCreate ? "Create Account & Enter" : "Login & Enter Store";
+      $("gateAuthSubmitBtn").textContent = isCreate ? t("btnCreateEnter") : t("btnLoginEnter");
+      $("modeLoginBtn").textContent = t("modeLogin");
+      $("modeCreateBtn").textContent = t("modeCreate");
       $("modeLoginBtn").className = !isCreate
         ? "vivid-btn rounded-xl py-2 text-xs font-extrabold"
         : "rounded-xl py-2 text-xs font-semibold text-slate-300 hover:text-white";
@@ -1616,7 +2175,18 @@
       }
     });
 
-    // Home & Sub-page Navigation
+    // Sliding Theme Toggle handlers
+    const toggleTheme = () => applyTheme(state.theme === "dark" ? "light" : "dark");
+    $("authThemeSwitch").addEventListener("click", toggleTheme);
+    $("menuThemeSwitch").addEventListener("click", toggleTheme);
+
+    // Language Toggle handlers
+    const toggleLang = () => applyLanguage(state.lang === "my" ? "en" : "my");
+    $("authLangToggleBtn").addEventListener("click", toggleLang);
+    $("homeLangToggleBtn").addEventListener("click", toggleLang);
+    $("menuLangToggleBtn").addEventListener("click", toggleLang);
+
+    // Navigation
     document.querySelectorAll(".back-home-btn").forEach((b) => b.addEventListener("click", () => showPage("view-home")));
 
     $("cardWalletBtn").addEventListener("click", () => {
@@ -1648,7 +2218,6 @@
 
     $("openMenuPageBtn").addEventListener("click", () => showPage("view-menu"));
 
-    // Menu Items -> Open dedicated sub-pages
     $("menuItemAccountBtn").addEventListener("click", () => {
       renderBalancesAndProfile();
       showPage("view-account");
@@ -1688,14 +2257,15 @@
     $("gameCheckIgnBtn").addEventListener("click", async () => {
       const pid = $("gamePlayerIdInput").value.trim();
       const sid = $("gameServerIdInput").value.trim();
-      if (!pid) return showToast("Player ID ထည့်ပါ။", true);
+      if (!pid) return showToast(state.lang === "en" ? "Enter Player ID." : "Player ID ထည့်ပါ။", true);
+      $("gameIgnLabel").dataset.checkedIgn = "1";
       if (!IGN_ENDPOINT) {
         $("gameIgnLabel").textContent = `ID: ${pid}${sid ? ` (${sid})` : ""}`;
         return;
       }
       $("gameIgnLabel").textContent = "Checking...";
       const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 8000);
+      const tmr = setTimeout(() => ctrl.abort(), 8000);
       try {
         const u = new URL(IGN_ENDPOINT);
         u.searchParams.set("game", state.game);
@@ -1707,7 +2277,7 @@
       } catch {
         $("gameIgnLabel").textContent = "IGN lookup unavailable";
       } finally {
-        clearTimeout(t);
+        clearTimeout(tmr);
       }
     });
 
@@ -1720,12 +2290,12 @@
     $("menuLogoutBtn").addEventListener("click", async () => {
       if (state.demoMode) {
         exitToAuthGate();
-        showToast("Demo Mode မှ ထွက်ပြီးပါပြီ။");
+        showToast(state.lang === "en" ? "Exited Demo Mode." : "Demo Mode မှ ထွက်ပြီးပါပြီ။");
         return;
       }
       if (auth) await signOut(auth);
       exitToAuthGate();
-      showToast("Logout ထွက်ပြီးပါပြီ။");
+      showToast(state.lang === "en" ? "Logged out." : "Logout ထွက်ပြီးပါပြီ။");
     });
 
     document.addEventListener("contextmenu", (e) => {
@@ -1737,7 +2307,6 @@
 
     // Init
     lucide.createIcons();
-    applyAuthModeUI("login");
     applyImgSlot($("authLogoImg"), $("authLogoFallback"), DEFAULT_IMAGES.logoUrl);
     applyImgSlot($("topLogoImg"), $("topLogoFallback"), DEFAULT_IMAGES.logoUrl);
     applyImgSlot($("mlbbCardImg"), $("mlbbCardPlaceholder"), DEFAULT_IMAGES.mlbbCardUrl);
@@ -1745,11 +2314,7 @@
     $("copyrightYear").textContent = String(new Date().getFullYear());
     updateConnectionLight();
     updateAlertBadge();
-    renderBalancesAndProfile();
-    renderAllGamesCatalog();
-    renderTrackOrdersPage();
-    renderGiveawayPage();
-    renderSupportAndAlerts();
+    applyLanguage(state.lang);
     loadCsvPackagesIfConfigured();
     attachPublicListeners();
   </script>
