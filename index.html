@@ -8,14 +8,12 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
-      --bg-deep: #04110e;
-      --bg-card: #081e19;
-      --gold-accent: #f3c86b;
-      --emerald-glow: #10b981;
+      --bg-deep: #070b1e;
+      --bg-card: #101836;
     }
     html,
     body {
-      background: radial-gradient(circle at 50% 0%, #0b3329 0%, var(--bg-deep) 60%);
+      background: radial-gradient(circle at 50% 0%, #1d2b64 0%, var(--bg-deep) 62%);
       color: #f8fafc;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
@@ -28,7 +26,7 @@
     input,
     select,
     textarea {
-      background-color: #030e0b !important;
+      background-color: #060a1b !important;
       color: #f8fafc !important;
       -webkit-user-select: text;
       user-select: text;
@@ -38,35 +36,36 @@
     input:-webkit-autofill:focus,
     select:-webkit-autofill {
       -webkit-text-fill-color: #f8fafc !important;
-      -webkit-box-shadow: 0 0 0px 1000px #030e0b inset !important;
-      box-shadow: 0 0 0px 1000px #030e0b inset !important;
+      -webkit-box-shadow: 0 0 0px 1000px #060a1b inset !important;
+      box-shadow: 0 0 0px 1000px #060a1b inset !important;
       transition: background-color 5000s ease-in-out 0s;
     }
-    .gold-text {
-      background: linear-gradient(90deg, #fde68a 0%, #f59e0b 55%, #fcd34d 100%);
+    .vivid-title {
+      background: linear-gradient(90deg, #7dd3fc 0%, #c084fc 52%, #fbbf24 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .gold-btn {
-      background: linear-gradient(90deg, #eab308 0%, #f59e0b 50%, #fbbf24 100%);
-      color: #04110e;
+    .vivid-btn {
+      background: linear-gradient(90deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
+      color: #060b1e;
     }
-    .vip-card {
-      background: linear-gradient(145deg, rgba(8, 30, 25, 0.96), rgba(4, 17, 14, 0.98));
-      border: 1px solid rgba(243, 200, 107, 0.32);
-      box-shadow: 0 10px 26px -14px rgba(16, 185, 129, 0.35);
+    .vivid-card {
+      background: linear-gradient(145deg, rgba(19, 29, 66, 0.96), rgba(9, 14, 34, 0.98));
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow: 0 10px 26px -14px rgba(56, 189, 248, 0.35);
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .vip-card:hover {
-      border-color: rgba(243, 200, 107, 0.7);
+    .vivid-card:hover {
+      border-color: rgba(192, 132, 252, 0.72);
     }
     .logo-shield {
       clip-path: polygon(50% 0%, 93% 22%, 93% 76%, 50% 100%, 7% 76%, 7% 22%);
-      background: linear-gradient(145deg, #f3c86b, #059669);
+      background: linear-gradient(145deg, #38bdf8, #c084fc, #fbbf24);
       padding: 2px;
     }
     .logo-shield-inner {
       clip-path: polygon(50% 0%, 93% 22%, 93% 76%, 50% 100%, 7% 76%, 7% 22%);
-      background: #061814;
+      background: #080d24;
       width: 100%;
       height: 100%;
       display: flex;
@@ -74,9 +73,10 @@
       justify-content: center;
       overflow: hidden;
     }
-    .banner-glow {
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      box-shadow: 0 0 24px -10px rgba(16, 185, 129, 0.65);
+    .banner-vivid {
+      background: linear-gradient(125deg, #1b2a6b 0%, #111b47 48%, #2a1854 100%);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      box-shadow: 0 12px 30px -12px rgba(99, 102, 241, 0.55);
     }
     .marquee-track {
       display: flex;
@@ -94,57 +94,56 @@
 </head>
 <body class="flex min-h-screen flex-col">
 
-  <!-- AUTH GATE SCREEN (Gamer Design + Clean "Forgot password") -->
+  <!-- AUTH GATE SCREEN -->
   <section id="authGateScreen" class="flex min-h-screen items-center justify-center px-4 py-8">
-    <div class="w-full max-w-md rounded-3xl border border-amber-300/30 bg-[#071c17]/95 p-6 shadow-2xl backdrop-blur-xl">
+    <div class="w-full max-w-md rounded-3xl border border-sky-300/25 bg-[#0c132e]/95 p-6 shadow-2xl backdrop-blur-xl">
 
       <div class="mb-5 flex flex-col items-center text-center">
-        <div class="logo-shield h-24 w-24 shadow-lg shadow-emerald-500/20">
+        <div class="logo-shield h-24 w-24 shadow-lg shadow-sky-500/20">
           <div class="logo-shield-inner">
             <img id="authLogoImg" src="" alt="SafeZone Logo" class="hidden h-full w-full object-contain p-1.5" />
-            <span id="authLogoFallback" class="gold-text text-3xl font-black tracking-wider">SZ</span>
+            <span id="authLogoFallback" class="vivid-title text-3xl font-black tracking-wider">SZ</span>
           </div>
         </div>
 
-        <div class="mt-3.5 w-full rounded-2xl border border-amber-300/25 bg-[#04120f] px-3 py-2.5">
-          <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-300">VIP GAMING PORTAL</p>
-          <h1 class="gold-text mt-0.5 whitespace-nowrap text-base font-black tracking-tight sm:text-lg">
+        <div class="mt-3.5 w-full rounded-2xl border border-indigo-400/25 bg-[#070b1e] px-3 py-2.5">
+          <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-sky-300">VIP GAMING PORTAL</p>
+          <h1 class="vivid-title mt-0.5 whitespace-nowrap text-base font-black tracking-tight sm:text-lg">
             SafeZone Gaming Store Top-up
           </h1>
         </div>
-        <p class="mt-2 text-xs text-emerald-100/70">အကောင့် ဝင်/ဖွင့်ပြီးမှ Store ထဲသို့ ဝင်ရောက်ပါမည်</p>
+        <p class="mt-2 text-xs text-slate-300/80">အကောင့် ဝင်/ဖွင့်ပြီးမှ Store ထဲသို့ ဝင်ရောက်ပါမည်</p>
       </div>
 
-      <div class="mb-4 grid grid-cols-2 gap-2 rounded-2xl border border-emerald-500/20 bg-[#04120f] p-1">
-        <button id="modeLoginBtn" type="button" class="gold-btn rounded-xl py-2 text-xs font-extrabold">Login</button>
-        <button id="modeCreateBtn" type="button" class="rounded-xl py-2 text-xs font-semibold text-emerald-100/80 hover:text-white">Create Account</button>
+      <div class="mb-4 grid grid-cols-2 gap-2 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-1">
+        <button id="modeLoginBtn" type="button" class="vivid-btn rounded-xl py-2 text-xs font-extrabold">Login</button>
+        <button id="modeCreateBtn" type="button" class="rounded-xl py-2 text-xs font-semibold text-slate-300 hover:text-white">Create Account</button>
       </div>
 
       <form id="gateAuthForm" class="space-y-3">
         <div id="gateNameWrap" class="hidden">
-          <label class="mb-1 block text-xs font-medium text-emerald-100/85">Display Name</label>
-          <input id="gateNameInput" type="text" placeholder="Your Gamer Name" class="w-full rounded-xl border border-emerald-500/30 px-3.5 py-2.5 text-sm focus:border-amber-300 focus:outline-none" />
+          <label class="mb-1 block text-xs font-medium text-slate-300">Display Name</label>
+          <input id="gateNameInput" type="text" placeholder="Your Gamer Name" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-sky-300 focus:outline-none" />
         </div>
         <div>
-          <label class="mb-1 block text-xs font-medium text-emerald-100/85">Email</label>
-          <input id="gateEmailInput" type="email" required placeholder="name@example.com" class="w-full rounded-xl border border-emerald-500/30 px-3.5 py-2.5 text-sm focus:border-amber-300 focus:outline-none" />
+          <label class="mb-1 block text-xs font-medium text-slate-300">Email</label>
+          <input id="gateEmailInput" type="email" required placeholder="name@example.com" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-sky-300 focus:outline-none" />
         </div>
         <div>
-          <label class="mb-1 block text-xs font-medium text-emerald-100/85">Password</label>
-          <input id="gatePasswordInput" type="password" required minlength="6" placeholder="••••••••" class="w-full rounded-xl border border-emerald-500/30 px-3.5 py-2.5 text-sm focus:border-amber-300 focus:outline-none" />
+          <label class="mb-1 block text-xs font-medium text-slate-300">Password</label>
+          <input id="gatePasswordInput" type="password" required minlength="6" placeholder="••••••••" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-sky-300 focus:outline-none" />
         </div>
-        <button id="gateAuthSubmitBtn" type="submit" class="gold-btn w-full rounded-xl py-2.5 text-sm font-black shadow-lg shadow-amber-500/15 hover:opacity-95">
+        <button id="gateAuthSubmitBtn" type="submit" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black shadow-lg shadow-indigo-500/20 hover:opacity-95">
           Login & Enter Store
         </button>
       </form>
 
-      <!-- Clean "Forgot password" ONLY -->
-      <button id="gateResetBtn" type="button" class="mt-3 w-full text-center text-xs font-semibold text-amber-300 hover:underline">
+      <button id="gateResetBtn" type="button" class="mt-3 w-full text-center text-xs font-semibold text-sky-300 hover:underline">
         Forgot password
       </button>
 
-      <div class="mt-4 border-t border-emerald-500/20 pt-3.5">
-        <button id="enterDemoModeBtn" type="button" class="w-full rounded-xl border border-emerald-400/35 bg-emerald-500/15 py-2 text-xs font-extrabold text-emerald-200 hover:bg-emerald-500/25">
+      <div class="mt-4 border-t border-indigo-400/20 pt-3.5">
+        <button id="enterDemoModeBtn" type="button" class="w-full rounded-xl border border-amber-300/35 bg-amber-400/15 py-2 text-xs font-extrabold text-amber-200 hover:bg-amber-400/25">
           ⚡ Enter Demo Mode
         </button>
       </div>
@@ -154,47 +153,45 @@
   <!-- MAIN APP SHELL -->
   <div id="mainAppShell" class="hidden flex-1 flex-col">
 
-    <!-- Top Bar (User Name + Shield Logo + Status Dot above Name + Wallet + Noti + Menu) -->
-    <header class="sticky top-0 z-30 border-b border-emerald-500/20 bg-[#051411]/95 backdrop-blur-md">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-30 border-b border-indigo-400/20 bg-[#080d24]/95 backdrop-blur-md">
       <div class="mx-auto flex max-w-md items-center justify-between gap-2 px-3 py-2.5 sm:max-w-3xl">
 
         <button id="goHomeTopBtn" type="button" class="flex min-w-0 items-center gap-2.5 text-left">
           <div class="logo-shield h-10 w-10 shrink-0">
             <div class="logo-shield-inner">
               <img id="topLogoImg" src="" alt="Logo" class="hidden h-full w-full object-contain p-0.5" />
-              <span id="topLogoFallback" class="gold-text text-xs font-black">SZ</span>
+              <span id="topLogoFallback" class="vivid-title text-xs font-black">SZ</span>
             </div>
           </div>
 
           <div class="min-w-0">
-            <!-- Green / Red Light positioned cleanly above the User Name (No "Online" text) -->
             <div class="flex items-center gap-1.5">
               <span id="connLightDot" class="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-              <span id="demoPill" class="hidden rounded border border-amber-300/40 bg-amber-500/15 px-1 py-0 text-[8px] font-bold text-amber-200">DEMO</span>
+              <span id="demoPill" class="hidden rounded border border-amber-300/40 bg-amber-400/15 px-1 py-0 text-[8px] font-bold text-amber-200">DEMO</span>
             </div>
-            <p id="topUserName" class="gold-text truncate whitespace-nowrap text-sm font-black tracking-wide leading-tight">
+            <p id="topUserName" class="vivid-title truncate whitespace-nowrap text-sm font-black tracking-wide leading-tight">
               Gamer
             </p>
           </div>
         </button>
 
-        <!-- Wallet Pill, Noti Bell (only activates when admin sends message), Menu -->
         <div class="flex shrink-0 items-center gap-2">
-          <div class="flex items-center rounded-full border border-amber-300/45 bg-[#09211b] pl-2.5 pr-1 py-0.5 text-xs font-extrabold">
-            <button id="openWalletHistoryBtn" type="button" class="whitespace-nowrap text-amber-200">
+          <div class="flex items-center rounded-full border border-sky-300/40 bg-[#111b44] pl-2.5 pr-1 py-0.5 text-xs font-extrabold">
+            <button id="openWalletHistoryBtn" type="button" class="whitespace-nowrap text-sky-200">
               <span id="topWalletAmount">0 Ks</span>
             </button>
-            <button id="openTopupPageBtn" type="button" title="Top-Up" class="ml-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-amber-300/20 text-amber-200 hover:bg-amber-300/35">
+            <button id="openTopupPageBtn" type="button" title="Top-Up" class="ml-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-sky-400/20 text-sky-200 hover:bg-sky-400/35">
               <i data-lucide="plus" class="h-3.5 w-3.5"></i>
             </button>
           </div>
 
-          <button id="openNotiPageBtn" type="button" title="Notifications" class="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#09211b] text-emerald-300 hover:bg-emerald-900/50">
+          <button id="openNotiPageBtn" type="button" title="Notifications" class="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#111b44] text-amber-300 hover:bg-indigo-900/60">
             <i data-lucide="bell" class="h-4 w-4"></i>
-            <span id="notiBadgeCount" class="hidden absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-400 px-1 text-[9px] font-black text-[#04110e]">0</span>
+            <span id="notiBadgeCount" class="hidden absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-400 px-1 text-[9px] font-black text-[#070b1e]">0</span>
           </button>
 
-          <button id="openMenuPageBtn" type="button" title="Menu" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#09211b] text-amber-200 hover:bg-emerald-900/50">
+          <button id="openMenuPageBtn" type="button" title="Menu" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#111b44] text-purple-200 hover:bg-indigo-900/60">
             <i data-lucide="menu" class="h-4 w-4"></i>
           </button>
         </div>
@@ -202,7 +199,7 @@
     </header>
 
     <!-- Slow Marquee with Loudspeaker Icon -->
-    <div class="flex w-full items-center gap-2 overflow-hidden border-b border-emerald-500/15 bg-[#071a15] px-3 py-1.5 text-[11px] text-amber-100/90">
+    <div class="flex w-full items-center gap-2 overflow-hidden border-b border-indigo-400/15 bg-[#0b1230] px-3 py-1.5 text-[11px] text-sky-100">
       <span class="shrink-0 text-amber-300">
         <i data-lucide="megaphone" class="h-3.5 w-3.5"></i>
       </span>
@@ -218,7 +215,7 @@
     <main id="view-home" class="mx-auto w-full max-w-md flex-1 space-y-4 px-3.5 pt-4 pb-8 sm:max-w-3xl">
 
       <!-- Wide Promo Banner -->
-      <section id="wideBannerBox" class="banner-glow relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#07241d] via-[#0b3329] to-[#081f1a]">
+      <section id="wideBannerBox" class="banner-vivid relative overflow-hidden rounded-3xl">
         <img id="bannerBgImg" src="" alt="Banner" class="hidden h-48 w-full object-cover sm:h-60" />
         <div id="bannerDefaultContent" class="flex min-h-[165px] flex-col justify-between p-4 sm:min-h-[205px] sm:p-6">
           <div>
@@ -226,91 +223,91 @@
             <h2 id="bannerTitleText" class="mt-1 text-lg font-black text-white sm:text-2xl">
               မြန်ဆန်စိတ်ချရသော Diamond & UC
             </h2>
-            <p id="bannerSubText" class="mt-0.5 text-xs font-semibold text-emerald-200/90">
+            <p id="bannerSubText" class="mt-0.5 text-xs font-semibold text-sky-200/90">
               24/7 INSTANT RECHARGE
             </p>
           </div>
-          <div class="mt-3 w-fit rounded-full border border-amber-300/35 bg-black/35 px-3 py-1 text-[10px] font-bold text-amber-200">
+          <div class="mt-3 w-fit rounded-full border border-amber-300/35 bg-black/30 px-3 py-1 text-[10px] font-bold text-amber-200">
             🔥 WALLET BONUS +3% UP TO 500,000 Ks
           </div>
         </div>
       </section>
 
-      <!-- 4 Action Cards Directly Under Banner (Matching Image 3) -->
+      <!-- 4 Action Cards Directly Under Banner (Overflow-safe text wrapping) -->
       <section class="grid grid-cols-2 gap-2.5">
-        <button id="cardWalletBtn" type="button" class="vip-card flex items-center justify-between gap-2 rounded-2xl p-3 text-left">
-          <div class="flex items-center gap-2.5">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300">
-              <i data-lucide="wallet" class="h-5 w-5"></i>
+        <button id="cardWalletBtn" type="button" class="vivid-card flex min-w-0 items-center justify-between gap-1.5 rounded-2xl p-2.5 text-left">
+          <div class="flex min-w-0 flex-1 items-center gap-2">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-sky-400/20 text-sky-300">
+              <i data-lucide="wallet" class="h-4 w-4"></i>
             </span>
-            <div class="min-w-0">
-              <p class="text-[11px] font-extrabold text-white">WALLET BALANCE</p>
-              <p id="cardWalletBalanceText" class="truncate text-[10px] text-emerald-200/80">0 ကျပ် • ငွေဖြည့်ရန်</p>
+            <div class="min-w-0 flex-1">
+              <p class="text-[10px] font-extrabold tracking-tight text-white">WALLET BALANCE</p>
+              <p id="cardWalletBalanceText" class="mt-0.5 text-[10px] leading-snug text-sky-200/85">0 ကျပ် • ငွေဖြည့်</p>
             </div>
           </div>
-          <i data-lucide="chevron-right" class="h-4 w-4 shrink-0 text-amber-300/70"></i>
+          <i data-lucide="chevron-right" class="h-3.5 w-3.5 shrink-0 text-sky-300/70"></i>
         </button>
 
-        <button id="cardOrdersBtn" type="button" class="vip-card flex items-center gap-2.5 rounded-2xl p-3 text-left">
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
-            <i data-lucide="package-check" class="h-5 w-5"></i>
+        <button id="cardOrdersBtn" type="button" class="vivid-card flex min-w-0 items-center gap-2 rounded-2xl p-2.5 text-left">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-purple-400/20 text-purple-300">
+            <i data-lucide="package-check" class="h-4 w-4"></i>
           </span>
-          <div class="min-w-0">
-            <p class="text-[11px] font-extrabold text-white">TRACK ORDERS</p>
-            <p class="truncate text-[10px] text-emerald-200/80">အော်ဒါများ • စစ်ဆေးရန်</p>
+          <div class="min-w-0 flex-1">
+            <p class="text-[10px] font-extrabold tracking-tight text-white">TRACK ORDERS</p>
+            <p class="mt-0.5 text-[10px] leading-snug text-purple-200/85">အော်ဒါ စစ်ဆေး</p>
           </div>
         </button>
 
-        <button id="cardGiveawayBtn" type="button" class="vip-card flex items-center gap-2.5 rounded-2xl p-3 text-left">
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300">
-            <i data-lucide="gift" class="h-5 w-5"></i>
+        <button id="cardGiveawayBtn" type="button" class="vivid-card flex min-w-0 items-center gap-2 rounded-2xl p-2.5 text-left">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-400/20 text-amber-300">
+            <i data-lucide="gift" class="h-4 w-4"></i>
           </span>
-          <div class="min-w-0">
-            <p class="text-[11px] font-extrabold text-white">GIVEAWAY AREA</p>
-            <p class="truncate text-[10px] text-emerald-200/80">ကံစမ်းရန် • View &gt;</p>
+          <div class="min-w-0 flex-1">
+            <p class="text-[10px] font-extrabold tracking-tight text-white">GIVEAWAY AREA</p>
+            <p class="mt-0.5 text-[10px] leading-snug text-amber-200/85">ကံစမ်းရန် • View &gt;</p>
           </div>
         </button>
 
-        <button id="cardSupportBtn" type="button" class="vip-card flex items-center gap-2.5 rounded-2xl p-3 text-left">
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
-            <i data-lucide="headphones" class="h-5 w-5"></i>
+        <button id="cardSupportBtn" type="button" class="vivid-card flex min-w-0 items-center gap-2 rounded-2xl p-2.5 text-left">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cyan-400/20 text-cyan-300">
+            <i data-lucide="headphones" class="h-4 w-4"></i>
           </span>
-          <div class="min-w-0">
-            <p class="text-[11px] font-extrabold text-white">VIP SUPPORT</p>
-            <p class="truncate text-[10px] text-emerald-200/80">ဆက်သွယ်ရန် • 24/7</p>
+          <div class="min-w-0 flex-1">
+            <p class="text-[10px] font-extrabold tracking-tight text-white">VIP SUPPORT</p>
+            <p class="mt-0.5 text-[10px] leading-snug text-cyan-200/85">ဆက်သွယ်ရန် • 24/7</p>
           </div>
         </button>
       </section>
 
-      <!-- TOP UP GAMES -->
+      <!-- TOP UP GAMES + View All -->
       <section class="space-y-3 pt-1">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-black tracking-wide text-white sm:text-base">TOP UP GAMES</h2>
-          <button id="refreshPriceBtn" type="button" class="flex items-center gap-1 rounded-lg border border-emerald-500/25 bg-[#081e19] px-2.5 py-1 text-[10px] font-semibold text-amber-300 hover:bg-emerald-900/40">
-            <i data-lucide="refresh-cw" class="h-3 w-3"></i>
-            <span>Refresh</span>
+          <button id="viewAllGamesBtn" type="button" class="inline-flex items-center gap-0.5 rounded-lg border border-indigo-400/30 bg-[#101836] px-2.5 py-1 text-[11px] font-bold text-sky-300 hover:bg-indigo-900/50">
+            <span>View All</span>
+            <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
           </button>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <button type="button" data-open-game="MLBB" class="vip-card overflow-hidden rounded-2xl p-2 text-left">
-            <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#0e3a30] to-[#051a15] sm:h-36">
+          <button type="button" data-open-game="MLBB" class="vivid-card overflow-hidden rounded-2xl p-2 text-left">
+            <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-sky-900 via-indigo-900 to-slate-950 sm:h-36">
               <img id="mlbbCardImg" src="" alt="Mobile Legends" class="hidden h-full w-full object-cover" />
-              <span id="mlbbCardPlaceholder" class="gold-text text-sm font-black tracking-wider">MLBB LOGO</span>
+              <span id="mlbbCardPlaceholder" class="vivid-title text-sm font-black tracking-wider">MLBB LOGO</span>
             </div>
             <p class="mt-2.5 text-center text-xs font-black tracking-wide text-white">MOBILE LEGENDS</p>
-            <div class="gold-btn mt-2 rounded-xl py-1.5 text-center text-[11px] font-extrabold">
+            <div class="vivid-btn mt-2 rounded-xl py-1.5 text-center text-[11px] font-extrabold">
               Top Up Diamond
             </div>
           </button>
 
-          <button type="button" data-open-game="PUBG" class="vip-card overflow-hidden rounded-2xl p-2 text-left">
-            <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#3a2a0b] to-[#121614] sm:h-36">
+          <button type="button" data-open-game="PUBG" class="vivid-card overflow-hidden rounded-2xl p-2 text-left">
+            <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-purple-900 via-indigo-950 to-slate-950 sm:h-36">
               <img id="pubgCardImg" src="" alt="PUBG MOBILE" class="hidden h-full w-full object-cover" />
-              <span id="pubgCardPlaceholder" class="gold-text text-sm font-black tracking-wider">PUBG LOGO</span>
+              <span id="pubgCardPlaceholder" class="vivid-title text-sm font-black tracking-wider">PUBG LOGO</span>
             </div>
             <p class="mt-2.5 text-center text-xs font-black tracking-wide text-white">PUBG MOBILE</p>
-            <div class="gold-btn mt-2 rounded-xl py-1.5 text-center text-[11px] font-extrabold">
+            <div class="vivid-btn mt-2 rounded-xl py-1.5 text-center text-[11px] font-extrabold">
               Top Up UC
             </div>
           </button>
@@ -321,18 +318,18 @@
     <!-- FULL PAGE: GAME SERVER & PACKAGES -->
     <section id="view-game" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-8">
       <div class="flex items-center justify-between">
-        <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-[#081e19] px-3 py-1.5 text-xs font-semibold text-amber-200 hover:bg-emerald-900/40">
+        <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200 hover:bg-indigo-900/50">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
           <span>Home</span>
         </button>
         <h2 id="gamePageTitle" class="text-base font-extrabold text-white">Game Packages</h2>
       </div>
 
-      <div class="vip-card space-y-4 rounded-2xl p-4">
+      <div class="vivid-card space-y-4 rounded-2xl p-4">
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
-            <label class="mb-1 block text-xs font-semibold text-emerald-100/80">Server / Region</label>
-            <select id="gameServerSelect" class="w-full rounded-xl border border-emerald-500/30 px-3 py-2 text-xs">
+            <label class="mb-1 block text-xs font-semibold text-slate-300">Server / Region</label>
+            <select id="gameServerSelect" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-xs">
               <option value="Myanmar / Global">Myanmar / Global</option>
               <option value="Indonesia">Indonesia</option>
               <option value="Philippines">Philippines</option>
@@ -340,46 +337,46 @@
             </select>
           </div>
           <div>
-            <label class="mb-1 block text-xs font-semibold text-emerald-100/80">Player ID</label>
-            <input id="gamePlayerIdInput" type="text" placeholder="e.g. 123456789" class="w-full rounded-xl border border-emerald-500/30 px-3 py-2 text-xs" />
+            <label class="mb-1 block text-xs font-semibold text-slate-300">Player ID</label>
+            <input id="gamePlayerIdInput" type="text" placeholder="e.g. 123456789" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-xs" />
           </div>
           <div id="gameServerIdWrap">
-            <label class="mb-1 block text-xs font-semibold text-emerald-100/80">Zone / Server ID</label>
-            <input id="gameServerIdInput" type="text" placeholder="e.g. 1234" class="w-full rounded-xl border border-emerald-500/30 px-3 py-2 text-xs" />
+            <label class="mb-1 block text-xs font-semibold text-slate-300">Zone / Server ID</label>
+            <input id="gameServerIdInput" type="text" placeholder="e.g. 1234" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-xs" />
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-emerald-500/20 pt-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-indigo-400/20 pt-3">
           <div class="flex items-center gap-2">
-            <button id="gameCheckIgnBtn" type="button" class="rounded-lg border border-amber-300/40 bg-amber-400/15 px-3 py-1 text-xs font-semibold text-amber-200 hover:bg-amber-400/25">
+            <button id="gameCheckIgnBtn" type="button" class="rounded-lg border border-sky-300/40 bg-sky-400/15 px-3 py-1 text-xs font-semibold text-sky-200 hover:bg-sky-400/25">
               Check IGN
             </button>
-            <span id="gameIgnLabel" class="text-xs text-emerald-200/70">IGN not checked</span>
+            <span id="gameIgnLabel" class="text-xs text-slate-300/75">IGN not checked</span>
           </div>
-          <label class="flex items-center gap-1.5 text-xs text-emerald-100/80">
-            <input id="gameRiskCheckbox" type="checkbox" class="rounded border-emerald-500/40" />
+          <label class="flex items-center gap-1.5 text-xs text-slate-300">
+            <input id="gameRiskCheckbox" type="checkbox" class="rounded border-indigo-400/40" />
             <span>Risk ID</span>
           </label>
         </div>
 
         <div id="gamePackagesList" class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3"></div>
 
-        <div class="space-y-3 border-t border-emerald-500/20 pt-4">
+        <div class="space-y-3 border-t border-indigo-400/20 pt-4">
           <div class="flex items-center justify-between text-xs">
-            <span class="text-emerald-200/75">Selected: <strong id="gameSelectedPkgName" class="text-white">None</strong></span>
+            <span class="text-slate-300/80">Selected: <strong id="gameSelectedPkgName" class="text-white">None</strong></span>
             <span class="text-sm font-extrabold text-amber-300" id="gameSelectedPkgFinal">0 Ks</span>
           </div>
 
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <select id="directPayMethod" class="rounded-xl border border-emerald-500/30 px-3 py-2 text-xs">
+            <select id="directPayMethod" class="rounded-xl border border-indigo-400/30 px-3 py-2 text-xs">
               <option value="WALLET">SafeZone Wallet</option>
               <option value="KBZPay">KBZPay (Manual Slip)</option>
               <option value="WavePay">WavePay (Manual Slip)</option>
             </select>
-            <input id="directSlipInput" type="text" placeholder="Slip Ref / URL (if KBZPay/WavePay)" class="hidden rounded-xl border border-emerald-500/30 px-3 py-2 text-xs" />
+            <input id="directSlipInput" type="text" placeholder="Slip Ref / URL (if KBZPay/WavePay)" class="hidden rounded-xl border border-indigo-400/30 px-3 py-2 text-xs" />
           </div>
 
-          <button id="directBuyNowBtn" type="button" class="gold-btn w-full rounded-xl py-2.5 text-sm font-black">
+          <button id="directBuyNowBtn" type="button" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black">
             Buy Now
           </button>
         </div>
@@ -389,37 +386,37 @@
     <!-- FULL PAGE: WALLET TOP-UP -->
     <section id="view-topup" class="mx-auto hidden w-full max-w-md flex-1 space-y-4 px-3.5 pt-4 pb-8 sm:max-w-2xl">
       <div class="flex items-center justify-between">
-        <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-[#081e19] px-3 py-1.5 text-xs font-semibold text-amber-200">
+        <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
           <span>Home</span>
         </button>
         <h2 class="text-base font-extrabold text-white">Wallet Top-Up</h2>
       </div>
 
-      <div class="vip-card space-y-4 rounded-2xl p-5">
-        <div class="space-y-1 rounded-xl border border-amber-300/25 bg-[#04120f] p-3.5 text-xs text-emerald-100/90">
-          <p class="font-bold text-amber-300">Payment Accounts</p>
+      <div class="vivid-card space-y-4 rounded-2xl p-5">
+        <div class="space-y-1 rounded-xl border border-sky-300/25 bg-[#070b1e] p-3.5 text-xs text-slate-200">
+          <p class="font-bold text-sky-300">Payment Accounts</p>
           <p id="kpayInfoText">KBZPay: 09-770000000 (SafeZone)</p>
           <p id="waveInfoText">WavePay: 09-770000000 (SafeZone)</p>
         </div>
 
         <form id="fullTopupForm" class="space-y-3">
           <div>
-            <label class="mb-1 block text-xs font-semibold text-emerald-100/80">Payment Method</label>
-            <select id="fullTopupMethod" class="w-full rounded-xl border border-emerald-500/30 px-3 py-2 text-sm">
+            <label class="mb-1 block text-xs font-semibold text-slate-300">Payment Method</label>
+            <select id="fullTopupMethod" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-sm">
               <option value="KBZPay">KBZPay</option>
               <option value="WavePay">WavePay</option>
             </select>
           </div>
           <div>
-            <label class="mb-1 block text-xs font-semibold text-emerald-100/80">Amount (Min 5,000 Ks)</label>
-            <input id="fullTopupAmount" type="number" min="5000" step="100" required placeholder="5000" class="w-full rounded-xl border border-emerald-500/30 px-3 py-2 text-sm" />
+            <label class="mb-1 block text-xs font-semibold text-slate-300">Amount (Min 5,000 Ks)</label>
+            <input id="fullTopupAmount" type="number" min="5000" step="100" required placeholder="5000" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="mb-1 block text-xs font-semibold text-emerald-100/80">Slip Reference / Image URL</label>
-            <input id="fullTopupSlip" type="text" required placeholder="Last 6 digits or slip link" class="w-full rounded-xl border border-emerald-500/30 px-3 py-2 text-sm" />
+            <label class="mb-1 block text-xs font-semibold text-slate-300">Slip Reference / Image URL</label>
+            <input id="fullTopupSlip" type="text" required placeholder="Last 6 digits or slip link" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-sm" />
           </div>
-          <button type="submit" class="gold-btn w-full rounded-xl py-2.5 text-sm font-black">
+          <button type="submit" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black">
             Submit Top-Up
           </button>
         </form>
@@ -429,43 +426,43 @@
     <!-- FULL PAGE: WALLET HISTORY -->
     <section id="view-wallet-history" class="mx-auto hidden w-full max-w-md flex-1 space-y-4 px-3.5 pt-4 pb-8 sm:max-w-3xl">
       <div class="flex items-center justify-between">
-        <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-[#081e19] px-3 py-1.5 text-xs font-semibold text-amber-200">
+        <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
           <span>Home</span>
         </button>
         <h2 class="text-base font-extrabold text-white">Wallet History</h2>
       </div>
-      <div id="fullWalletHistoryBox" class="vip-card space-y-2.5 rounded-2xl p-4 text-xs"></div>
+      <div id="fullWalletHistoryBox" class="vivid-card space-y-2.5 rounded-2xl p-4 text-xs"></div>
     </section>
 
-    <!-- FULL PAGE: NOTIFICATIONS (Admin Inbox Only) -->
+    <!-- FULL PAGE: NOTIFICATIONS -->
     <section id="view-noti" class="mx-auto hidden w-full max-w-md flex-1 space-y-4 px-3.5 pt-4 pb-8 sm:max-w-3xl">
       <div class="flex items-center justify-between">
-        <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-[#081e19] px-3 py-1.5 text-xs font-semibold text-amber-200">
+        <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
           <span>Home</span>
         </button>
         <h2 class="text-base font-extrabold text-white">Notifications</h2>
       </div>
-      <div id="maintenanceStatusCard" class="rounded-2xl border border-amber-300/25 bg-amber-500/10 p-4 text-xs text-amber-200"></div>
-      <div id="notiInboxList" class="vip-card space-y-2.5 rounded-2xl p-4 text-xs"></div>
+      <div id="maintenanceStatusCard" class="rounded-2xl border border-amber-300/25 bg-amber-400/10 p-4 text-xs text-amber-200"></div>
+      <div id="notiInboxList" class="vivid-card space-y-2.5 rounded-2xl p-4 text-xs"></div>
     </section>
 
-    <!-- FULL PAGE: MENU (Orders + Chat + Logout) -->
+    <!-- FULL PAGE: MENU -->
     <section id="view-menu" class="mx-auto hidden w-full max-w-md flex-1 space-y-4 px-3.5 pt-4 pb-8 sm:max-w-3xl">
       <div class="flex items-center justify-between">
-        <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-[#081e19] px-3 py-1.5 text-xs font-semibold text-amber-200">
+        <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
           <span>Home</span>
         </button>
         <h2 class="text-base font-extrabold text-white">Menu</h2>
       </div>
 
-      <div class="vip-card space-y-4 rounded-2xl p-4 text-xs">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-500/20 pb-3">
+      <div class="vivid-card space-y-4 rounded-2xl p-4 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-400/20 pb-3">
           <div>
             <p id="menuUserEmail" class="font-bold text-white"></p>
-            <p id="menuTierInfo" class="text-amber-300"></p>
+            <p id="menuTierInfo" class="text-sky-300"></p>
           </div>
           <button id="menuLogoutBtn" type="button" class="rounded-xl border border-rose-500/40 bg-rose-500/15 px-3 py-1.5 font-bold text-rose-300">
             Logout / Exit Demo
@@ -473,27 +470,27 @@
         </div>
 
         <div>
-          <h3 class="mb-2 font-bold text-amber-300">My Orders</h3>
+          <h3 class="mb-2 font-bold text-sky-300">My Orders</h3>
           <div id="menuOrdersList" class="space-y-2"></div>
         </div>
 
-        <div class="border-t border-emerald-500/20 pt-3">
-          <h3 class="mb-2 font-bold text-amber-300">VIP Support Chat</h3>
-          <div id="menuChatBox" class="mb-2.5 h-48 space-y-2 overflow-y-auto rounded-xl border border-emerald-500/20 bg-[#04120f] p-3"></div>
+        <div class="border-t border-indigo-400/20 pt-3">
+          <h3 class="mb-2 font-bold text-sky-300">VIP Support Chat</h3>
+          <div id="menuChatBox" class="mb-2.5 h-48 space-y-2 overflow-y-auto rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3"></div>
           <form id="menuChatForm" class="flex gap-2">
-            <input id="menuChatInput" type="text" placeholder="Message Admin..." class="flex-1 rounded-xl border border-emerald-500/30 px-3 py-2 text-xs" />
-            <button type="submit" class="gold-btn rounded-xl px-4 py-2 font-extrabold">Send</button>
+            <input id="menuChatInput" type="text" placeholder="Message Admin..." class="flex-1 rounded-xl border border-indigo-400/30 px-3 py-2 text-xs" />
+            <button type="submit" class="vivid-btn rounded-xl px-4 py-2 font-extrabold">Send</button>
           </form>
         </div>
       </div>
     </section>
 
-    <footer class="mt-auto border-t border-emerald-500/15 bg-[#04120f]/90 py-4 text-center text-xs text-emerald-100/50">
+    <footer class="mt-auto border-t border-indigo-400/15 bg-[#070b1e]/90 py-4 text-center text-xs text-slate-400">
       © <span id="copyrightYear">2026</span> SafeZone Gaming Store Top-up. All rights reserved.
     </footer>
   </div>
 
-  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden rounded-xl border border-amber-300/40 bg-[#071c17] px-4 py-2 text-xs font-semibold text-amber-100 shadow-xl"></div>
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden rounded-xl border border-sky-300/40 bg-[#0c132e] px-4 py-2 text-xs font-semibold text-sky-100 shadow-xl"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -580,7 +577,7 @@
       topups: [],
       transactions: [],
       chats: [],
-      inbox: [], // stays empty until admin pushes to /inbox
+      inbox: [],
       unreadAdminNotiCount: 0,
       maintenance: { active: false, message: "All services are running normally." },
       authMode: "login",
@@ -593,7 +590,7 @@
       const el = $("toast");
       el.textContent = msg;
       el.className = `fixed bottom-4 right-4 z-50 rounded-xl border px-4 py-2 text-xs font-semibold shadow-xl ${
-        isErr ? "border-rose-500/50 bg-rose-950 text-rose-200" : "border-amber-300/40 bg-[#071c17] text-amber-100"
+        isErr ? "border-rose-500/50 bg-rose-950 text-rose-200" : "border-sky-300/40 bg-[#0c132e] text-sky-100"
       }`;
       el.classList.remove("hidden");
       clearTimeout(showToast._t);
@@ -638,7 +635,7 @@
 
       $("topUserName").textContent = displayName;
       $("topWalletAmount").textContent = fmtKs(state.profile.walletBalance);
-      $("cardWalletBalanceText").textContent = `${Number(state.profile.walletBalance || 0).toLocaleString()} ကျပ် • ငွေဖြည့်ရန်`;
+      $("cardWalletBalanceText").textContent = `${Number(state.profile.walletBalance || 0).toLocaleString()} ကျပ် • ငွေဖြည့်`;
       $("menuUserEmail").textContent = state.demoMode ? "demo.gamer@safezone.local" : (state.user?.email || "");
       $("menuTierInfo").textContent = `${tier.name} • Discount ${tier.pct}`;
       renderGamePackages();
@@ -685,11 +682,11 @@
           const active = state.selectedPkg && state.selectedPkg.id === pkg.id;
           return `
             <button type="button" data-id="${pkg.id}" class="pkg-item rounded-xl border p-3 text-left transition ${
-              active ? "border-amber-300 bg-amber-400/15" : "border-emerald-500/20 bg-[#04120f] hover:border-amber-300/40"
+              active ? "border-sky-300 bg-sky-400/15" : "border-indigo-400/20 bg-[#070b1e] hover:border-indigo-400/45"
             }">
               <p class="text-xs font-bold text-white">${pkg.name}</p>
               <p class="mt-1 text-sm font-extrabold text-amber-300">${fmtKs(discPrice)}</p>
-              ${tier.rate > 0 ? `<p class="text-[10px] text-emerald-200/60 line-through">${fmtKs(pkg.price)}</p>` : ""}
+              ${tier.rate > 0 ? `<p class="text-[10px] text-slate-400 line-through">${fmtKs(pkg.price)}</p>` : ""}
             </button>
           `;
         })
@@ -711,7 +708,7 @@
     async function refreshPriceList() {
       if (!CSV_PRICE_URL) {
         renderGamePackages();
-        showToast("Price list refreshed.");
+        showToast("All games refreshed.");
         return;
       }
       try {
@@ -900,21 +897,21 @@
       ].sort((a, b) => b.ts - a.ts);
 
       if (!items.length) {
-        box.innerHTML = `<p class="text-emerald-200/70">No wallet history yet.</p>`;
+        box.innerHTML = `<p class="text-slate-400">No wallet history yet.</p>`;
         return;
       }
 
       box.innerHTML = items
         .map(
           (i) => `
-          <div class="flex items-center justify-between rounded-xl border border-emerald-500/20 bg-[#04120f] p-3">
+          <div class="flex items-center justify-between rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3">
             <div>
               <p class="font-bold text-white">${i.title}</p>
-              <p class="text-[11px] text-emerald-200/60">${new Date(i.ts).toLocaleString()}</p>
+              <p class="text-[11px] text-slate-400">${new Date(i.ts).toLocaleString()}</p>
             </div>
             <div class="text-right">
               <p class="font-bold text-amber-300">${i.amt}</p>
-              <span class="text-[11px] text-emerald-300">${i.status}</span>
+              <span class="text-[11px] text-sky-300">${i.status}</span>
             </div>
           </div>
         `
@@ -926,19 +923,19 @@
       const maint = state.maintenance || {};
       $("maintenanceStatusCard").innerHTML = maint.active
         ? `<p class="font-bold">⚠️ Maintenance Active</p><p class="mt-1">${maint.message || "Server maintenance in progress."}</p>`
-        : `<p class="font-bold text-emerald-300">✅ System Normal</p><p class="mt-1 text-emerald-100/80">${maint.message || "All services are running normally."}</p>`;
+        : `<p class="font-bold text-emerald-300">✅ System Normal</p><p class="mt-1 text-slate-200/85">${maint.message || "All services are running normally."}</p>`;
 
       const notiBox = $("notiInboxList");
       if (!state.inbox.length) {
-        notiBox.innerHTML = `<p class="text-emerald-200/70">No messages from Admin yet.</p>`;
+        notiBox.innerHTML = `<p class="text-slate-400">No messages from Admin yet.</p>`;
       } else {
         notiBox.innerHTML = state.inbox
           .map(
             (m) => `
-            <div class="rounded-xl border border-emerald-500/20 bg-[#04120f] p-3">
+            <div class="rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3">
               <p class="font-bold text-amber-200">${m.title || "Admin Notice"}</p>
-              <p class="mt-1 text-emerald-100/85">${m.body || ""}</p>
-              <p class="mt-1 text-[10px] text-emerald-200/50">${m.createdAt ? new Date(m.createdAt).toLocaleString() : ""}</p>
+              <p class="mt-1 text-slate-200/90">${m.body || ""}</p>
+              <p class="mt-1 text-[10px] text-slate-400">${m.createdAt ? new Date(m.createdAt).toLocaleString() : ""}</p>
             </div>
           `
           )
@@ -947,19 +944,19 @@
 
       const ordersBox = $("menuOrdersList");
       if (!state.orders.length) {
-        ordersBox.innerHTML = `<p class="text-emerald-200/70">No orders yet.</p>`;
+        ordersBox.innerHTML = `<p class="text-slate-400">No orders yet.</p>`;
       } else {
         ordersBox.innerHTML = state.orders
           .map(
             (o) => `
-            <div class="flex items-center justify-between rounded-xl border border-emerald-500/20 bg-[#04120f] p-2.5">
+            <div class="flex items-center justify-between rounded-xl border border-indigo-400/20 bg-[#070b1e] p-2.5">
               <div>
                 <p class="font-bold text-white">${o.game} • ${o.packageName}</p>
-                <p class="text-[11px] text-emerald-200/60">ID: ${o.playerId}${o.serverId ? ` (${o.serverId})` : ""}</p>
+                <p class="text-[11px] text-slate-400">ID: ${o.playerId}${o.serverId ? ` (${o.serverId})` : ""}</p>
               </div>
               <div class="text-right">
                 <p class="font-bold text-amber-300">${fmtKs(o.finalPrice ?? o.price)}</p>
-                <span class="text-[11px] text-emerald-300">${o.status || "Pending"}</span>
+                <span class="text-[11px] text-sky-300">${o.status || "Pending"}</span>
               </div>
             </div>
           `
@@ -969,14 +966,14 @@
 
       const chatBox = $("menuChatBox");
       if (!state.chats.length) {
-        chatBox.innerHTML = `<p class="text-emerald-200/60">No messages yet.</p>`;
+        chatBox.innerHTML = `<p class="text-slate-400">No messages yet.</p>`;
       } else {
         chatBox.innerHTML = state.chats
           .map((m) => {
             const mine = m.sender === "user";
             return `
               <div class="flex ${mine ? "justify-end" : "justify-start"}">
-                <div class="max-w-[80%] rounded-xl px-3 py-1.5 ${mine ? "bg-emerald-600 text-white" : "bg-slate-800 text-amber-100"}">
+                <div class="max-w-[80%] rounded-xl px-3 py-1.5 ${mine ? "bg-indigo-600 text-white" : "bg-slate-800 text-sky-100"}">
                   <p>${m.text}</p>
                 </div>
               </div>
@@ -1026,7 +1023,6 @@
         }
       });
 
-      // Only activates badge when Admin sends messages to /inbox
       onValue(ref(db, "inbox"), (snap) => {
         const list = [];
         snap.forEach((c) => list.push(c.val()));
@@ -1165,7 +1161,7 @@
           createdAt: Date.now() - 172800000
         }
       ];
-      state.unreadAdminNotiCount = 0; // Stays inactive until Admin sends message
+      state.unreadAdminNotiCount = 0;
       enterStoreShell(true);
       showToast("Demo Mode ဝင်ရောက်ပြီးပါပြီ။");
     });
@@ -1177,11 +1173,11 @@
       $("gateResetBtn").classList.toggle("hidden", isCreate);
       $("gateAuthSubmitBtn").textContent = isCreate ? "Create Account & Enter" : "Login & Enter Store";
       $("modeLoginBtn").className = !isCreate
-        ? "gold-btn rounded-xl py-2 text-xs font-extrabold"
-        : "rounded-xl py-2 text-xs font-semibold text-emerald-100/80 hover:text-white";
+        ? "vivid-btn rounded-xl py-2 text-xs font-extrabold"
+        : "rounded-xl py-2 text-xs font-semibold text-slate-300 hover:text-white";
       $("modeCreateBtn").className = isCreate
-        ? "gold-btn rounded-xl py-2 text-xs font-extrabold"
-        : "rounded-xl py-2 text-xs font-semibold text-emerald-100/80 hover:text-white";
+        ? "vivid-btn rounded-xl py-2 text-xs font-extrabold"
+        : "rounded-xl py-2 text-xs font-semibold text-slate-300 hover:text-white";
     }
 
     $("modeLoginBtn").addEventListener("click", () => applyAuthModeUI("login"));
@@ -1228,7 +1224,6 @@
       }
     });
 
-    // Navigation Bindings
     $("goHomeTopBtn").addEventListener("click", () => showPage("view-home"));
     document.querySelectorAll(".back-home-btn").forEach((b) => b.addEventListener("click", () => showPage("view-home")));
     $("openTopupPageBtn").addEventListener("click", () => showPage("view-topup"));
@@ -1264,7 +1259,11 @@
       btn.addEventListener("click", () => openGamePage(btn.dataset.openGame));
     });
 
-    $("refreshPriceBtn").addEventListener("click", refreshPriceList);
+    $("viewAllGamesBtn").addEventListener("click", () => {
+      refreshPriceList();
+      openGamePage("MLBB");
+    });
+
     $("directPayMethod").addEventListener("change", (e) => {
       $("directSlipInput").classList.toggle("hidden", e.target.value === "WALLET");
     });
