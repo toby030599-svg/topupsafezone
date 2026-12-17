@@ -223,7 +223,6 @@
   <section id="authGateScreen" class="flex min-h-dvh items-center justify-center px-4 py-8">
     <div class="w-full max-w-md rounded-3xl border border-sky-300/25 bg-[#0c132e]/95 p-6 shadow-2xl backdrop-blur-xl">
 
-      <!-- Top Bar: Language Toggle + Sliding Theme Switch -->
       <div class="mb-4 flex items-center justify-between gap-2">
         <button id="authLangToggleBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#070b1e] px-3 py-1.5 text-xs font-bold text-sky-200">
           <i data-lucide="languages" class="h-3.5 w-3.5"></i>
@@ -249,7 +248,7 @@
         </div>
 
         <div class="mt-3.5 w-full rounded-2xl border border-indigo-400/25 bg-[#070b1e] px-3 py-2.5">
-          <p id="authPortalTag" class="text-[10px] font-bold uppercase tracking-[0.22em] text-sky-300">VIP GAMING PORTAL</p>
+          <p id="authPortalTag" class="text-[10px] font-bold uppercase tracking-[0.22em] text-sky-300">GAMING TOP-UP PORTAL</p>
           <h1 class="vivid-title mt-0.5 whitespace-nowrap text-base font-black tracking-tight sm:text-lg">
             SafeZone Gaming Store Top-up
           </h1>
@@ -268,8 +267,8 @@
           <input id="gateNameInput" type="text" placeholder="Your Gamer Name" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-sky-300 focus:outline-none" />
         </div>
         <div>
-          <label id="lblEmail" class="mb-1 block text-xs font-medium text-slate-300">Email</label>
-          <input id="gateEmailInput" type="email" required placeholder="name@example.com" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-sky-300 focus:outline-none" />
+          <label id="lblEmail" class="mb-1 block text-xs font-medium text-slate-300">Gmail</label>
+          <input id="gateEmailInput" type="email" required placeholder="name@gmail.com" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-sky-300 focus:outline-none" />
         </div>
         <div>
           <label id="lblPassword" class="mb-1 block text-xs font-medium text-slate-300">Password</label>
@@ -357,7 +356,6 @@
     <!-- HOME VIEW -->
     <main id="view-home" class="mx-auto w-full max-w-md flex-1 space-y-4 px-3.5 pt-4 pb-8 sm:max-w-3xl">
 
-      <!-- Clean Wide Promo Banner -->
       <section id="wideBannerBox" class="banner-vivid relative overflow-hidden rounded-3xl">
         <img id="bannerBgImg" src="" alt="Banner" class="hidden h-44 w-full object-cover sm:h-56" />
         <div id="bannerDefaultContent" class="flex min-h-[156px] flex-col justify-between p-4 sm:min-h-[195px] sm:p-6">
@@ -370,7 +368,7 @@
             </p>
           </div>
           <div id="bannerBonusBadge" class="mt-3 w-fit rounded-full border border-amber-300/35 bg-black/30 px-3 py-1 text-[10px] font-bold text-amber-200">
-            🔥 WALLET BONUS +3% UP TO 500,000 Ks
+            ⚡ INSTANT WALLET & DIRECT TOP-UP
           </div>
         </div>
       </section>
@@ -383,9 +381,9 @@
               <i data-lucide="wallet" class="h-4 w-4"></i>
             </span>
             <div class="min-w-0 flex-1">
-              <p id="cardWalletTitle" class="text-[10px] font-extrabold tracking-tight text-white">WALLET BALANCE</p>
+              <p id="cardWalletTitle" class="text-[10px] font-extrabold tracking-tight text-white">WALLET TOP-UP</p>
               <p id="cardWalletBalanceText" class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-sky-200/90">
-                0 ကျပ် • ငွေဖြည့်
+                0 Ks • ငွေဖြည့်
               </p>
             </div>
           </div>
@@ -398,7 +396,7 @@
               <i data-lucide="package-check" class="h-4 w-4"></i>
             </span>
             <div class="min-w-0 flex-1">
-              <p id="cardOrdersTitle" class="text-[10px] font-extrabold tracking-tight text-white">TRACK ORDERS</p>
+              <p id="cardOrdersTitle" class="text-[10px] font-extrabold tracking-tight text-white">TRACK ORDER</p>
               <p id="cardOrdersSubText" class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-purple-200/90">
                 အော်ဒါ စစ်ဆေး
               </p>
@@ -438,7 +436,7 @@
         </button>
       </section>
 
-      <!-- TOP UP GAMES + Clean View All Button -->
+      <!-- TOP UP GAMES -->
       <section class="space-y-3 pt-1">
         <div class="flex items-center justify-between">
           <h2 id="homeGamesHeading" class="text-sm font-black tracking-wide text-white sm:text-base">TOP UP GAMES</h2>
@@ -485,7 +483,7 @@
       </div>
 
       <p id="allGamesPageDesc" class="text-xs text-slate-300/80">
-        ရွေးချယ်ဝယ်ယူလိုသော ဂိမ်းကို နှိပ်ပါ (ဂိမ်းအသစ်များ ထပ်တိုးလာပါက ဤစာရင်းတွင် အလိုအလျောက် ပေါ်လာပါမည်)
+        ရွေးချယ်ဝယ်ယူလိုသော ဂိမ်းကို နှိပ်ပါ
       </p>
 
       <div id="allGamesCatalogGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
@@ -559,14 +557,14 @@
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: WALLET TOP-UP & HISTORY -->
+    <!-- FULL SCREEN PAGE: WALLET TOP-UP (Top-Up Form Only) -->
     <section id="view-topup" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
           <span class="lbl-home">Home</span>
         </button>
-        <h2 id="topupPageTitle" class="text-base font-extrabold text-white">Wallet Balance & Top-Up</h2>
+        <h2 id="topupPageTitle" class="text-base font-extrabold text-white">Wallet Top-Up</h2>
       </div>
 
       <div class="vivid-card space-y-4 rounded-2xl p-5">
@@ -602,21 +600,31 @@
           </button>
         </form>
       </div>
+    </section>
+
+    <!-- FULL SCREEN PAGE: WALLET TOP-UP HISTORY (Dedicated Customer Top-Up History) -->
+    <section id="view-topup-history" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
+      <div class="flex items-center justify-between">
+        <button id="backToMenuFromTopupHistBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
+          <i data-lucide="arrow-left" class="h-4 w-4"></i>
+          <span class="lbl-menu">Menu</span>
+        </button>
+        <h2 id="topupHistoryPageTitle" class="text-base font-extrabold text-white">Wallet Top-Up History</h2>
+      </div>
 
       <div class="vivid-card space-y-2.5 rounded-2xl p-4 text-xs">
-        <h3 id="lblWalletHistory" class="font-bold text-sky-300">Wallet History</h3>
         <div id="fullWalletHistoryBox" class="space-y-2"></div>
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: TRACK ORDERS -->
+    <!-- FULL SCREEN PAGE: TRACK ORDER (Game Package Orders Only) -->
     <section id="view-orders" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
           <span class="lbl-home">Home</span>
         </button>
-        <h2 id="ordersPageTitle" class="text-base font-extrabold text-white">Track Orders</h2>
+        <h2 id="ordersPageTitle" class="text-base font-extrabold text-white">Track Order</h2>
       </div>
 
       <div class="vivid-card space-y-2.5 rounded-2xl border-amber-300/35 p-4 text-xs">
@@ -657,7 +665,7 @@
       <div id="giveawayHistoryBox" class="vivid-card space-y-2.5 rounded-2xl p-4 text-xs"></div>
     </section>
 
-    <!-- FULL SCREEN PAGE: SUPPORT -->
+    <!-- FULL SCREEN PAGE: SUPPORT (Admin Contact & Channel Links Only) -->
     <section id="view-support" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
@@ -668,13 +676,24 @@
       </div>
 
       <div class="vivid-card space-y-2.5 rounded-2xl p-4 text-xs">
-        <h3 id="lblOfficialChannels" class="font-black text-sky-300">Official Channels & Contacts</h3>
+        <h3 id="lblOfficialChannels" class="font-black text-sky-300">Official Channels & Admin Links</h3>
         <div id="supportLinksGrid" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <!-- FULL SCREEN PAGE: ADMIN CHAT (Dedicated Admin Chat) -->
+    <section id="view-chat" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
+      <div class="flex items-center justify-between">
+        <button id="backToMenuFromChatBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
+          <i data-lucide="arrow-left" class="h-4 w-4"></i>
+          <span class="lbl-menu">Menu</span>
+        </button>
+        <h2 id="adminChatPageTitle" class="text-base font-extrabold text-white">Admin Chat</h2>
       </div>
 
       <div class="vivid-card space-y-3 rounded-2xl p-4 text-xs">
         <h3 id="lblDirectChat" class="font-black text-amber-300">Direct Chat with Admin</h3>
-        <div id="supportChatBox" class="h-56 space-y-2 overflow-y-auto rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3"></div>
+        <div id="supportChatBox" class="h-64 space-y-2 overflow-y-auto rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3"></div>
         <form id="supportChatForm" class="flex gap-2">
           <input id="supportChatInput" type="text" placeholder="Admin ထံ စာပို့ရန်..." class="flex-1 rounded-xl border border-indigo-400/30 px-3 py-2 text-xs" />
           <button id="btnChatSend" type="submit" class="vivid-btn rounded-xl px-4 py-2 font-extrabold">Send</button>
@@ -695,7 +714,7 @@
       <div id="notiAlertsList" class="vivid-card space-y-2.5 rounded-2xl p-4 text-xs"></div>
     </section>
 
-    <!-- FULL SCREEN PAGE: ACCOUNT (Clean overview layout, not collapsed accordion) -->
+    <!-- FULL SCREEN PAGE: ACCOUNT (Name, Gmail, Password with Edit; UID & Forgot Password without Edit) -->
     <section id="view-account" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button id="backToMenuFromAccountBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
@@ -705,27 +724,85 @@
         <h2 id="accountPageTitle" class="text-base font-extrabold text-white">Account</h2>
       </div>
 
-      <div class="vivid-card divide-y divide-indigo-400/15 rounded-2xl px-4 text-xs">
-        <div class="flex items-center justify-between py-3.5">
-          <span id="lblAccountName" class="text-slate-400">Name</span>
-          <span id="accountDetailName" class="font-bold text-white"></span>
+      <div class="vivid-card space-y-3 rounded-2xl p-4 text-xs">
+        <!-- 1. Name (Editable) -->
+        <div class="rounded-xl border border-indigo-400/15 bg-[#070b1e] p-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p id="lblAccountName" class="text-[11px] font-semibold text-slate-400">Name</p>
+              <p id="accountDetailName" class="mt-0.5 text-sm font-bold text-white"></p>
+            </div>
+            <button id="editNameToggleBtn" type="button" class="rounded-lg border border-sky-300/40 bg-sky-400/15 px-3 py-1 text-[11px] font-bold text-sky-200 hover:bg-sky-400/25">
+              Edit
+            </button>
+          </div>
+          <div id="editNameRow" class="mt-3 hidden flex gap-2">
+            <input id="editNameInput" type="text" class="flex-1 rounded-xl border border-indigo-400/30 px-3 py-1.5 text-xs" />
+            <button id="saveNameBtn" type="button" class="vivid-btn rounded-xl px-3.5 py-1.5 text-xs font-extrabold">Save</button>
+          </div>
         </div>
-        <div class="flex items-center justify-between py-3.5">
-          <span id="lblAccountEmail" class="text-slate-400">Email</span>
-          <span id="accountDetailEmail" class="font-semibold text-slate-200"></span>
+
+        <!-- 2. Gmail (Editable) -->
+        <div class="rounded-xl border border-indigo-400/15 bg-[#070b1e] p-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p id="lblAccountEmail" class="text-[11px] font-semibold text-slate-400">Gmail</p>
+              <p id="accountDetailEmail" class="mt-0.5 text-sm font-semibold text-slate-200"></p>
+            </div>
+            <button id="editEmailToggleBtn" type="button" class="rounded-lg border border-sky-300/40 bg-sky-400/15 px-3 py-1 text-[11px] font-bold text-sky-200 hover:bg-sky-400/25">
+              Edit
+            </button>
+          </div>
+          <div id="editEmailRow" class="mt-3 hidden flex gap-2">
+            <input id="editEmailInput" type="email" placeholder="new@gmail.com" class="flex-1 rounded-xl border border-indigo-400/30 px-3 py-1.5 text-xs" />
+            <button id="saveEmailBtn" type="button" class="vivid-btn rounded-xl px-3.5 py-1.5 text-xs font-extrabold">Save</button>
+          </div>
         </div>
-        <div class="flex items-center justify-between py-3.5">
-          <span id="lblAccountTier" class="text-slate-400">Member Tier</span>
-          <span id="accountDetailTier" class="font-bold text-sky-300"></span>
+
+        <!-- 3. Password (Editable) -->
+        <div class="rounded-xl border border-indigo-400/15 bg-[#070b1e] p-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p id="lblAccountPassword" class="text-[11px] font-semibold text-slate-400">Password</p>
+              <p class="mt-0.5 text-sm font-semibold tracking-widest text-slate-200">••••••••</p>
+            </div>
+            <button id="editPasswordToggleBtn" type="button" class="rounded-lg border border-sky-300/40 bg-sky-400/15 px-3 py-1 text-[11px] font-bold text-sky-200 hover:bg-sky-400/25">
+              Edit
+            </button>
+          </div>
+          <div id="editPasswordRow" class="mt-3 hidden flex gap-2">
+            <input id="editPasswordInput" type="password" minlength="6" placeholder="New password (min 6 chars)" class="flex-1 rounded-xl border border-indigo-400/30 px-3 py-1.5 text-xs" />
+            <button id="savePasswordBtn" type="button" class="vivid-btn rounded-xl px-3.5 py-1.5 text-xs font-extrabold">Save</button>
+          </div>
         </div>
-        <div class="flex items-center justify-between py-3.5">
-          <span id="lblAccountWallet" class="text-slate-400">Wallet Balance</span>
-          <span id="accountDetailWallet" class="font-extrabold text-amber-300"></span>
+
+        <!-- 4. UID (No Edit button) -->
+        <div class="rounded-xl border border-indigo-400/15 bg-[#070b1e] p-3.5">
+          <p id="lblAccountUid" class="text-[11px] font-semibold text-slate-400">UID</p>
+          <p id="accountDetailUid" class="mt-0.5 select-all font-mono text-xs font-bold text-sky-300"></p>
+        </div>
+
+        <!-- 5. Forgot Password (Distinct card style, no Edit button) -->
+        <div class="rounded-2xl border border-amber-300/35 bg-amber-400/10 p-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/20 text-amber-300">
+                <i data-lucide="key-round" class="h-4 w-4"></i>
+              </span>
+              <div>
+                <p id="lblAccountForgot" class="text-xs font-black text-amber-200">Forgot password</p>
+                <p id="descAccountForgot" class="mt-0.5 text-[11px] text-amber-100/80">Password reset link ကို ဤအကောင့်၏ Gmail သို့ ပို့ရန်</p>
+              </div>
+            </div>
+            <button id="accountSendResetBtn" type="button" class="shrink-0 rounded-xl border border-amber-300/50 bg-amber-300 px-3 py-1.5 text-[11px] font-black text-slate-950 hover:opacity-95">
+              Send Link
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: STORE RULES DETAIL -->
+    <!-- FULL SCREEN PAGE: STORE RULES & INFO -->
     <section id="view-rules" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button id="backToMenuFromRulesBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
@@ -738,7 +815,7 @@
       <div id="rulesContentBox" class="vivid-card space-y-2.5 rounded-2xl p-5 text-xs leading-relaxed text-slate-200"></div>
     </section>
 
-    <!-- FULL SCREEN PAGE: CLEAN MENU (Navigation items + Sliding Theme Switch + Language Switcher) -->
+    <!-- FULL SCREEN PAGE: MENU (Exact requested order & items, no Member Tier) -->
     <section id="view-menu" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#101836] px-3 py-1.5 text-xs font-semibold text-sky-200">
@@ -748,9 +825,65 @@
         <h2 class="lbl-menu text-base font-extrabold text-white">Menu</h2>
       </div>
 
-      <!-- Appearance & Language Controls -->
-      <div class="vivid-card space-y-3 rounded-2xl p-3.5 text-xs">
-        <div class="flex items-center justify-between">
+      <div class="space-y-2.5 text-xs">
+        <!-- 1. Account -->
+        <button id="menuItemAccountBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-400/20 text-sky-300">
+              <i data-lucide="user-check" class="h-4 w-4"></i>
+            </span>
+            <div>
+              <p id="menuItemAccountTitle" class="font-bold text-white">Account</p>
+              <p id="menuItemAccountSub" class="text-[11px] text-slate-400">Name, Gmail, Password, UID & Forgot password</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
+        </button>
+
+        <!-- 2. Wallet Top-Up -->
+        <button id="menuItemWalletBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400/20 text-amber-300">
+              <i data-lucide="wallet" class="h-4 w-4"></i>
+            </span>
+            <div>
+              <p id="menuItemWalletTitle" class="font-bold text-white">Wallet Top-Up</p>
+              <p id="menuItemWalletSub" class="text-[11px] text-slate-400">Wallet ထဲသို့ ငွေဖြည့်ရန်</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
+        </button>
+
+        <!-- 3. Wallet Top-Up History -->
+        <button id="menuItemTopupHistoryBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-400/20 text-emerald-300">
+              <i data-lucide="history" class="h-4 w-4"></i>
+            </span>
+            <div>
+              <p id="menuItemTopupHistTitle" class="font-bold text-white">Wallet Top-Up History</p>
+              <p id="menuItemTopupHistSub" class="text-[11px] text-slate-400">ငွေဖြည့်ထားသော မှတ်တမ်းများ</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
+        </button>
+
+        <!-- 4. Track Order -->
+        <button id="menuItemOrdersBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-400/20 text-purple-300">
+              <i data-lucide="package-check" class="h-4 w-4"></i>
+            </span>
+            <div>
+              <p id="menuItemOrdersTitle" class="font-bold text-white">Track Order</p>
+              <p id="menuItemOrdersSub" class="text-[11px] text-slate-400">Package ဝယ်ယူထားသော Order များ</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
+        </button>
+
+        <!-- 5. Dark / Light Mode -->
+        <div class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5">
           <div class="flex items-center gap-3">
             <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
               <i data-lucide="sun-moon" class="h-4 w-4"></i>
@@ -768,7 +901,8 @@
           </button>
         </div>
 
-        <div class="flex items-center justify-between border-t border-indigo-400/15 pt-3">
+        <!-- 6. Language -->
+        <button id="menuLangToggleBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
           <div class="flex items-center gap-3">
             <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-400/20 text-sky-300">
               <i data-lucide="languages" class="h-4 w-4"></i>
@@ -778,66 +912,40 @@
               <p id="menuLangDesc" class="text-[11px] text-slate-400">မြန်မာ / English</p>
             </div>
           </div>
-
-          <button id="menuLangToggleBtn" type="button" class="rounded-xl border border-sky-300/35 bg-[#070b1e] px-3 py-1.5 text-xs font-extrabold text-sky-200">
-            <span id="menuLangBtnText">English</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="space-y-2.5 text-xs">
-        <button id="menuItemAccountBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
-          <div class="flex items-center gap-3">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-400/20 text-sky-300">
-              <i data-lucide="user-check" class="h-4 w-4"></i>
-            </span>
-            <div>
-              <p id="menuItemAccountTitle" class="font-bold text-white">Account</p>
-              <p id="menuItemAccountSub" class="text-[11px] text-slate-400">အကောင့် အချက်အလက်နှင့် Tier</p>
-            </div>
-          </div>
-          <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
+          <span id="menuLangBtnText" class="rounded-xl border border-sky-300/35 bg-[#070b1e] px-3 py-1.5 text-xs font-extrabold text-sky-200">
+            English
+          </span>
         </button>
 
-        <button id="menuItemWalletBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
-          <div class="flex items-center gap-3">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400/20 text-amber-300">
-              <i data-lucide="wallet" class="h-4 w-4"></i>
-            </span>
-            <div>
-              <p id="menuItemWalletTitle" class="font-bold text-white">Wallet & Top-Up</p>
-              <p id="menuItemWalletSub" class="text-[11px] text-slate-400">ငွေဖြည့်ရန် နှင့် Wallet History</p>
-            </div>
-          </div>
-          <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
-        </button>
-
-        <button id="menuItemOrdersBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
-          <div class="flex items-center gap-3">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-400/20 text-purple-300">
-              <i data-lucide="package-check" class="h-4 w-4"></i>
-            </span>
-            <div>
-              <p id="menuItemOrdersTitle" class="font-bold text-white">Track Orders</p>
-              <p id="menuItemOrdersSub" class="text-[11px] text-slate-400">Pending / Done / Reject အော်ဒါများ</p>
-            </div>
-          </div>
-          <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
-        </button>
-
+        <!-- 7. Support -->
         <button id="menuItemSupportBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
           <div class="flex items-center gap-3">
             <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-400/20 text-cyan-300">
               <i data-lucide="headphones" class="h-4 w-4"></i>
             </span>
             <div>
-              <p id="menuItemSupportTitle" class="font-bold text-white">Support & Admin Chat</p>
-              <p id="menuItemSupportSub" class="text-[11px] text-slate-400">Telegram / Viber / FB / TikTok & Chat</p>
+              <p id="menuItemSupportTitle" class="font-bold text-white">Support</p>
+              <p id="menuItemSupportSub" class="text-[11px] text-slate-400">Telegram Channel & Admin Links</p>
             </div>
           </div>
           <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
         </button>
 
+        <!-- 8. Admin Chat -->
+        <button id="menuItemAdminChatBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-fuchsia-400/20 text-fuchsia-300">
+              <i data-lucide="message-square" class="h-4 w-4"></i>
+            </span>
+            <div>
+              <p id="menuItemAdminChatTitle" class="font-bold text-white">Admin Chat</p>
+              <p id="menuItemAdminChatSub" class="text-[11px] text-slate-400">Admin နှင့် တိုက်ရိုက် စကားပြောရန်</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
+        </button>
+
+        <!-- 9. Store Rules & Info -->
         <button id="menuItemRulesBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
           <div class="flex items-center gap-3">
             <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
@@ -851,9 +959,10 @@
           <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
         </button>
 
+        <!-- 10. Log Out -->
         <button id="menuLogoutBtn" type="button" class="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl border border-rose-500/40 bg-rose-500/15 py-3 font-extrabold text-rose-300 hover:bg-rose-500/25">
           <i data-lucide="log-out" class="h-4 w-4"></i>
-          <span id="menuLogoutText">Logout / Exit Demo</span>
+          <span id="menuLogoutText">Log Out</span>
         </button>
       </div>
     </section>
@@ -874,7 +983,9 @@
       createUserWithEmailAndPassword,
       signOut,
       sendPasswordResetEmail,
-      updateProfile
+      updateProfile,
+      updateEmail,
+      updatePassword
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getDatabase,
@@ -949,8 +1060,8 @@
         authSubtitle: "အကောင့် ဝင်/ဖွင့်ပြီးမှ Store ထဲသို့ ဝင်ရောက်ပါမည်",
         modeLogin: "Login",
         modeCreate: "Create Account",
-        lblDisplayName: "Display Name",
-        lblEmail: "Email",
+        lblDisplayName: "Name",
+        lblEmail: "Gmail",
         lblPassword: "Password",
         btnLoginEnter: "Login & Enter Store",
         btnCreateEnter: "Create Account & Enter",
@@ -959,10 +1070,10 @@
         marqueeDefault: "SafeZone Gaming Store • Wallet ဖြင့် Diamond နှင့် UC များကို ၂၄ နာရီ ချက်ချင်းဝယ်ယူနိုင်ပါပြီ။",
         bannerTitle: "မြန်ဆန်စိတ်ချရသော Diamond & UC",
         bannerSub: "24/7 INSTANT RECHARGE",
-        bannerBadge: "🔥 WALLET BONUS +3% UP TO 500,000 Ks",
-        cardWalletTitle: "WALLET BALANCE",
+        bannerBadge: "⚡ INSTANT WALLET & DIRECT TOP-UP",
+        cardWalletTitle: "WALLET TOP-UP",
         cardWalletSubSuffix: "ငွေဖြည့်",
-        cardOrdersTitle: "TRACK ORDERS",
+        cardOrdersTitle: "TRACK ORDER",
         cardOrdersDefault: "အော်ဒါ စစ်ဆေး",
         cardGiveawayTitle: "GIVEAWAY AREA",
         cardGiveawaySub: "ကံစမ်းရန် • View",
@@ -973,7 +1084,7 @@
         home: "Home",
         menu: "Menu",
         allGamesTitle: "All Games",
-        allGamesDesc: "ရွေးချယ်ဝယ်ယူလိုသော ဂိမ်းကို နှိပ်ပါ (ဂိမ်းအသစ်များ ထပ်တိုးလာပါက ဤစာရင်းတွင် အလိုအလျောက် ပေါ်လာပါမည်)",
+        allGamesDesc: "ရွေးချယ်ဝယ်ယူလိုသော ဂိမ်းကို နှိပ်ပါ",
         serverRegion: "Server / Region",
         playerId: "Player ID",
         zoneId: "Zone / Server ID",
@@ -983,29 +1094,30 @@
         selectedPkg: "Selected",
         nonePkg: "None",
         buyNow: "Buy Now",
-        topupTitle: "Wallet Balance & Top-Up",
+        topupTitle: "Wallet Top-Up",
         currentWallet: "Current Wallet",
         paymentAccounts: "Payment Accounts",
         payMethod: "Payment Method",
         topupAmount: "Amount (Min 5,000 Ks)",
         slipRef: "Slip Reference / Image URL",
         submitTopup: "Submit Top-Up",
-        walletHistory: "Wallet History",
-        noWalletHistory: "No wallet history yet.",
-        ordersTitle: "Track Orders",
+        topupHistoryTitle: "Wallet Top-Up History",
+        noTopupHistory: "ငွေဖြည့်ထားသော History မရှိသေးပါ။",
+        ordersTitle: "Track Order",
         bucketPending: "⏳ PENDING",
         bucketDone: "✅ DONE",
         bucketReject: "❌ REJECT",
-        emptyPending: "Pending order မရှိသေးပါ။",
-        emptyDone: "Done ဖြစ်သော order မရှိသေးပါ။",
-        emptyReject: "Reject ဖြစ်သော order မရှိသေးပါ။",
+        emptyPending: "Pending package order မရှိသေးပါ။",
+        emptyDone: "Done ဖြစ်သော package order မရှိသေးပါ။",
+        emptyReject: "Reject ဖြစ်သော package order မရှိသေးပါ။",
         giveawayTitle: "Giveaway Area",
         giveawayEmptyTitle: "🎁 Giveaway Area",
         giveawayEmptyDesc: "လက်ရှိတွင် Giveaway Event မစတင်သေးပါ။ Admin ဘက်မှ စတင်သည့်အခါ ဤနေရာတွင် ပေါ်လာပါမည်။",
         pastGiveaways: "Past Giveaways",
         noPastGiveaways: "ယခင် Giveaway မှတ်တမ်း မရှိသေးပါ။",
         supportTitle: "Support",
-        officialChannels: "Official Channels & Contacts",
+        officialChannels: "Official Channels & Admin Links",
+        adminChatTitle: "Admin Chat",
         directChat: "Direct Chat with Admin",
         chatPlaceholder: "Admin ထံ စာပို့ရန်...",
         sendBtn: "Send",
@@ -1015,30 +1127,40 @@
         serviceOkDesc: "All services are running normally.",
         noAlerts: "Maintenance / Top-up alert ကြေညာချက် မရှိသေးပါ။",
         accountTitle: "Account",
-        lblName: "Name",
-        lblTier: "Member Tier",
-        lblWallet: "Wallet Balance",
+        lblAccountName: "Name",
+        lblAccountEmail: "Gmail",
+        lblAccountPassword: "Password",
+        lblAccountUid: "UID",
+        lblAccountForgot: "Forgot password",
+        descAccountForgot: "Password reset link ကို ဤအကောင့်၏ Gmail သို့ ပို့ရန်",
+        editBtn: "Edit",
+        saveBtn: "Save",
+        sendLinkBtn: "Send Link",
         rulesTitle: "Store Rules & Info",
         rulesList: [
           "• Player ID နှင့် Server / Zone ID ကို မှန်ကန်စွာ စစ်ဆေးပြီးမှ ဝယ်ယူပါ။",
           "• မှားယွင်းထည့်သွင်းသော ID များအတွက် ပြန်အမ်းရန် ခက်ခဲနိုင်ပါသည်။",
           "• Wallet Top-Up ပြုလုပ်ရာတွင် Slip Reference / Transaction ID ကို မှန်ကန်စွာ ထည့်သွင်းပါ။",
-          "• ကြန့်ကြာမှု သို့မဟုတ် အကူအညီ လိုအပ်ပါက Support မှ Admin ထံ တိုက်ရိုက် ဆက်သွယ်နိုင်ပါသည်။"
+          "• ကြန့်ကြာမှု သို့မဟုတ် အကူအညီ လိုအပ်ပါက Support သို့မဟုတ် Admin Chat မှ ဆက်သွယ်နိုင်ပါသည်။"
         ],
+        menuAccountTitle: "Account",
+        menuAccountSub: "Name, Gmail, Password, UID & Forgot password",
+        menuWalletTitle: "Wallet Top-Up",
+        menuWalletSub: "Wallet ထဲသို့ ငွေဖြည့်ရန်",
+        menuTopupHistTitle: "Wallet Top-Up History",
+        menuTopupHistSub: "ငွေဖြည့်ထားသော မှတ်တမ်းများ",
+        menuOrdersTitle: "Track Order",
+        menuOrdersSub: "Package ဝယ်ယူထားသော Order များ",
         menuThemeTitle: "Dark / Light Mode",
         menuLangTitle: "Language",
         menuLangDesc: "မြန်မာ / English",
-        menuAccountTitle: "Account",
-        menuAccountSub: "အကောင့် အချက်အလက်နှင့် Tier",
-        menuWalletTitle: "Wallet & Top-Up",
-        menuWalletSub: "ငွေဖြည့်ရန် နှင့် Wallet History",
-        menuOrdersTitle: "Track Orders",
-        menuOrdersSub: "Pending / Done / Reject အော်ဒါများ",
-        menuSupportTitle: "Support & Admin Chat",
-        menuSupportSub: "Telegram / Viber / FB / TikTok & Chat",
+        menuSupportTitle: "Support",
+        menuSupportSub: "Telegram Channel & Admin Links",
+        menuAdminChatTitle: "Admin Chat",
+        menuAdminChatSub: "Admin နှင့် တိုက်ရိုက် စကားပြောရန်",
         menuRulesTitle: "Store Rules & Info",
         menuRulesSub: "ဝယ်ယူမှု စည်းမျဉ်းများ",
-        logoutText: "Logout / Exit Demo",
+        logoutText: "Log Out",
         rightsText: "All rights reserved."
       },
       en: {
@@ -1051,8 +1173,8 @@
         authSubtitle: "Sign in or create an account to enter the store",
         modeLogin: "Login",
         modeCreate: "Create Account",
-        lblDisplayName: "Display Name",
-        lblEmail: "Email",
+        lblDisplayName: "Name",
+        lblEmail: "Gmail",
         lblPassword: "Password",
         btnLoginEnter: "Login & Enter Store",
         btnCreateEnter: "Create Account & Enter",
@@ -1061,10 +1183,10 @@
         marqueeDefault: "SafeZone Gaming Store • Instant 24/7 Diamond & UC top-up with Wallet.",
         bannerTitle: "Fast & Trusted Diamond & UC",
         bannerSub: "24/7 INSTANT RECHARGE",
-        bannerBadge: "🔥 WALLET BONUS +3% UP TO 500,000 Ks",
-        cardWalletTitle: "WALLET BALANCE",
+        bannerBadge: "⚡ INSTANT WALLET & DIRECT TOP-UP",
+        cardWalletTitle: "WALLET TOP-UP",
         cardWalletSubSuffix: "Top-Up",
-        cardOrdersTitle: "TRACK ORDERS",
+        cardOrdersTitle: "TRACK ORDER",
         cardOrdersDefault: "Check Orders",
         cardGiveawayTitle: "GIVEAWAY AREA",
         cardGiveawaySub: "Win Prizes • View",
@@ -1075,7 +1197,7 @@
         home: "Home",
         menu: "Menu",
         allGamesTitle: "All Games",
-        allGamesDesc: "Tap a game to top up. New games added to your catalog will appear here automatically.",
+        allGamesDesc: "Tap a game to top up.",
         serverRegion: "Server / Region",
         playerId: "Player ID",
         zoneId: "Zone / Server ID",
@@ -1085,29 +1207,30 @@
         selectedPkg: "Selected",
         nonePkg: "None",
         buyNow: "Buy Now",
-        topupTitle: "Wallet Balance & Top-Up",
+        topupTitle: "Wallet Top-Up",
         currentWallet: "Current Wallet",
         paymentAccounts: "Payment Accounts",
         payMethod: "Payment Method",
         topupAmount: "Amount (Min 5,000 Ks)",
         slipRef: "Slip Reference / Image URL",
         submitTopup: "Submit Top-Up",
-        walletHistory: "Wallet History",
-        noWalletHistory: "No wallet history yet.",
-        ordersTitle: "Track Orders",
+        topupHistoryTitle: "Wallet Top-Up History",
+        noTopupHistory: "No wallet top-up history yet.",
+        ordersTitle: "Track Order",
         bucketPending: "⏳ PENDING",
         bucketDone: "✅ DONE",
         bucketReject: "❌ REJECT",
-        emptyPending: "No pending orders.",
-        emptyDone: "No completed orders.",
-        emptyReject: "No rejected orders.",
+        emptyPending: "No pending package orders.",
+        emptyDone: "No completed package orders.",
+        emptyReject: "No rejected package orders.",
         giveawayTitle: "Giveaway Area",
         giveawayEmptyTitle: "🎁 Giveaway Area",
         giveawayEmptyDesc: "No active giveaway right now. Events started by Admin will show here.",
         pastGiveaways: "Past Giveaways",
         noPastGiveaways: "No past giveaways yet.",
         supportTitle: "Support",
-        officialChannels: "Official Channels & Contacts",
+        officialChannels: "Official Channels & Admin Links",
+        adminChatTitle: "Admin Chat",
         directChat: "Direct Chat with Admin",
         chatPlaceholder: "Send a message to Admin...",
         sendBtn: "Send",
@@ -1117,30 +1240,40 @@
         serviceOkDesc: "All services are running normally.",
         noAlerts: "No service or maintenance alerts yet.",
         accountTitle: "Account",
-        lblName: "Name",
-        lblTier: "Member Tier",
-        lblWallet: "Wallet Balance",
+        lblAccountName: "Name",
+        lblAccountEmail: "Gmail",
+        lblAccountPassword: "Password",
+        lblAccountUid: "UID",
+        lblAccountForgot: "Forgot password",
+        descAccountForgot: "Send a password reset link to this account's Gmail",
+        editBtn: "Edit",
+        saveBtn: "Save",
+        sendLinkBtn: "Send Link",
         rulesTitle: "Store Rules & Info",
         rulesList: [
           "• Double-check your Player ID and Server / Zone ID before placing an order.",
           "• Orders sent to an incorrect ID may not be refundable.",
           "• Enter the exact Slip Reference / Transaction ID when submitting a Wallet Top-Up.",
-          "• Contact Support if you need help or have any questions."
+          "• Contact Support or Admin Chat if you need help."
         ],
+        menuAccountTitle: "Account",
+        menuAccountSub: "Name, Gmail, Password, UID & Forgot password",
+        menuWalletTitle: "Wallet Top-Up",
+        menuWalletSub: "Add funds to your wallet",
+        menuTopupHistTitle: "Wallet Top-Up History",
+        menuTopupHistSub: "Your wallet top-up records",
+        menuOrdersTitle: "Track Order",
+        menuOrdersSub: "Game package orders",
         menuThemeTitle: "Dark / Light Mode",
         menuLangTitle: "Language",
         menuLangDesc: "Myanmar / English",
-        menuAccountTitle: "Account",
-        menuAccountSub: "Profile info & member tier",
-        menuWalletTitle: "Wallet & Top-Up",
-        menuWalletSub: "Add funds & view wallet history",
-        menuOrdersTitle: "Track Orders",
-        menuOrdersSub: "Pending / Done / Reject orders",
-        menuSupportTitle: "Support & Admin Chat",
-        menuSupportSub: "Telegram / Viber / FB / TikTok & Chat",
+        menuSupportTitle: "Support",
+        menuSupportSub: "Telegram Channel & Admin Links",
+        menuAdminChatTitle: "Admin Chat",
+        menuAdminChatSub: "Direct chat with Admin",
         menuRulesTitle: "Store Rules & Info",
         menuRulesSub: "Store terms & guidelines",
-        logoutText: "Logout / Exit Demo",
+        logoutText: "Log Out",
         rightsText: "All rights reserved."
       }
     };
@@ -1167,14 +1300,13 @@
       lang: savedLang,
       demoMode: false,
       user: null,
-      profile: { displayName: "", email: "", walletBalance: 0, status: "active" },
+      profile: { uid: "demo-uid-001", displayName: "", email: "", walletBalance: 0, status: "active" },
       games: [...DEFAULT_GAMES],
       game: "MLBB",
       packages: { MLBB: [...FALLBACK_PACKAGES.MLBB], PUBG: [...FALLBACK_PACKAGES.PUBG] },
       selectedPkg: null,
       orders: [],
       topups: [],
-      transactions: [],
       chats: [],
       alerts: [],
       unreadAlertCount: 0,
@@ -1297,7 +1429,8 @@
       $("lblTopupAmount").textContent = t("topupAmount");
       $("lblSlipRef").textContent = t("slipRef");
       $("submitTopupBtn").textContent = t("submitTopup");
-      $("lblWalletHistory").textContent = t("walletHistory");
+
+      $("topupHistoryPageTitle").textContent = t("topupHistoryTitle");
 
       $("ordersPageTitle").textContent = t("ordersTitle");
       $("lblBucketPending").textContent = t("bucketPending");
@@ -1307,6 +1440,7 @@
       $("giveawayPageTitle").textContent = t("giveawayTitle");
       $("supportPageTitle").textContent = t("supportTitle");
       $("lblOfficialChannels").textContent = t("officialChannels");
+      $("adminChatPageTitle").textContent = t("adminChatTitle");
       $("lblDirectChat").textContent = t("directChat");
       $("supportChatInput").placeholder = t("chatPlaceholder");
       $("btnChatSend").textContent = t("sendBtn");
@@ -1314,25 +1448,38 @@
       $("notiPageTitle").textContent = t("notiTitle");
 
       $("accountPageTitle").textContent = t("accountTitle");
-      $("lblAccountName").textContent = t("lblName");
-      $("lblAccountEmail").textContent = t("lblEmail");
-      $("lblAccountTier").textContent = t("lblTier");
-      $("lblAccountWallet").textContent = t("lblWallet");
+      $("lblAccountName").textContent = t("lblAccountName");
+      $("lblAccountEmail").textContent = t("lblAccountEmail");
+      $("lblAccountPassword").textContent = t("lblAccountPassword");
+      $("lblAccountUid").textContent = t("lblAccountUid");
+      $("lblAccountForgot").textContent = t("lblAccountForgot");
+      $("descAccountForgot").textContent = t("descAccountForgot");
+      $("editNameToggleBtn").textContent = t("editBtn");
+      $("editEmailToggleBtn").textContent = t("editBtn");
+      $("editPasswordToggleBtn").textContent = t("editBtn");
+      $("saveNameBtn").textContent = t("saveBtn");
+      $("saveEmailBtn").textContent = t("saveBtn");
+      $("savePasswordBtn").textContent = t("saveBtn");
+      $("accountSendResetBtn").textContent = t("sendLinkBtn");
 
       $("rulesPageTitle").textContent = t("rulesTitle");
       $("rulesContentBox").innerHTML = t("rulesList").map((line) => `<p>${line}</p>`).join("");
 
-      $("menuThemeTitle").textContent = t("menuThemeTitle");
-      $("menuLangTitle").textContent = t("menuLangTitle");
-      $("menuLangDesc").textContent = t("menuLangDesc");
       $("menuItemAccountTitle").textContent = t("menuAccountTitle");
       $("menuItemAccountSub").textContent = t("menuAccountSub");
       $("menuItemWalletTitle").textContent = t("menuWalletTitle");
       $("menuItemWalletSub").textContent = t("menuWalletSub");
+      $("menuItemTopupHistTitle").textContent = t("menuTopupHistTitle");
+      $("menuItemTopupHistSub").textContent = t("menuTopupHistSub");
       $("menuItemOrdersTitle").textContent = t("menuOrdersTitle");
       $("menuItemOrdersSub").textContent = t("menuOrdersSub");
+      $("menuThemeTitle").textContent = t("menuThemeTitle");
+      $("menuLangTitle").textContent = t("menuLangTitle");
+      $("menuLangDesc").textContent = t("menuLangDesc");
       $("menuItemSupportTitle").textContent = t("menuSupportTitle");
       $("menuItemSupportSub").textContent = t("menuSupportSub");
+      $("menuItemAdminChatTitle").textContent = t("menuAdminChatTitle");
+      $("menuItemAdminChatSub").textContent = t("menuAdminChatSub");
       $("menuItemRulesTitle").textContent = t("menuRulesTitle");
       $("menuItemRulesSub").textContent = t("menuRulesSub");
       $("menuLogoutText").textContent = t("logoutText");
@@ -1341,7 +1488,7 @@
       applyTheme(state.theme);
       renderBalancesAndProfile();
       renderAllGamesCatalog();
-      renderWalletHistoryPage();
+      renderWalletTopupHistoryPage();
       renderTrackOrdersPage();
       renderGiveawayPage();
       renderSupportAndAlerts();
@@ -1364,15 +1511,6 @@
       }
     }
 
-    function getTier() {
-      const spent = state.orders
-        .filter((o) => String(o.status || "").toLowerCase() === "done")
-        .reduce((acc, o) => acc + Number(o.finalPrice ?? o.price ?? 0), 0);
-      if (spent >= 500000) return { name: "SZ Gold", rate: 0.02, pct: "2%" };
-      if (spent >= 150000) return { name: "SZ Silver", rate: 0.01, pct: "1%" };
-      return { name: "SZ Member", rate: 0, pct: "0%" };
-    }
-
     function renderHomeOrderSummary() {
       const pendingCount = state.orders.filter((o) => {
         const s = String(o.status || "pending").toLowerCase();
@@ -1390,12 +1528,12 @@
     }
 
     function renderBalancesAndProfile() {
-      const tier = getTier();
       const bal = Number(state.profile.walletBalance || 0);
+      const uid = state.demoMode ? (state.profile.uid || "demo-uid-001") : (state.user?.uid || state.profile.uid || "");
       const displayName =
         state.profile.displayName ||
-        (state.demoMode ? "Demo Gamer" : state.user?.displayName || state.user?.email?.split("@")[0] || "Gamer");
-      const email = state.demoMode ? "demo.gamer@safezone.local" : (state.user?.email || "");
+        (state.demoMode ? "TharGyi" : state.user?.displayName || state.user?.email?.split("@")[0] || "Gamer");
+      const email = state.profile.email || (state.demoMode ? "demo.gamer@gmail.com" : (state.user?.email || ""));
 
       $("topUserName").textContent = displayName;
       $("topWalletAmount").textContent = `${bal.toLocaleString()} Ks +`;
@@ -1404,8 +1542,9 @@
 
       $("accountDetailName").textContent = displayName;
       $("accountDetailEmail").textContent = email;
-      $("accountDetailTier").textContent = `${tier.name} • Discount ${tier.pct}`;
-      $("accountDetailWallet").textContent = fmtKs(bal);
+      $("accountDetailUid").textContent = uid;
+      if (!$("editNameRow").classList.contains("hidden")) $("editNameInput").value = displayName;
+      if (!$("editEmailRow").classList.contains("hidden")) $("editEmailInput").value = email;
 
       renderHomeOrderSummary();
       renderGamePackages();
@@ -1421,9 +1560,11 @@
         "view-all-games",
         "view-game",
         "view-topup",
+        "view-topup-history",
         "view-orders",
         "view-giveaway",
         "view-support",
+        "view-chat",
         "view-noti",
         "view-account",
         "view-rules",
@@ -1491,21 +1632,18 @@
 
     function renderGamePackages() {
       const list = state.packages[state.game] || [];
-      const tier = getTier();
       const box = $("gamePackagesList");
       if (!box) return;
 
       box.innerHTML = list
         .map((pkg) => {
-          const discPrice = Math.max(0, Math.round(Number(pkg.price) * (1 - tier.rate)));
           const active = state.selectedPkg && state.selectedPkg.id === pkg.id;
           return `
             <button type="button" data-id="${pkg.id}" class="pkg-item rounded-xl border p-3 text-left transition ${
               active ? "border-sky-300 bg-sky-400/15" : "border-indigo-400/20 bg-[#070b1e] hover:border-indigo-400/45"
             }">
               <p class="text-xs font-bold text-white">${pkg.name}</p>
-              <p class="mt-1 text-sm font-extrabold text-amber-300">${fmtKs(discPrice)}</p>
-              ${tier.rate > 0 ? `<p class="text-[10px] text-slate-400 line-through">${fmtKs(pkg.price)}</p>` : ""}
+              <p class="mt-1 text-sm font-extrabold text-amber-300">${fmtKs(pkg.price)}</p>
             </button>
           `;
         })
@@ -1516,9 +1654,8 @@
           const found = list.find((p) => String(p.id) === String(btn.dataset.id));
           if (!found) return;
           state.selectedPkg = found;
-          const discPrice = Math.max(0, Math.round(Number(found.price) * (1 - tier.rate)));
           $("gameSelectedPkgName").textContent = found.name;
-          $("gameSelectedPkgFinal").textContent = fmtKs(discPrice);
+          $("gameSelectedPkgFinal").textContent = fmtKs(found.price);
           renderGamePackages();
         });
       });
@@ -1573,22 +1710,21 @@
         return showToast(state.lang === "en" ? "Enter payment slip / reference." : "ငွေလွှဲ Slip / Ref ထည့်ပါ။", true);
       }
 
-      const tier = getTier();
-      const basePrice = Number(state.selectedPkg.price);
-      const finalPrice = Math.max(0, Math.round(basePrice * (1 - tier.rate)));
+      const pkgPrice = Number(state.selectedPkg.price);
       const bal = Number(state.profile.walletBalance || 0);
 
-      if (method === "WALLET" && bal < finalPrice) {
+      if (method === "WALLET" && bal < pkgPrice) {
         return showToast(state.lang === "en" ? "Insufficient wallet balance." : "Wallet လက်ကျန်ငွေ မလုံလောက်ပါ။", true);
       }
 
       try {
         const now = Date.now();
+        const uid = state.user?.uid || state.profile.uid || "demo-uid-001";
         const orderObj = {
           orderId: `ord-${now}`,
-          userUid: state.user?.uid || "demo-uid",
-          userEmail: state.user?.email || "demo@safezone.local",
-          customerName: state.profile.displayName || "Demo Gamer",
+          userUid: uid,
+          userEmail: state.profile.email || state.user?.email || "demo.gamer@gmail.com",
+          customerName: state.profile.displayName || "Gamer",
           game: state.game,
           server: $("gameServerSelect").value,
           packageName: state.selectedPkg.name,
@@ -1596,9 +1732,8 @@
           serverId,
           ign: $("gameIgnLabel").textContent || "",
           isRiskId: $("gameRiskCheckbox").checked,
-          price: basePrice,
-          finalPrice,
-          cost: Number(state.selectedPkg.cost ?? basePrice),
+          price: pkgPrice,
+          cost: Number(state.selectedPkg.cost ?? pkgPrice),
           paymentMethod: method,
           paidViaWallet: method === "WALLET",
           slipRef: method === "WALLET" ? "" : slipRef,
@@ -1610,19 +1745,9 @@
         if (state.demoMode || !db) {
           state.orders.unshift(orderObj);
           if (method === "WALLET") {
-            state.profile.walletBalance = bal - finalPrice;
-            state.transactions.unshift({
-              txId: `tx-${now}`,
-              type: "SPEND",
-              amount: finalPrice,
-              orderId: orderObj.orderId,
-              note: `${state.game} - ${state.selectedPkg.name}`,
-              status: "Completed",
-              createdAt: now
-            });
+            state.profile.walletBalance = bal - pkgPrice;
+            renderBalancesAndProfile();
           }
-          renderBalancesAndProfile();
-          renderWalletHistoryPage();
           renderTrackOrdersPage();
         } else {
           const orderRef = push(ref(db, "orders"));
@@ -1630,26 +1755,15 @@
           await set(orderRef, orderObj);
 
           if (method === "WALLET") {
-            await update(ref(db, `users/${state.user.uid}`), {
-              walletBalance: bal - finalPrice,
+            await update(ref(db, `users/${uid}`), {
+              walletBalance: bal - pkgPrice,
               updatedAt: now
-            });
-            const txRef = push(ref(db, "walletTransactions"));
-            await set(txRef, {
-              txId: txRef.key,
-              userUid: state.user.uid,
-              type: "SPEND",
-              amount: finalPrice,
-              orderId: orderRef.key,
-              note: `${state.game} - ${state.selectedPkg.name}`,
-              status: "Completed",
-              createdAt: now
             });
           }
         }
 
         $("directSlipInput").value = "";
-        showToast(state.lang === "en" ? "Order submitted. Check Track Orders." : "Order တင်ပြီးပါပြီ။ Track Orders တွင် စစ်ဆေးနိုင်ပါသည်။");
+        showToast(state.lang === "en" ? "Package order submitted." : "Package order တင်ပြီးပါပြီ။");
         renderTrackOrdersPage();
         showPage("view-orders");
       } catch (err) {
@@ -1670,11 +1784,12 @@
 
       try {
         const now = Date.now();
+        const uid = state.user?.uid || state.profile.uid || "demo-uid-001";
         const topupObj = {
           txId: `top-${now}`,
-          userUid: state.user?.uid || "demo-uid",
-          userEmail: state.user?.email || "demo@safezone.local",
-          customerName: state.profile.displayName || "Demo Gamer",
+          userUid: uid,
+          userEmail: state.profile.email || state.user?.email || "demo.gamer@gmail.com",
+          customerName: state.profile.displayName || "Gamer",
           amount,
           paymentMethod: method,
           slipUrl: slip,
@@ -1688,7 +1803,7 @@
           state.topups.unshift(topupObj);
           state.profile.walletBalance = Number(state.profile.walletBalance || 0) + amount;
           renderBalancesAndProfile();
-          renderWalletHistoryPage();
+          renderWalletTopupHistoryPage();
         } else {
           const txRef = push(ref(db, "walletTopups"));
           topupObj.txId = txRef.key;
@@ -1696,46 +1811,35 @@
         }
 
         $("fullTopupForm").reset();
-        showToast(state.demoMode ? "Demo wallet credited." : "Top-up request submitted.");
+        showToast(state.demoMode ? "Top-up added. Check Wallet Top-Up History." : "Top-up request submitted.");
+        renderWalletTopupHistoryPage();
+        showPage("view-topup-history");
       } catch (err) {
         showToast(err.message || "Top-up error", true);
       }
     }
 
-    function renderWalletHistoryPage() {
+    function renderWalletTopupHistoryPage() {
       const box = $("fullWalletHistoryBox");
       if (!box) return;
-      const items = [
-        ...state.topups.map((tItem) => ({
-          title: `Top-Up (${tItem.paymentMethod || "Wallet"})`,
-          amt: `+${fmtKs(tItem.amount)}`,
-          status: tItem.status || "Pending",
-          ts: tItem.createdAt || 0
-        })),
-        ...state.transactions.map((tx) => ({
-          title: tx.note || tx.type || "Transaction",
-          amt: `${tx.type === "SPEND" ? "-" : "+"}${fmtKs(tx.amount)}`,
-          status: tx.status || "Completed",
-          ts: tx.createdAt || 0
-        }))
-      ].sort((a, b) => b.ts - a.ts);
+      const list = [...state.topups].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
-      if (!items.length) {
-        box.innerHTML = `<p class="text-slate-400">${t("noWalletHistory")}</p>`;
+      if (!list.length) {
+        box.innerHTML = `<p class="text-slate-400">${t("noTopupHistory")}</p>`;
         return;
       }
 
-      box.innerHTML = items
+      box.innerHTML = list
         .map(
-          (i) => `
+          (item) => `
           <div class="flex items-center justify-between rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3">
             <div>
-              <p class="font-bold text-white">${i.title}</p>
-              <p class="text-[11px] text-slate-400">${new Date(i.ts).toLocaleString()}</p>
+              <p class="font-bold text-white">${item.paymentMethod || "Wallet"} Top-Up</p>
+              <p class="text-[11px] text-slate-400">Slip: ${item.slipRef || item.slipUrl || "-"} • ${new Date(item.createdAt || 0).toLocaleString()}</p>
             </div>
             <div class="text-right">
-              <p class="font-bold text-amber-300">${i.amt}</p>
-              <span class="text-[11px] text-sky-300">${i.status}</span>
+              <p class="font-bold text-emerald-300">+${fmtKs(item.amount)}</p>
+              <span class="text-[11px] text-sky-300">${item.status || "Pending"}</span>
             </div>
           </div>
         `
@@ -1744,12 +1848,13 @@
     }
 
     function renderTrackOrdersPage() {
-      const pending = state.orders.filter((o) => {
+      const pkgOrders = state.orders.filter((o) => Boolean(o.packageName));
+      const pending = pkgOrders.filter((o) => {
         const s = String(o.status || "pending").toLowerCase();
         return s === "pending" || s === "processing";
       });
-      const done = state.orders.filter((o) => String(o.status || "").toLowerCase() === "done");
-      const rejected = state.orders.filter((o) => {
+      const done = pkgOrders.filter((o) => String(o.status || "").toLowerCase() === "done");
+      const rejected = pkgOrders.filter((o) => {
         const s = String(o.status || "").toLowerCase();
         return s === "reject" || s === "rejected" || s === "cancel" || s === "cancelled";
       });
@@ -1770,7 +1875,7 @@
                 ${o.reason ? `<p class="mt-0.5 text-[11px] text-rose-300">Note: ${o.reason}</p>` : ""}
               </div>
               <div class="text-right">
-                <p class="font-bold text-amber-300">${fmtKs(o.finalPrice ?? o.price)}</p>
+                <p class="font-bold text-amber-300">${fmtKs(o.price)}</p>
                 <span class="text-[11px] font-bold ${accentClass}">${o.status}</span>
               </div>
             </div>
@@ -1828,7 +1933,7 @@
       const c = state.contacts || DEFAULT_CONTACTS;
       const links = [
         { label: "Telegram Channel", val: c.tgChannel, href: c.tgChannel },
-        { label: "Telegram Account", val: c.tgAccount, href: c.tgAccount },
+        { label: "Telegram Admin", val: c.tgAccount, href: c.tgAccount },
         { label: "Viber Number", val: c.viberNumber, href: "" },
         { label: "Facebook Page", val: c.fbPage, href: c.fbPage },
         { label: "TikTok Link", val: c.tiktokLink, href: c.tiktokLink }
@@ -1899,10 +2004,11 @@
       const txt = text.trim();
       if (!txt) return;
       try {
+        const uid = state.user?.uid || state.profile.uid || "demo-uid-001";
         const msgObj = {
-          userUid: state.user?.uid || "demo-uid",
-          userEmail: state.user?.email || "demo@safezone.local",
-          customerName: state.profile.displayName || "Demo Gamer",
+          userUid: uid,
+          userEmail: state.profile.email || state.user?.email || "demo.gamer@gmail.com",
+          customerName: state.profile.displayName || "Gamer",
           sender: "user",
           text: txt,
           createdAt: Date.now()
@@ -2006,6 +2112,7 @@
       const uFn = (snap) => {
         const v = snap.val() || {};
         state.profile = {
+          uid,
           displayName: v.displayName || state.user?.displayName || state.user?.email?.split("@")[0] || "Gamer",
           email: v.email || state.user?.email || "",
           walletBalance: Number(v.walletBalance || 0),
@@ -2032,20 +2139,10 @@
         const list = [];
         snap.forEach((c) => list.push(c.val()));
         state.topups = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        renderWalletHistoryPage();
+        renderWalletTopupHistoryPage();
       };
       onValue(tQ, tFn);
       state.userUnsubs.push({ r: tQ, fn: tFn });
-
-      const txQ = query(ref(db, "walletTransactions"), orderByChild("userUid"), equalTo(uid));
-      const txFn = (snap) => {
-        const list = [];
-        snap.forEach((c) => list.push(c.val()));
-        state.transactions = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        renderWalletHistoryPage();
-      };
-      onValue(txQ, txFn);
-      state.userUnsubs.push({ r: txQ, fn: txFn });
 
       const cQ = query(ref(db, "chats"), orderByChild("userUid"), equalTo(uid));
       const cFn = (snap) => {
@@ -2067,7 +2164,7 @@
       showPage("view-home");
       renderBalancesAndProfile();
       renderAllGamesCatalog();
-      renderWalletHistoryPage();
+      renderWalletTopupHistoryPage();
       renderTrackOrdersPage();
       renderGiveawayPage();
       renderSupportAndAlerts();
@@ -2086,6 +2183,7 @@
       onAuthStateChanged(auth, (user) => {
         state.user = user || null;
         if (user) {
+          state.profile.uid = user.uid;
           attachUserSubs(user.uid);
           enterStoreShell(false);
         } else {
@@ -2097,18 +2195,19 @@
 
     $("enterDemoModeBtn").addEventListener("click", () => {
       state.profile = {
+        uid: "demo-uid-001",
         displayName: "TharGyi",
-        email: "demo.gamer@safezone.local",
+        email: "demo.gamer@gmail.com",
         walletBalance: 25000,
         status: "active"
       };
       state.orders = [
-        { orderId: "d-1", game: "MLBB", packageName: "86 Diamonds", playerId: "12345678", serverId: "2045", finalPrice: 5200, paymentMethod: "WALLET", status: "Pending", createdAt: Date.now() - 100000 },
-        { orderId: "d-2", game: "MLBB", packageName: "Weekly Diamond Pass", playerId: "12345678", serverId: "2045", finalPrice: 6200, paymentMethod: "WALLET", status: "Done", createdAt: Date.now() - 200000 },
-        { orderId: "d-3", game: "PUBG", packageName: "60 UC", playerId: "55112233", serverId: "", finalPrice: 4200, paymentMethod: "WALLET", status: "Reject", reason: "Invalid ID", createdAt: Date.now() - 300000 }
+        { orderId: "d-1", game: "MLBB", packageName: "86 Diamonds", playerId: "12345678", serverId: "2045", price: 5200, paymentMethod: "WALLET", status: "Pending", createdAt: Date.now() - 100000 },
+        { orderId: "d-2", game: "MLBB", packageName: "Weekly Diamond Pass", playerId: "12345678", serverId: "2045", price: 6200, paymentMethod: "WALLET", status: "Done", createdAt: Date.now() - 200000 },
+        { orderId: "d-3", game: "PUBG", packageName: "60 UC", playerId: "55112233", serverId: "", price: 4200, paymentMethod: "WALLET", status: "Reject", reason: "Invalid ID", createdAt: Date.now() - 300000 }
       ];
       state.topups = [
-        { txId: "t-1", amount: 25000, paymentMethod: "KBZPay", status: "Approved", createdAt: Date.now() - 400000 }
+        { txId: "t-1", amount: 25000, paymentMethod: "KBZPay", slipRef: "884120", status: "Approved", createdAt: Date.now() - 400000 }
       ];
       state.unreadAlertCount = 0;
       enterStoreShell(true);
@@ -2166,7 +2265,7 @@
     $("gateResetBtn").addEventListener("click", async () => {
       if (!hasRealFirebase || !auth) return showToast("Firebase config မထည့်ရသေးပါ။", true);
       const email = $("gateEmailInput").value.trim();
-      if (!email) return showToast("Email အရင်ထည့်ပါ။", true);
+      if (!email) return showToast("Gmail အရင်ထည့်ပါ။", true);
       try {
         await sendPasswordResetEmail(auth, email);
         showToast("Reset link ပို့ပြီးပါပြီ။");
@@ -2175,12 +2274,98 @@
       }
     });
 
-    // Sliding Theme Toggle handlers
+    // Account Edit handlers (Name, Gmail, Password) & Forgot password reset
+    $("editNameToggleBtn").addEventListener("click", () => {
+      $("editNameRow").classList.toggle("hidden");
+      $("editNameInput").value = state.profile.displayName || "";
+    });
+
+    $("saveNameBtn").addEventListener("click", async () => {
+      const nextName = $("editNameInput").value.trim();
+      if (!nextName) return showToast("Name ထည့်ပါ။", true);
+      try {
+        if (state.demoMode || !db || !state.user) {
+          state.profile.displayName = nextName;
+        } else {
+          await updateProfile(state.user, { displayName: nextName });
+          await update(ref(db, `users/${state.user.uid}`), { displayName: nextName, updatedAt: Date.now() });
+          state.profile.displayName = nextName;
+        }
+        $("editNameRow").classList.add("hidden");
+        renderBalancesAndProfile();
+        showToast("Name ပြင်ပြီးပါပြီ။");
+      } catch (err) {
+        showToast(err.message || "Update failed", true);
+      }
+    });
+
+    $("editEmailToggleBtn").addEventListener("click", () => {
+      $("editEmailRow").classList.toggle("hidden");
+      $("editEmailInput").value = state.profile.email || "";
+    });
+
+    $("saveEmailBtn").addEventListener("click", async () => {
+      const nextEmail = $("editEmailInput").value.trim();
+      if (!nextEmail) return showToast("Gmail ထည့်ပါ။", true);
+      try {
+        if (state.demoMode || !db || !state.user) {
+          state.profile.email = nextEmail;
+        } else {
+          await updateEmail(state.user, nextEmail);
+          await update(ref(db, `users/${state.user.uid}`), { email: nextEmail, updatedAt: Date.now() });
+          state.profile.email = nextEmail;
+        }
+        $("editEmailRow").classList.add("hidden");
+        renderBalancesAndProfile();
+        showToast("Gmail ပြင်ပြီးပါပြီ။");
+      } catch (err) {
+        showToast(err.message || "Re-login required to change email", true);
+      }
+    });
+
+    $("editPasswordToggleBtn").addEventListener("click", () => {
+      $("editPasswordRow").classList.toggle("hidden");
+      $("editPasswordInput").value = "";
+    });
+
+    $("savePasswordBtn").addEventListener("click", async () => {
+      const nextPass = $("editPasswordInput").value;
+      if (!nextPass || nextPass.length < 6) {
+        return showToast("Password အနည်းဆုံး ၆ လုံး ထည့်ပါ။", true);
+      }
+      try {
+        if (state.demoMode || !state.user) {
+          showToast("Demo Mode: Password updated locally.");
+        } else {
+          await updatePassword(state.user, nextPass);
+          showToast("Password ပြင်ပြီးပါပြီ။");
+        }
+        $("editPasswordRow").classList.add("hidden");
+        $("editPasswordInput").value = "";
+      } catch (err) {
+        showToast(err.message || "Re-login required to change password", true);
+      }
+    });
+
+    $("accountSendResetBtn").addEventListener("click", async () => {
+      const targetEmail = state.profile.email || state.user?.email || "";
+      if (!targetEmail) return showToast("Gmail မရှိသေးပါ။", true);
+      if (state.demoMode || !hasRealFirebase || !auth) {
+        return showToast(`Reset link sent to ${targetEmail} (Demo).`);
+      }
+      try {
+        await sendPasswordResetEmail(auth, targetEmail);
+        showToast(`Reset link sent to ${targetEmail}`);
+      } catch (err) {
+        showToast(err.message || "Failed to send reset link", true);
+      }
+    });
+
+    // Theme & Language toggles
     const toggleTheme = () => applyTheme(state.theme === "dark" ? "light" : "dark");
     $("authThemeSwitch").addEventListener("click", toggleTheme);
     $("menuThemeSwitch").addEventListener("click", toggleTheme);
 
-    // Language Toggle handlers
     const toggleLang = () => applyLanguage(state.lang === "my" ? "en" : "my");
     $("authLangToggleBtn").addEventListener("click", toggleLang);
     $("homeLangToggleBtn").addEventListener("click", toggleLang);
@@ -2189,21 +2374,15 @@
     // Navigation
     document.querySelectorAll(".back-home-btn").forEach((b) => b.addEventListener("click", () => showPage("view-home")));
 
-    $("cardWalletBtn").addEventListener("click", () => {
-      renderWalletHistoryPage();
-      showPage("view-topup");
-    });
-
+    $("cardWalletBtn").addEventListener("click", () => showPage("view-topup"));
     $("cardOrdersBtn").addEventListener("click", () => {
       renderTrackOrdersPage();
       showPage("view-orders");
     });
-
     $("cardGiveawayBtn").addEventListener("click", () => {
       renderGiveawayPage();
       showPage("view-giveaway");
     });
-
     $("cardSupportBtn").addEventListener("click", () => {
       renderSupportAndAlerts();
       showPage("view-support");
@@ -2222,9 +2401,10 @@
       renderBalancesAndProfile();
       showPage("view-account");
     });
-    $("menuItemWalletBtn").addEventListener("click", () => {
-      renderWalletHistoryPage();
-      showPage("view-topup");
+    $("menuItemWalletBtn").addEventListener("click", () => showPage("view-topup"));
+    $("menuItemTopupHistoryBtn").addEventListener("click", () => {
+      renderWalletTopupHistoryPage();
+      showPage("view-topup-history");
     });
     $("menuItemOrdersBtn").addEventListener("click", () => {
       renderTrackOrdersPage();
@@ -2234,9 +2414,15 @@
       renderSupportAndAlerts();
       showPage("view-support");
     });
+    $("menuItemAdminChatBtn").addEventListener("click", () => {
+      renderSupportChatBox();
+      showPage("view-chat");
+    });
     $("menuItemRulesBtn").addEventListener("click", () => showPage("view-rules"));
 
     $("backToMenuFromAccountBtn").addEventListener("click", () => showPage("view-menu"));
+    $("backToMenuFromTopupHistBtn").addEventListener("click", () => showPage("view-menu"));
+    $("backToMenuFromChatBtn").addEventListener("click", () => showPage("view-menu"));
     $("backToMenuFromRulesBtn").addEventListener("click", () => showPage("view-menu"));
 
     document.querySelectorAll("[data-open-game]").forEach((btn) => {
@@ -2295,7 +2481,7 @@
       }
       if (auth) await signOut(auth);
       exitToAuthGate();
-      showToast(state.lang === "en" ? "Logged out." : "Logout ထွက်ပြီးပါပြီ။");
+      showToast(state.lang === "en" ? "Logged out." : "Log Out ထွက်ပြီးပါပြီ။");
     });
 
     document.addEventListener("contextmenu", (e) => {
