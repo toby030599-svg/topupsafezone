@@ -19,6 +19,21 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
+    input,
+    select {
+      background-color: #020617 !important;
+      color: #f8fafc !important;
+    }
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    textarea:-webkit-autofill,
+    select:-webkit-autofill {
+      -webkit-text-fill-color: #f8fafc !important;
+      -webkit-box-shadow: 0 0 0px 1000px #020617 inset !important;
+      box-shadow: 0 0 0px 1000px #020617 inset !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
     .brand-gradient-text {
       background: linear-gradient(90deg, #38bdf8 0%, #a5f3fc 45%, #c084fc 100%);
       -webkit-background-clip: text;
@@ -50,7 +65,7 @@
 </head>
 <body class="flex min-h-screen flex-col">
 
-  <!-- GATE 1: AUTH SCREEN (Shown first until logged in) -->
+  <!-- GATE 1: AUTH SCREEN -->
   <section id="authGateScreen" class="flex min-h-screen items-center justify-center px-4 py-8">
     <div class="w-full max-w-md rounded-3xl border border-sky-400/20 bg-slate-900/90 p-6 shadow-2xl backdrop-blur-xl">
       <div class="mb-5 flex items-center gap-3">
@@ -87,19 +102,19 @@
         </button>
       </form>
 
+      <!-- Shown ONLY in Login mode -->
       <button id="gateResetBtn" type="button" class="mt-3 w-full text-center text-xs text-sky-300 hover:underline">
         Forgot password? Send reset link
       </button>
     </div>
   </section>
 
-  <!-- GATE 2: HOME & SUB-PAGES (Shown after Login) -->
+  <!-- GATE 2: HOME & SUB-PAGES -->
   <div id="mainAppShell" class="hidden flex-1 flex-col">
 
     <!-- Compact Top Bar -->
     <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md">
       <div class="mx-auto flex h-12 max-w-5xl items-center justify-between gap-2 px-3">
-        <!-- Logo + Single-Line Vivid Title -->
         <button id="goHomeTopBtn" type="button" class="flex min-w-0 items-center gap-2 text-left">
           <span class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-sky-400/35 bg-slate-900">
             <img id="topLogoImg" src="" alt="SafeZone Logo" class="hidden h-full w-full object-contain" />
@@ -110,7 +125,6 @@
           </span>
         </button>
 
-        <!-- Right Controls: Wallet Balance + Plus, Noti, Menu -->
         <div class="flex shrink-0 items-center gap-1.5">
           <div class="flex items-center overflow-hidden rounded-lg border border-sky-400/30 bg-slate-900 text-[11px] font-bold">
             <button id="openWalletHistoryBtn" type="button" class="whitespace-nowrap px-2 py-1 text-sky-300 hover:bg-slate-800">
@@ -133,7 +147,7 @@
       </div>
     </header>
 
-    <!-- Slow Marquee Directly Below Top Bar (No border line between them) -->
+    <!-- Slow Marquee Directly Below Top Bar -->
     <div class="w-full overflow-hidden bg-slate-900/65 py-1.5 text-xs text-sky-200">
       <div class="marquee-track">
         <span class="marquee-item mx-8 whitespace-nowrap">SafeZone Gaming Store Top-up — MLBB & PUBG MOBILE Fast Top-Up • Wallet Top-Up Available</span>
@@ -143,8 +157,6 @@
 
     <!-- HOME VIEW -->
     <main id="view-home" class="mx-auto w-full max-w-5xl flex-1 space-y-6 px-3.5 pt-4 pb-8">
-
-      <!-- Online / Offline Status Pill -->
       <div class="flex items-center justify-between">
         <div class="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/85 px-3 py-1 text-[11px] font-semibold">
           <span id="connLightDot" class="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
@@ -155,7 +167,6 @@
         </span>
       </div>
 
-      <!-- Wide Banner Section -->
       <section id="wideBannerBox" class="relative overflow-hidden rounded-3xl border border-sky-400/20 bg-gradient-to-r from-indigo-950 via-slate-900 to-sky-950 shadow-xl">
         <img id="bannerBgImg" src="" alt="Banner" class="hidden h-48 w-full object-cover opacity-55 sm:h-60" />
         <div id="bannerContentOverlay" class="flex min-h-[180px] flex-col justify-end p-5 sm:min-h-[220px] sm:p-7">
@@ -171,7 +182,6 @@
         </div>
       </section>
 
-      <!-- Popular Game Section -->
       <section class="space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
@@ -188,7 +198,6 @@
         </div>
 
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <!-- MLBB Card -->
           <button type="button" data-open-game="MLBB" class="game-card group relative flex items-center gap-4 overflow-hidden rounded-2xl p-4 text-left">
             <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-sky-400/30 bg-slate-950">
               <img id="mlbbLogoImg" src="" alt="MLBB" class="hidden h-full w-full object-contain" />
@@ -201,7 +210,6 @@
             </div>
           </button>
 
-          <!-- PUBG MOBILE Card -->
           <button type="button" data-open-game="PUBG" class="game-card group relative flex items-center gap-4 overflow-hidden rounded-2xl p-4 text-left">
             <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-amber-400/30 bg-slate-950">
               <img id="pubgLogoImg" src="" alt="PUBG MOBILE" class="hidden h-full w-full object-contain" />
@@ -215,7 +223,6 @@
           </button>
         </div>
       </section>
-
     </main>
 
     <!-- FULL PAGE: GAME SERVER & PACKAGES -->
@@ -286,7 +293,7 @@
       </div>
     </section>
 
-    <!-- FULL PAGE: WALLET TOP-UP (KBZPay / WavePay) -->
+    <!-- FULL PAGE: WALLET TOP-UP -->
     <section id="view-topup" class="mx-auto hidden w-full max-w-2xl flex-1 space-y-4 px-3.5 pt-4 pb-8">
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800">
@@ -327,7 +334,7 @@
       </div>
     </section>
 
-    <!-- FULL PAGE: WALLET TOP-UP & TRANSACTION HISTORY -->
+    <!-- FULL PAGE: WALLET HISTORY -->
     <section id="view-wallet-history" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-8">
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800">
@@ -352,7 +359,7 @@
       <div id="notiInboxList" class="space-y-2.5 rounded-2xl border border-slate-800 bg-slate-900/90 p-4 text-xs"></div>
     </section>
 
-    <!-- FULL PAGE: MENU & ACCOUNT TOOLS -->
+    <!-- FULL PAGE: MENU -->
     <section id="view-menu" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-8">
       <div class="flex items-center justify-between">
         <button type="button" class="back-home-btn inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800">
@@ -389,13 +396,11 @@
       </div>
     </section>
 
-    <!-- Footer Copyright -->
     <footer class="mt-auto border-t border-slate-800/70 bg-slate-950/75 py-4 text-center text-xs text-slate-400">
       © <span id="copyrightYear">2026</span> SafeZone Gaming Store Top-up. All rights reserved.
     </footer>
   </div>
 
-  <!-- Toast -->
   <div id="toast" class="fixed bottom-4 right-4 z-50 hidden rounded-xl border border-sky-400/40 bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-xl"></div>
 
   <script type="module">
@@ -422,6 +427,7 @@
       equalTo
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
+    // REPLACE THESE VALUES WITH YOUR REAL FIREBASE WEB APP CONFIG
     const FIREBASE_CONFIG = {
       apiKey: "REPLACE_WITH_API_KEY",
       authDomain: "REPLACE_WITH_AUTH_DOMAIN",
@@ -432,8 +438,8 @@
       appId: "REPLACE_WITH_APP_ID"
     };
 
-    const CSV_PRICE_URL = ""; // Optional published Google Sheets CSV
-    const IGN_ENDPOINT = ""; // Optional IGN check URL
+    const CSV_PRICE_URL = "";
+    const IGN_ENDPOINT = "";
     const MIN_TOPUP = 5000;
 
     const FALLBACK_PACKAGES = {
@@ -977,22 +983,22 @@
       }
     });
 
-    // Auth Gate Events
-    $("modeLoginBtn").addEventListener("click", () => {
-      state.authMode = "login";
-      $("gateNameWrap").classList.add("hidden");
-      $("gateAuthSubmitBtn").textContent = "Login & Enter Store";
-      $("modeLoginBtn").className = "rounded-xl bg-sky-500 py-2 text-xs font-bold text-slate-950";
-      $("modeCreateBtn").className = "rounded-xl py-2 text-xs font-semibold text-slate-300 hover:text-white";
-    });
+    function applyAuthModeUI(mode) {
+      state.authMode = mode;
+      const isCreate = mode === "create";
+      $("gateNameWrap").classList.toggle("hidden", !isCreate);
+      $("gateResetBtn").classList.toggle("hidden", isCreate);
+      $("gateAuthSubmitBtn").textContent = isCreate ? "Create Account & Enter" : "Login & Enter Store";
+      $("modeLoginBtn").className = !isCreate
+        ? "rounded-xl bg-sky-500 py-2 text-xs font-bold text-slate-950"
+        : "rounded-xl py-2 text-xs font-semibold text-slate-300 hover:text-white";
+      $("modeCreateBtn").className = isCreate
+        ? "rounded-xl bg-sky-500 py-2 text-xs font-bold text-slate-950"
+        : "rounded-xl py-2 text-xs font-semibold text-slate-300 hover:text-white";
+    }
 
-    $("modeCreateBtn").addEventListener("click", () => {
-      state.authMode = "create";
-      $("gateNameWrap").classList.remove("hidden");
-      $("gateAuthSubmitBtn").textContent = "Create Account & Enter";
-      $("modeCreateBtn").className = "rounded-xl bg-sky-500 py-2 text-xs font-bold text-slate-950";
-      $("modeLoginBtn").className = "rounded-xl py-2 text-xs font-semibold text-slate-300 hover:text-white";
-    });
+    $("modeLoginBtn").addEventListener("click", () => applyAuthModeUI("login"));
+    $("modeCreateBtn").addEventListener("click", () => applyAuthModeUI("create"));
 
     $("gateAuthForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1031,7 +1037,6 @@
       }
     });
 
-    // Navigation & Actions
     $("goHomeTopBtn").addEventListener("click", () => showPage("view-home"));
     document.querySelectorAll(".back-home-btn").forEach((b) => b.addEventListener("click", () => showPage("view-home")));
     $("openTopupPageBtn").addEventListener("click", () => showPage("view-topup"));
@@ -1117,6 +1122,7 @@
 
     // Init
     lucide.createIcons();
+    applyAuthModeUI("login");
     $("copyrightYear").textContent = String(new Date().getFullYear());
     updateConnectionLight();
     renderBalancesAndTier();
