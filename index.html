@@ -72,6 +72,7 @@
       -moz-user-select: none !important;
       -ms-user-select: none !important;
       user-select: none !important;
+      touch-action: pan-y !important;
     }
 
     *:focus,
@@ -1454,7 +1455,6 @@
       window.scrollTo(0, 0);
     }
 
-    // Push a single history entry when moving deeper into a sub-page
     function navigateTo(viewId) {
       if (viewId === state.currentView) return;
       const existingIdx = state.navStack.indexOf(viewId);
@@ -1469,7 +1469,6 @@
       renderViewDOM(viewId);
     }
 
-    // Single-step back handler for UI buttons
     function stepBackOne() {
       if (state.navStack.length > 1) {
         state.navStack.pop();
@@ -1483,7 +1482,6 @@
       }
     }
 
-    // Single-press phone Back key / swipe back handler
     window.addEventListener("popstate", () => {
       if (state.suppressPop) {
         state.suppressPop = false;
@@ -2714,13 +2712,31 @@
       el && el.closest && Boolean(el.closest("input, textarea, select"));
 
     function forceClearHighlight() {
-      clearSelection();
-      if (document.activeElement && !isFormControl(document.activeElement)) {
-        try {
-          document.activeElement.blur();
-        } catch {}
-      }
+      try {
+        const sel = window.getSelection ? window.getSelection() : null;
+        if (sel && typeof sel.removeAllRanges === "function") {
+          sel.removeAllRanges();
+        }
+        const active = document.activeElement;
+        if (active && !isFormControl(active) && typeof active.blur === "function") {
+          active.blur();
+        }
+      } catch {}
     }
+
+    ["touchstart", "touchmove", "pointerdown", "pointermove", "pointercancel"].forEach((evt) => {
+      document.addEventListener(
+        evt,
+        (e) => {
+          if (!isFormControl(e.target)) {
+            forceClearHighlight();
+          }
+        },
+        { passive: true }
+      );
+    });
+
+    window.addEventListener("scroll", forceClearHighlight, { passive: true });
 
     document.addEventListener("selectstart", (e) => {
       if (!isFormControl(e.target)) {
@@ -2728,10 +2744,6 @@
         e.preventDefault();
       }
     });
-
-    document.addEventListener("touchstart", forceClearHighlight, { passive: true });
-    document.addEventListener("touchmove", forceClearHighlight, { passive: true });
-    window.addEventListener("scroll", forceClearHighlight, { passive: true });
 
     document.addEventListener("contextmenu", (e) => {
       if (!isFormControl(e.target)) e.preventDefault();
