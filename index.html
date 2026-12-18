@@ -370,6 +370,12 @@
     .tap-info-card:active {
       transform: scale(0.99);
     }
+
+    .step-pkg-card.is-picked {
+      border-color: #38bdf8 !important;
+      background: rgba(56, 189, 248, 0.16) !important;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5);
+    }
   </style>
 </head>
 <body class="flex min-h-dvh flex-col">
@@ -631,67 +637,184 @@
       <div id="allGamesCatalogGrid" class="grid grid-cols-3 gap-2.5"></div>
     </section>
 
-    <!-- FULL SCREEN PAGE: GAME SERVER & PACKAGES (Wallet Only) -->
-    <section id="view-game" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
+    <!-- STEP 1 OF GAME FLOW: SERVER / CATEGORY SELECTION -->
+    <section id="view-game-servers" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="step-back-btn nav-pill-btn">
-          <i data-lucide="x" class="h-3.5 w-3.5"></i>
+          <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
           <span class="lbl-back">Back</span>
         </button>
-        <h2 id="gamePageTitle" class="text-base font-extrabold text-white">Game Packages</h2>
+        <h2 id="stepServerPageTitle" class="text-base font-extrabold text-white">Game</h2>
+      </div>
+
+      <div class="vivid-card space-y-2 rounded-2xl p-4 text-xs leading-relaxed text-slate-200">
+        <p id="lblAboutCategory" class="font-extrabold text-sky-300">About Category</p>
+        <p id="stepCategoryDesc"></p>
+      </div>
+
+      <div id="stepServerCardsGrid" class="grid grid-cols-2 gap-3 sm:grid-cols-3"></div>
+    </section>
+
+    <!-- STEP 2 OF GAME FLOW: SELECT PACKAGE -->
+    <section id="view-game-packages" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-24">
+      <div class="flex items-center justify-between">
+        <button type="button" class="step-back-btn nav-pill-btn">
+          <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+          <span class="lbl-back">Back</span>
+        </button>
+        <span id="stepPkgGameBadge" class="rounded-full border border-sky-300/35 bg-[#111b44] px-3 py-1 text-xs font-extrabold text-sky-200"></span>
+      </div>
+
+      <div class="vivid-card rounded-2xl p-4">
+        <p id="stepSelectedServerLabel" class="text-base font-black text-white">Server / Category</p>
+        <p id="stepSelectedServerSub" class="mt-0.5 text-xs text-slate-400">SafeZone Wallet</p>
+      </div>
+
+      <div class="space-y-2.5">
+        <h3 id="lblSelectPackageStep" class="px-1 text-sm font-black text-white">Select Package(s)</h3>
+        <div id="stepPackageGrid" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3"></div>
+      </div>
+
+      <div class="fixed inset-x-0 bottom-0 z-30 border-t border-indigo-400/25 px-3.5 py-3 backdrop-blur-md" style="background: var(--header-bg);">
+        <div class="mx-auto flex max-w-3xl items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p id="stepPickedPkgSummary" class="truncate text-xs font-bold text-slate-300">No package selected</p>
+            <p id="stepPickedPkgPrice" class="text-sm font-black text-amber-300">0 Ks</p>
+          </div>
+          <button id="stepProceedSummaryBtn" type="button" class="vivid-btn shrink-0 rounded-xl px-5 py-2.5 text-xs font-black shadow-lg">
+            <span id="lblStepBuyNow">Buy Now</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 OF GAME FLOW: ORDER SUMMARY & PLAYER INFORMATION -->
+    <section id="view-game-summary" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
+      <div class="flex items-center justify-between">
+        <button type="button" class="step-back-btn nav-pill-btn">
+          <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+          <span class="lbl-back">Back</span>
+        </button>
+        <h2 id="lblOrderSummaryTitle" class="text-base font-extrabold text-white">Order Summary</h2>
       </div>
 
       <div class="vivid-card space-y-4 rounded-2xl p-4">
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div>
-            <label id="lblServerRegion" class="mb-1 block text-xs font-semibold text-slate-300">Server / Region</label>
-            <select id="gameServerSelect" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-xs">
-              <option value="Myanmar / Global">Myanmar / Global</option>
-              <option value="Indonesia">Indonesia</option>
-              <option value="Philippines">Philippines</option>
-              <option value="Singapore / Malaysia">Singapore / Malaysia</option>
-            </select>
+        <div class="flex items-center justify-between gap-3 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-3.5">
+          <div class="min-w-0">
+            <p id="summaryPkgName" class="truncate text-sm font-black text-white"></p>
+            <p id="summaryPkgUnitPrice" class="mt-0.5 text-xs font-bold text-sky-300"></p>
           </div>
-          <div>
-            <label id="lblPlayerId" class="mb-1 block text-xs font-semibold text-slate-300">Player ID</label>
-            <input id="gamePlayerIdInput" type="text" placeholder="e.g. 123456789" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-xs" />
-          </div>
-          <div id="gameServerIdWrap">
-            <label id="lblZoneId" class="mb-1 block text-xs font-semibold text-slate-300">Zone / Server ID</label>
-            <input id="gameServerIdInput" type="text" placeholder="e.g. 1234" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-xs" />
+          <div class="flex shrink-0 items-center gap-2 rounded-xl border border-indigo-400/30 bg-[#111b44] px-2 py-1">
+            <button id="qtyMinusBtn" type="button" class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#070b1e] text-sm font-black text-white">-</button>
+            <span id="summaryQtyVal" class="min-w-[20px] text-center text-xs font-black text-white">1</span>
+            <button id="qtyPlusBtn" type="button" class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#070b1e] text-sm font-black text-white">+</button>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-indigo-400/20 pt-3">
-          <div class="flex items-center gap-2">
-            <button id="gameCheckIgnBtn" type="button" class="rounded-lg border border-sky-300/40 bg-sky-400/15 px-3 py-1 text-xs font-semibold text-sky-200">
-              Check IGN
-            </button>
-            <span id="gameIgnLabel" class="text-xs text-slate-300/75">IGN not checked</span>
-          </div>
-          <label class="flex items-center gap-1.5 text-xs text-slate-300">
-            <input id="gameRiskCheckbox" type="checkbox" class="rounded border-indigo-400/40" />
-            <span id="lblRiskId">Risk ID</span>
-          </label>
+        <div class="flex items-center justify-between border-t border-indigo-400/20 pt-3">
+          <span id="lblSummaryTotal" class="text-sm font-bold text-slate-300">Total</span>
+          <span id="summaryTotalPrice" class="text-lg font-black text-amber-300">0 Ks</span>
         </div>
-
-        <div id="gamePackagesList" class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3"></div>
 
         <div class="space-y-3 border-t border-indigo-400/20 pt-4">
-          <div class="flex items-center justify-between text-xs">
-            <span class="text-slate-300/80"><span id="lblSelectedPkg">Selected</span>: <strong id="gameSelectedPkgName" class="text-white">None</strong></span>
-            <span class="text-sm font-extrabold text-amber-300" id="gameSelectedPkgFinal">0 Ks</span>
+          <div class="flex items-center justify-between">
+            <p id="lblPlayerInfoStep" class="text-xs font-black uppercase tracking-wide text-sky-300">Player Information</p>
+            <button id="howToFindIdBtn" type="button" class="text-xs font-bold text-purple-300">How to find ID?</button>
           </div>
 
-          <div class="flex items-center justify-between rounded-xl border border-sky-300/30 bg-[#070b1e] px-3.5 py-2.5 text-xs">
-            <span class="font-bold text-sky-200">SafeZone Wallet</span>
-            <span id="gameWalletBalHint" class="font-extrabold text-emerald-300">0 Ks</span>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label id="lblPlayerIdStep" class="mb-1 block text-xs font-semibold text-slate-300">Player ID</label>
+              <input id="stepPlayerIdInput" type="text" placeholder="e.g. 123456789" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-xs" />
+            </div>
+            <div id="stepZoneIdWrap">
+              <label id="lblZoneIdStep" class="mb-1 block text-xs font-semibold text-slate-300">Zone / Server ID</label>
+              <input id="stepZoneIdInput" type="text" placeholder="e.g. 1234" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-xs" />
+            </div>
           </div>
 
-          <button id="directBuyNowBtn" type="button" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black">
-            Buy Now
-          </button>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2">
+              <button id="stepCheckIgnBtn" type="button" class="rounded-lg border border-sky-300/40 bg-sky-400/15 px-3 py-1.5 text-xs font-bold text-sky-200">
+                Check IGN
+              </button>
+              <span id="stepIgnLabel" class="text-xs font-semibold text-emerald-300">IGN not checked</span>
+            </div>
+            <label class="flex items-center gap-1.5 text-xs text-slate-300">
+              <input id="stepRiskCheckbox" type="checkbox" class="rounded border-indigo-400/40" />
+              <span id="lblRiskIdStep">Risk ID</span>
+            </label>
+          </div>
         </div>
+
+        <button id="stepConfirmToCheckoutBtn" type="button" class="vivid-btn w-full rounded-xl py-3 text-sm font-black shadow-lg">
+          <span id="lblConfirmStep">Confirm</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 4 OF GAME FLOW: CHECKOUT (WALLET ONLY) -->
+    <section id="view-game-checkout" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
+      <div class="flex items-center justify-between">
+        <button type="button" class="step-back-btn nav-pill-btn">
+          <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+          <span class="lbl-back">Back</span>
+        </button>
+        <h2 id="lblCheckoutTitle" class="text-base font-extrabold text-white">Checkout</h2>
+      </div>
+
+      <div class="vivid-card space-y-4 rounded-2xl p-4">
+        <div>
+          <p id="lblCheckoutOrderSummary" class="mb-2 text-xs font-black uppercase tracking-wide text-sky-300">Order Summary</p>
+          <div class="space-y-2 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-3.5 text-xs">
+            <div class="flex items-center justify-between">
+              <span id="checkoutItemLabel" class="font-bold text-white"></span>
+              <span id="checkoutSubtotalText" class="font-bold text-slate-200"></span>
+            </div>
+            <div class="flex items-center justify-between border-t border-indigo-400/15 pt-2">
+              <span id="lblCheckoutTotal" class="font-bold text-slate-300">Total</span>
+              <span id="checkoutTotalText" class="text-base font-black text-amber-300"></span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p id="lblCheckoutPlayerInfo" class="mb-2 text-xs font-black uppercase tracking-wide text-sky-300">Player Information</p>
+          <div class="space-y-1.5 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-3.5 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">IGN / Name</span>
+              <span id="checkoutIgnText" class="font-bold text-emerald-300"></span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">Player ID</span>
+              <span id="checkoutPlayerIdText" class="font-mono font-bold text-white"></span>
+            </div>
+            <div id="checkoutZoneRow" class="flex items-center justify-between">
+              <span class="text-slate-400">Zone / Server</span>
+              <span id="checkoutZoneIdText" class="font-mono font-bold text-white"></span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p id="lblPaymentMethodStep" class="mb-2 text-xs font-black uppercase tracking-wide text-sky-300">Payment Method</p>
+          <div class="space-y-2.5 rounded-2xl border border-sky-300/35 bg-[#070b1e] p-3.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-sm font-black text-white">SafeZone Wallet</p>
+                <p id="checkoutWalletBalText" class="mt-0.5 text-xs font-bold text-sky-300">Balance: 0 Ks</p>
+              </div>
+              <button id="checkoutTopupShortcutBtn" type="button" class="rounded-xl border border-sky-300/40 bg-sky-400/15 px-3 py-1.5 text-xs font-extrabold text-sky-200">
+                + Top up
+              </button>
+            </div>
+            <p id="checkoutWalletStatusHint" class="text-xs font-semibold text-emerald-300"></p>
+          </div>
+        </div>
+
+        <button id="checkoutPayBtn" type="button" class="vivid-btn w-full rounded-xl py-3 text-sm font-black shadow-lg">
+          Pay Now
+        </button>
       </div>
     </section>
 
@@ -968,7 +1091,7 @@
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: NOTIFICATIONS (Auto moves opened alert to Read) -->
+    <!-- FULL SCREEN PAGE: NOTIFICATIONS -->
     <section id="view-noti" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="step-back-btn nav-pill-btn">
@@ -994,7 +1117,7 @@
       <div id="notiAlertsList" class="space-y-2.5 text-xs"></div>
     </section>
 
-    <!-- FULL SCREEN PAGE: ACCOUNT (With UID Copy Button) -->
+    <!-- FULL SCREEN PAGE: ACCOUNT -->
     <section id="view-account" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="step-back-btn nav-pill-btn">
@@ -1349,6 +1472,21 @@
       { key: "FF", title: "FREE FIRE", ctaMy: "Top Up", ctaEn: "Top Up", needsZone: false, imageUrl: "" }
     ];
 
+    const GAME_SERVERS_MAP = {
+      MLBB: [
+        { id: "myanmar-global", label: "Myanmar / Global", badge: "MM • GLB", needsZone: true },
+        { id: "malaysia", label: "Malaysia Server", badge: "MY", needsZone: true },
+        { id: "singapore", label: "Singapore Server", badge: "SG", needsZone: true },
+        { id: "philippines", label: "Philippines Server", badge: "PH", needsZone: true },
+        { id: "indonesia", label: "Indonesia Server", badge: "ID", needsZone: true },
+        { id: "russia", label: "Russia Server", badge: "RU", needsZone: true }
+      ],
+      PUBG: [
+        { id: "pubg-uc", label: "PUBG UC (Top-Up)", badge: "UC", needsZone: false },
+        { id: "pubg-packs", label: "PUBG PACKS", badge: "PACKS", needsZone: false }
+      ]
+    };
+
     const FALLBACK_PACKAGES = {
       MLBB: [
         { id: "ml-86", name: "86 Diamonds", price: 5200, cost: 4800 },
@@ -1451,15 +1589,23 @@
         allGamesTitle: "Select Game",
         gameSearchPlaceholder: "Game name အစ စာလုံးဖြင့် ရှာရန် (e.g. M, P, F)...",
         noMatchingGames: "ရှာဖွေမှုနှင့် ကိုက်ညီသော Game မရှိပါ။",
-        serverRegion: "Server / Region",
+        aboutCategory: "About Category",
+        defaultCategoryDesc: "မိမိ Account Server / Category ကို ရွေးချယ်ပြီး Wallet ဖြင့် ဝယ်ယူနိုင်ပါသည်။",
+        selectPackageStep: "Select Package(s)",
+        noPkgPicked: "Package မရွေးရသေးပါ",
+        buyNowStep: "Buy Now",
+        orderSummaryTitle: "Order Summary",
+        summaryTotal: "Total",
+        playerInfoStep: "Player Information",
+        howToFindId: "How to find ID?",
         playerId: "Player ID",
         zoneId: "Zone / Server ID",
         checkIgn: "Check IGN",
         ignNotChecked: "IGN not checked",
         riskId: "Risk ID",
-        selectedPkg: "Selected",
-        nonePkg: "None",
-        buyNow: "Wallet ဖြင့် ဝယ်မည်",
+        confirmStep: "Confirm",
+        checkoutTitle: "Checkout",
+        paymentMethodStep: "Payment Method",
         topupTitle: "ငွေဖြည့်မည်",
         topupHistoryBtn: "မှတ်တမ်း",
         transferType: "ငွေလွှဲအမျိုးအစား",
@@ -1585,15 +1731,23 @@
         allGamesTitle: "Select Game",
         gameSearchPlaceholder: "Search game by starting letters (e.g. M, P, F)...",
         noMatchingGames: "No matching games found.",
-        serverRegion: "Server / Region",
+        aboutCategory: "About Category",
+        defaultCategoryDesc: "Select your account server or category and purchase using your SafeZone Wallet.",
+        selectPackageStep: "Select Package(s)",
+        noPkgPicked: "No package selected",
+        buyNowStep: "Buy Now",
+        orderSummaryTitle: "Order Summary",
+        summaryTotal: "Total",
+        playerInfoStep: "Player Information",
+        howToFindId: "How to find ID?",
         playerId: "Player ID",
         zoneId: "Zone / Server ID",
         checkIgn: "Check IGN",
         ignNotChecked: "IGN not checked",
         riskId: "Risk ID",
-        selectedPkg: "Selected",
-        nonePkg: "None",
-        buyNow: "Buy with Wallet",
+        confirmStep: "Confirm",
+        checkoutTitle: "Checkout",
+        paymentMethodStep: "Payment Method",
         topupTitle: "Wallet Top-Up",
         topupHistoryBtn: "History",
         transferType: "Transfer Type",
@@ -1722,6 +1876,7 @@
       profile: { uid: "demo-uid-001", displayName: "", email: "", walletBalance: 0, status: "active" },
       games: [...DEFAULT_GAMES],
       game: "MLBB",
+      selectedServer: { id: "myanmar-global", label: "Myanmar / Global", badge: "MM • GLB", needsZone: true },
       currentView: "view-home",
       navStack: ["view-home"],
       suppressPop: false,
@@ -1731,6 +1886,7 @@
         FF: [...FALLBACK_PACKAGES.FF]
       },
       selectedPkg: null,
+      orderQty: 1,
       slipDataUrl: "",
       orders: [],
       orderFilter: "all",
@@ -1886,7 +2042,10 @@
       [
         "view-home",
         "view-all-games",
-        "view-game",
+        "view-game-servers",
+        "view-game-packages",
+        "view-game-summary",
+        "view-game-checkout",
         "view-topup",
         "view-topup-history",
         "view-orders",
@@ -2029,15 +2188,24 @@
       $("allGamesPageTitle").textContent = t("allGamesTitle");
       $("gameSearchInput").placeholder = t("gameSearchPlaceholder");
 
-      $("lblServerRegion").textContent = t("serverRegion");
-      $("lblPlayerId").textContent = t("playerId");
-      $("lblZoneId").textContent = t("zoneId");
-      $("gameCheckIgnBtn").textContent = t("checkIgn");
-      if (!$("gameIgnLabel").dataset.checkedIgn) $("gameIgnLabel").textContent = t("ignNotChecked");
-      $("lblRiskId").textContent = t("riskId");
-      $("lblSelectedPkg").textContent = t("selectedPkg");
-      if (!state.selectedPkg) $("gameSelectedPkgName").textContent = t("nonePkg");
-      $("directBuyNowBtn").textContent = t("buyNow");
+      $("lblAboutCategory").textContent = t("aboutCategory");
+      $("lblSelectPackageStep").textContent = t("selectPackageStep");
+      $("lblStepBuyNow").textContent = t("buyNowStep");
+      $("lblOrderSummaryTitle").textContent = t("orderSummaryTitle");
+      $("lblSummaryTotal").textContent = t("summaryTotal");
+      $("lblPlayerInfoStep").textContent = t("playerInfoStep");
+      $("howToFindIdBtn").textContent = t("howToFindId");
+      $("lblPlayerIdStep").textContent = t("playerId");
+      $("lblZoneIdStep").textContent = t("zoneId");
+      $("stepCheckIgnBtn").textContent = t("checkIgn");
+      if (!$("stepIgnLabel").dataset.checkedIgn) $("stepIgnLabel").textContent = t("ignNotChecked");
+      $("lblRiskIdStep").textContent = t("riskId");
+      $("lblConfirmStep").textContent = t("confirmStep");
+      $("lblCheckoutTitle").textContent = t("checkoutTitle");
+      $("lblCheckoutOrderSummary").textContent = t("orderSummaryTitle");
+      $("lblCheckoutTotal").textContent = t("summaryTotal");
+      $("lblCheckoutPlayerInfo").textContent = t("playerInfoStep");
+      $("lblPaymentMethodStep").textContent = t("paymentMethodStep");
 
       $("topupPageTitle").textContent = t("topupTitle");
       $("lblTopupHistoryBtn").textContent = t("topupHistoryBtn");
@@ -2117,7 +2285,7 @@
       $("menuItemSupportTitle").textContent = t("menuSupportTitle");
       $("menuItemSupportSub").textContent = t("menuSupportSub");
       $("menuItemAdminChatTitle").textContent = t("menuAdminChatTitle");
-      $("menuItemAdminChatSub").textContent = t("menuAdminChatSub");
+      $("menuItemAdminChatSub").textContent = t("menuItemAdminChatSub");
       $("menuItemRulesTitle").textContent = t("menuRulesTitle");
       $("menuItemRulesSub").textContent = t("menuRulesSub");
       $("menuLogoutText").textContent = t("logoutText");
@@ -2203,7 +2371,6 @@
       $("topUserName").textContent = displayName;
       $("topWalletAmount").textContent = `${bal.toLocaleString()} Ks +`;
       $("cardWalletBalanceText").textContent = `${bal.toLocaleString()} Ks • ${t("cardWalletSubSuffix")}`;
-      if ($("gameWalletBalHint")) $("gameWalletBalHint").textContent = fmtKs(bal);
 
       $("accountDetailName").textContent = displayName;
       $("accountDetailEmail").textContent = email;
@@ -2212,7 +2379,9 @@
       if (!$("editEmailRow").classList.contains("hidden")) $("editEmailInput").value = email;
 
       renderHomeOrderSummary();
-      renderGamePackages();
+      renderStepPackages();
+      renderStepSummary();
+      renderStepCheckout();
     }
 
     function applyImgSlot(imgEl, placeholderEl, url) {
@@ -2267,7 +2436,7 @@
       grid.querySelectorAll("[data-home-game]").forEach((btn) => {
         btn.addEventListener("click", () => {
           btn.blur();
-          openGamePage(btn.dataset.homeGame);
+          openGameStep1Servers(btn.dataset.homeGame);
         });
       });
     }
@@ -2321,59 +2490,287 @@
       grid.querySelectorAll("[data-catalog-game]").forEach((btn) => {
         btn.addEventListener("click", () => {
           btn.blur();
-          openGamePage(btn.dataset.catalogGame);
+          openGameStep1Servers(btn.dataset.catalogGame);
         });
       });
     }
 
-    function openGamePage(gameKey) {
-      const meta = state.games.find((g) => g.key === gameKey) || { key: gameKey, title: gameKey, needsZone: true };
+    function getServersForGame(gameMeta) {
+      if (GAME_SERVERS_MAP[gameMeta.key]) return GAME_SERVERS_MAP[gameMeta.key];
+      return [
+        {
+          id: `${gameMeta.key.toLowerCase()}-global`,
+          label: `${gameMeta.title} Global`,
+          badge: gameMeta.key,
+          needsZone: gameMeta.needsZone !== false
+        }
+      ];
+    }
+
+    function openGameStep1Servers(gameKey) {
+      const meta = state.games.find((g) => g.key === gameKey) || {
+        key: gameKey,
+        title: gameKey,
+        needsZone: true,
+        imageUrl: ""
+      };
       state.game = meta.key;
       state.selectedPkg = null;
+      state.orderQty = 1;
       if (!state.packages[meta.key]) {
         state.packages[meta.key] = [
           { id: `${meta.key}-1`, name: "Starter Pack", price: 5000, cost: 4500 }
         ];
       }
-      $("gamePageTitle").textContent = meta.title;
-      $("gameServerIdWrap").classList.toggle("hidden", meta.needsZone === false);
-      $("gameSelectedPkgName").textContent = t("nonePkg");
-      $("gameSelectedPkgFinal").textContent = "0 Ks";
-      renderBalancesAndProfile();
-      renderGamePackages();
-      navigateTo("view-game");
+
+      $("stepServerPageTitle").textContent = meta.title;
+      $("stepCategoryDesc").textContent = t("defaultCategoryDesc");
+
+      const servers = getServersForGame(meta);
+      const imgSrc = getGameImgUrl(meta);
+      const grid = $("stepServerCardsGrid");
+
+      grid.innerHTML = servers
+        .map(
+          (srv, idx) => `
+          <button type="button" data-srv-idx="${idx}" class="vivid-card flex flex-col overflow-hidden rounded-2xl border border-sky-300/30 p-2 text-left">
+            <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl border border-indigo-400/20 bg-gradient-to-br from-indigo-900 via-slate-900 to-slate-950">
+              ${
+                imgSrc
+                  ? `<img src="${imgSrc}" alt="${srv.label}" class="h-full w-full object-cover" />`
+                  : `<span class="vivid-title px-2 text-center text-sm font-black">${srv.badge}</span>`
+              }
+            </div>
+            <p class="mt-2 line-clamp-2 text-center text-[11px] font-black leading-tight text-white">${srv.label}</p>
+          </button>
+        `
+        )
+        .join("");
+
+      grid.querySelectorAll("[data-srv-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.blur();
+          const chosenSrv = servers[Number(btn.dataset.srvIdx)];
+          if (!chosenSrv) return;
+          openGameStep2Packages(chosenSrv);
+        });
+      });
+
+      navigateTo("view-game-servers");
     }
 
-    function renderGamePackages() {
+    function openGameStep2Packages(srvObj) {
+      const meta = state.games.find((g) => g.key === state.game) || { key: state.game, title: state.game, needsZone: true };
+      state.selectedServer = {
+        id: srvObj.id,
+        label: srvObj.label,
+        badge: srvObj.badge || meta.key,
+        needsZone: srvObj.needsZone !== undefined ? srvObj.needsZone : meta.needsZone !== false
+      };
       const list = state.packages[state.game] || [];
-      const box = $("gamePackagesList");
-      if (!box) return;
+      state.selectedPkg = list[0] || null;
+      state.orderQty = 1;
 
-      box.innerHTML = list
+      $("stepPkgGameBadge").textContent = meta.title;
+      $("stepSelectedServerLabel").textContent = state.selectedServer.label;
+      $("stepSelectedServerSub").textContent = `${meta.title} • SafeZone Wallet`;
+
+      renderStepPackages();
+      navigateTo("view-game-packages");
+    }
+
+    function renderStepPackages() {
+      const grid = $("stepPackageGrid");
+      if (!grid) return;
+      const list = state.packages[state.game] || [];
+
+      grid.innerHTML = list
         .map((pkg) => {
-          const active = state.selectedPkg && state.selectedPkg.id === pkg.id;
+          const picked = state.selectedPkg && String(state.selectedPkg.id) === String(pkg.id);
           return `
-            <button type="button" data-id="${pkg.id}" class="pkg-item rounded-xl border p-3 text-left transition ${
-              active ? "border-sky-300 bg-sky-400/15" : "border-indigo-400/20 bg-[#070b1e]"
+            <button type="button" data-pkg-id="${pkg.id}" class="step-pkg-card vivid-card flex flex-col justify-between rounded-2xl p-3.5 text-left ${
+              picked ? "is-picked" : ""
             }">
-              <p class="text-xs font-bold text-white">${pkg.name}</p>
-              <p class="mt-1 text-sm font-extrabold text-amber-300">${fmtKs(pkg.price)}</p>
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-xs font-black leading-snug text-white">${pkg.name}</p>
+                ${
+                  picked
+                    ? `<span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-400 text-slate-950"><i data-lucide="check" class="h-3 w-3"></i></span>`
+                    : ""
+                }
+              </div>
+              <p class="mt-3 text-sm font-black text-amber-300">${fmtKs(pkg.price)}</p>
             </button>
           `;
         })
         .join("");
 
-      box.querySelectorAll(".pkg-item").forEach((btn) => {
+      grid.querySelectorAll("[data-pkg-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
           btn.blur();
-          const found = list.find((p) => String(p.id) === String(btn.dataset.id));
+          const found = list.find((p) => String(p.id) === String(btn.dataset.pkgId));
           if (!found) return;
           state.selectedPkg = found;
-          $("gameSelectedPkgName").textContent = found.name;
-          $("gameSelectedPkgFinal").textContent = fmtKs(found.price);
-          renderGamePackages();
+          state.orderQty = 1;
+          renderStepPackages();
         });
       });
+
+      if (state.selectedPkg) {
+        $("stepPickedPkgSummary").textContent = `${state.selectedServer.label} • ${state.selectedPkg.name}`;
+        $("stepPickedPkgPrice").textContent = fmtKs(state.selectedPkg.price);
+      } else {
+        $("stepPickedPkgSummary").textContent = t("noPkgPicked");
+        $("stepPickedPkgPrice").textContent = "0 Ks";
+      }
+
+      lucide.createIcons();
+    }
+
+    function openGameStep3Summary() {
+      if (!state.selectedPkg) {
+        return showToast(state.lang === "en" ? "Please select a package first." : "Package တစ်ခု အရင်ရွေးပါ။", true);
+      }
+      state.orderQty = Math.max(1, Number(state.orderQty || 1));
+      $("stepZoneIdWrap").classList.toggle("hidden", state.selectedServer.needsZone === false);
+      renderStepSummary();
+      navigateTo("view-game-summary");
+    }
+
+    function renderStepSummary() {
+      if (!state.selectedPkg || !$("summaryPkgName")) return;
+      const qty = Math.max(1, Number(state.orderQty || 1));
+      const unitPrice = Number(state.selectedPkg.price || 0);
+      const total = unitPrice * qty;
+
+      $("summaryPkgName").textContent = `${state.selectedPkg.name} (${state.selectedServer.label})`;
+      $("summaryPkgUnitPrice").textContent = `${fmtKs(unitPrice)} / pack`;
+      $("summaryQtyVal").textContent = String(qty);
+      $("summaryTotalPrice").textContent = fmtKs(total);
+    }
+
+    function openGameStep4Checkout() {
+      const pid = $("stepPlayerIdInput").value.trim();
+      const zid = state.selectedServer.needsZone !== false ? $("stepZoneIdInput").value.trim() : "";
+
+      if (!pid || (state.selectedServer.needsZone !== false && !zid)) {
+        return showToast(
+          state.lang === "en" ? "Please enter Player ID and Zone / Server ID." : "Player ID နှင့် Zone / Server ID ဖြည့်ပေးပါ။",
+          true
+        );
+      }
+
+      renderStepCheckout();
+      navigateTo("view-game-checkout");
+    }
+
+    function renderStepCheckout() {
+      if (!state.selectedPkg || !$("checkoutItemLabel")) return;
+      const qty = Math.max(1, Number(state.orderQty || 1));
+      const unitPrice = Number(state.selectedPkg.price || 0);
+      const total = unitPrice * qty;
+      const bal = Number(state.profile.walletBalance || 0);
+      const pid = $("stepPlayerIdInput").value.trim();
+      const zid = $("stepZoneIdInput").value.trim();
+      const ignText = $("stepIgnLabel").textContent || (state.lang === "en" ? "Not checked" : "မစစ်ဆေးရသေး");
+
+      $("checkoutItemLabel").textContent = `${state.game} • ${state.selectedPkg.name} × ${qty}`;
+      $("checkoutSubtotalText").textContent = fmtKs(total);
+      $("checkoutTotalText").textContent = fmtKs(total);
+
+      $("checkoutIgnText").textContent = ignText;
+      $("checkoutPlayerIdText").textContent = pid;
+      $("checkoutZoneRow").classList.toggle("hidden", state.selectedServer.needsZone === false);
+      $("checkoutZoneIdText").textContent = zid;
+
+      $("checkoutWalletBalText").textContent = `Balance: ${fmtKs(bal)}`;
+      if (bal >= total) {
+        $("checkoutWalletStatusHint").className = "text-xs font-semibold text-emerald-300";
+        $("checkoutWalletStatusHint").textContent =
+          state.lang === "en" ? "Wallet balance is sufficient." : "Wallet လက်ကျန်ငွေ လုံလောက်ပါသည်။";
+        $("checkoutPayBtn").textContent = state.lang === "en" ? `Pay Now • ${fmtKs(total)}` : `Wallet ဖြင့် ပေးချေမည် • ${fmtKs(total)}`;
+      } else {
+        const needMore = total - bal;
+        $("checkoutWalletStatusHint").className = "text-xs font-semibold text-rose-300";
+        $("checkoutWalletStatusHint").textContent =
+          state.lang === "en"
+            ? `You need ${fmtKs(needMore)} more. Top up your wallet first.`
+            : `${fmtKs(needMore)} ထပ်ဖြည့်ရန် လိုအပ်ပါသည်။ Wallet ထဲ ငွေအရင်ဖြည့်ပါ။`;
+        $("checkoutPayBtn").textContent = state.lang === "en" ? "Top up wallet" : "Wallet ငွေဖြည့်ရန်";
+      }
+    }
+
+    async function handleCheckoutPayAction() {
+      if (!state.user && !state.demoMode) return;
+      if (state.profile.status === "banned") return showToast("Account is restricted.", true);
+      if (!state.selectedPkg) return;
+
+      const qty = Math.max(1, Number(state.orderQty || 1));
+      const unitPrice = Number(state.selectedPkg.price || 0);
+      const totalPrice = unitPrice * qty;
+      const bal = Number(state.profile.walletBalance || 0);
+
+      if (bal < totalPrice) {
+        navigateTo("view-topup");
+        return;
+      }
+
+      const playerId = $("stepPlayerIdInput").value.trim();
+      const serverId = state.selectedServer.needsZone !== false ? $("stepZoneIdInput").value.trim() : "";
+
+      try {
+        const now = Date.now();
+        const uid = state.user?.uid || state.profile.uid || "demo-uid-001";
+        const pkgLabel = qty > 1 ? `${state.selectedPkg.name} (×${qty})` : state.selectedPkg.name;
+        const orderObj = {
+          orderId: `ord-${now}`,
+          userUid: uid,
+          userEmail: state.profile.email || state.user?.email || "demo.gamer@gmail.com",
+          customerName: state.profile.displayName || "Gamer",
+          game: state.game,
+          server: state.selectedServer.label,
+          packageName: pkgLabel,
+          playerId,
+          serverId,
+          ign: $("stepIgnLabel").textContent || "",
+          isRiskId: $("stepRiskCheckbox").checked,
+          price: totalPrice,
+          cost: Number(state.selectedPkg.cost ?? unitPrice) * qty,
+          paymentMethod: "WALLET",
+          paidViaWallet: true,
+          status: "Pending",
+          createdAt: now,
+          updatedAt: now
+        };
+
+        if (state.demoMode || !db) {
+          state.orders.unshift(orderObj);
+          state.profile.walletBalance = bal - totalPrice;
+          renderBalancesAndProfile();
+          renderTrackOrdersPage();
+        } else {
+          const orderRef = push(ref(db, "orders"));
+          orderObj.orderId = orderRef.key;
+          await set(orderRef, orderObj);
+
+          await update(ref(db, `users/${uid}`), {
+            walletBalance: bal - totalPrice,
+            updatedAt: now
+          });
+        }
+
+        $("stepPlayerIdInput").value = "";
+        $("stepZoneIdInput").value = "";
+        $("stepRiskCheckbox").checked = false;
+        $("stepIgnLabel").dataset.checkedIgn = "";
+        $("stepIgnLabel").textContent = t("ignNotChecked");
+
+        showToast(state.lang === "en" ? "Order placed via Wallet." : "Wallet ဖြင့် Order တင်ပြီးပါပြီ။");
+        renderTrackOrdersPage();
+        navigateTo("view-orders");
+      } catch (err) {
+        showToast(err.message || "Order error", true);
+      }
     }
 
     async function loadCsvPackagesIfConfigured() {
@@ -2402,80 +2799,8 @@
         });
         renderHomeTopGames();
         renderAllGamesCatalog();
-        renderGamePackages();
+        renderStepPackages();
       } catch {}
-    }
-
-    async function handleDirectBuy() {
-      if (!state.user && !state.demoMode) return;
-      if (state.profile.status === "banned") return showToast("Account is restricted.", true);
-      if (!state.selectedPkg) return showToast(state.lang === "en" ? "Please select a package first." : "Package တစ်ခု အရင်ရွေးပါ။", true);
-
-      const meta = state.games.find((g) => g.key === state.game) || { needsZone: true };
-      const playerId = $("gamePlayerIdInput").value.trim();
-      const serverId = meta.needsZone !== false ? $("gameServerIdInput").value.trim() : "";
-      if (!playerId || (meta.needsZone !== false && !serverId)) {
-        return showToast(state.lang === "en" ? "Enter Player ID and Server ID." : "Player ID နဲ့ Server ID ဖြည့်ပါ။", true);
-      }
-
-      const pkgPrice = Number(state.selectedPkg.price);
-      const bal = Number(state.profile.walletBalance || 0);
-
-      if (bal < pkgPrice) {
-        return showToast(
-          state.lang === "en"
-            ? "Insufficient wallet balance. Top up your wallet first."
-            : "Wallet လက်ကျန်ငွေ မလုံလောက်ပါ။ Wallet ထဲ ငွေအရင်ဖြည့်ပါ။",
-          true
-        );
-      }
-
-      try {
-        const now = Date.now();
-        const uid = state.user?.uid || state.profile.uid || "demo-uid-001";
-        const orderObj = {
-          orderId: `ord-${now}`,
-          userUid: uid,
-          userEmail: state.profile.email || state.user?.email || "demo.gamer@gmail.com",
-          customerName: state.profile.displayName || "Gamer",
-          game: state.game,
-          server: $("gameServerSelect").value,
-          packageName: state.selectedPkg.name,
-          playerId,
-          serverId,
-          ign: $("gameIgnLabel").textContent || "",
-          isRiskId: $("gameRiskCheckbox").checked,
-          price: pkgPrice,
-          cost: Number(state.selectedPkg.cost ?? pkgPrice),
-          paymentMethod: "WALLET",
-          paidViaWallet: true,
-          status: "Pending",
-          createdAt: now,
-          updatedAt: now
-        };
-
-        if (state.demoMode || !db) {
-          state.orders.unshift(orderObj);
-          state.profile.walletBalance = bal - pkgPrice;
-          renderBalancesAndProfile();
-          renderTrackOrdersPage();
-        } else {
-          const orderRef = push(ref(db, "orders"));
-          orderObj.orderId = orderRef.key;
-          await set(orderRef, orderObj);
-
-          await update(ref(db, `users/${uid}`), {
-            walletBalance: bal - pkgPrice,
-            updatedAt: now
-          });
-        }
-
-        showToast(state.lang === "en" ? "Package order submitted via Wallet." : "Wallet ဖြင့် Package order တင်ပြီးပါပြီ။");
-        renderTrackOrdersPage();
-        navigateTo("view-orders");
-      } catch (err) {
-        showToast(err.message || "Order error", true);
-      }
     }
 
     async function handleTopupSubmit(e) {
@@ -3589,19 +3914,38 @@
       navigateTo("view-all-games");
     });
 
-    $("directBuyNowBtn").addEventListener("click", handleDirectBuy);
-    $("fullTopupForm").addEventListener("submit", handleTopupSubmit);
+    // Step-by-step game flow events
+    $("stepProceedSummaryBtn").addEventListener("click", openGameStep3Summary);
+    $("qtyMinusBtn").addEventListener("click", () => {
+      state.orderQty = Math.max(1, Number(state.orderQty || 1) - 1);
+      renderStepSummary();
+    });
+    $("qtyPlusBtn").addEventListener("click", () => {
+      state.orderQty = Math.min(99, Number(state.orderQty || 1) + 1);
+      renderStepSummary();
+    });
+    $("howToFindIdBtn").addEventListener("click", () => {
+      openDetailModal({
+        category: state.game,
+        title: t("howToFindId"),
+        bodyHtml:
+          state.lang === "en"
+            ? `<p>Open your in-game profile avatar/settings to view your <strong>Player ID</strong> and <strong>Zone / Server ID</strong>.</p>`
+            : `<p>ဂိမ်းအတွင်း Profile (သို့မဟုတ်) Settings ထဲတွင် သင်၏ <strong>Player ID</strong> နှင့် <strong>Zone / Server ID</strong> ကို ကြည့်ရှုနိုင်ပါသည်။</p>`,
+        icon: "help-circle"
+      });
+    });
 
-    $("gameCheckIgnBtn").addEventListener("click", async () => {
-      const pid = $("gamePlayerIdInput").value.trim();
-      const sid = $("gameServerIdInput").value.trim();
+    $("stepCheckIgnBtn").addEventListener("click", async () => {
+      const pid = $("stepPlayerIdInput").value.trim();
+      const sid = $("stepZoneIdInput").value.trim();
       if (!pid) return showToast(state.lang === "en" ? "Enter Player ID." : "Player ID ထည့်ပါ။", true);
-      $("gameIgnLabel").dataset.checkedIgn = "1";
+      $("stepIgnLabel").dataset.checkedIgn = "1";
       if (!IGN_ENDPOINT) {
-        $("gameIgnLabel").textContent = `ID: ${pid}${sid ? ` (${sid})` : ""}`;
+        $("stepIgnLabel").textContent = `ID: ${pid}${sid ? ` (${sid})` : ""}`;
         return;
       }
-      $("gameIgnLabel").textContent = "Checking...";
+      $("stepIgnLabel").textContent = "Checking...";
       const ctrl = new AbortController();
       const tmr = setTimeout(() => ctrl.abort(), 8000);
       try {
@@ -3611,13 +3955,19 @@
         if (sid) u.searchParams.set("zoneId", sid);
         const r = await fetch(u.toString(), { signal: ctrl.signal });
         const d = await r.json();
-        $("gameIgnLabel").textContent = d.nickname || d.ign || "Verified";
+        $("stepIgnLabel").textContent = d.nickname || d.ign || "Verified";
       } catch {
-        $("gameIgnLabel").textContent = "IGN lookup unavailable";
+        $("stepIgnLabel").textContent = "IGN lookup unavailable";
       } finally {
         clearTimeout(tmr);
       }
     });
+
+    $("stepConfirmToCheckoutBtn").addEventListener("click", openGameStep4Checkout);
+    $("checkoutTopupShortcutBtn").addEventListener("click", () => navigateTo("view-topup"));
+    $("checkoutPayBtn").addEventListener("click", handleCheckoutPayAction);
+
+    $("fullTopupForm").addEventListener("submit", handleTopupSubmit);
 
     $("supportChatForm").addEventListener("submit", async (e) => {
       e.preventDefault();
