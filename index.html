@@ -178,7 +178,16 @@
     html.light-theme .text-emerald-300 {
       color: #047857 !important;
     }
+    html.light-theme .text-amber-300 {
+      color: #b45309 !important;
+    }
+    html.light-theme .text-rose-300,
+    html.light-theme .text-rose-400 {
+      color: #be123c !important;
+    }
     html.light-theme .bg-\[\#070b1e\],
+    html.light-theme .bg-\[\#070b1e\]\/85,
+    html.light-theme .bg-\[\#070b1e\]\/45,
     html.light-theme .bg-\[\#0c132e\],
     html.light-theme .bg-\[\#101836\],
     html.light-theme .bg-\[\#111b44\],
@@ -186,6 +195,32 @@
       background-color: #ffffff !important;
       color: #17122b !important;
       border-color: rgba(79, 70, 229, 0.22) !important;
+    }
+    html.light-theme .topup-pop-item,
+    html.light-theme .order-pop-item {
+      background-color: #ffffff !important;
+      border-color: rgba(79, 70, 229, 0.22) !important;
+      box-shadow: 0 6px 18px -12px rgba(79, 70, 229, 0.25);
+    }
+    html.light-theme .topup-pop-item .bg-emerald-600\/30 {
+      background-color: rgba(16, 185, 129, 0.14) !important;
+      color: #047857 !important;
+      border-color: rgba(5, 150, 105, 0.3) !important;
+    }
+    html.light-theme .topup-pop-item .bg-amber-500\/20 {
+      background-color: rgba(245, 158, 11, 0.14) !important;
+      color: #b45309 !important;
+      border-color: rgba(217, 119, 6, 0.3) !important;
+    }
+    html.light-theme .topup-pop-item .bg-emerald-500\/15 {
+      background-color: rgba(16, 185, 129, 0.12) !important;
+      color: #047857 !important;
+      border-color: rgba(5, 150, 105, 0.35) !important;
+    }
+    html.light-theme .topup-pop-item .bg-amber-500\/15 {
+      background-color: rgba(245, 158, 11, 0.12) !important;
+      color: #b45309 !important;
+      border-color: rgba(217, 119, 6, 0.35) !important;
     }
     html.light-theme .bg-black\/30 {
       background-color: rgba(79, 70, 229, 0.12) !important;
@@ -228,10 +263,12 @@
     .vivid-btn {
       background: linear-gradient(135deg, #6366f1, #4f46e5);
       color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
     }
     html.light-theme .vivid-btn {
       background: linear-gradient(135deg, #4f46e5, #4338ca);
       color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
     }
 
     .nav-pill-btn {
@@ -334,6 +371,7 @@
     .filter-pill-active {
       background: #4f46e5 !important;
       color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
       border-color: #818cf8 !important;
       box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.45) !important;
     }
@@ -655,7 +693,6 @@
 
     <!-- STEP 2 OF GAME FLOW: FULL-BLEED TOP IMAGE + 3-COLUMN PACKAGE GRID -->
     <section id="view-game-packages" class="hidden w-full flex-1 pb-24">
-      <!-- Edge-to-edge full-bleed top image flush to top of screen -->
       <div id="stepPkgGameImageSlot" class="relative h-60 w-full overflow-hidden bg-gradient-to-br from-indigo-900 via-[#1a1238] to-[#0b0816] sm:h-72">
         <img id="stepPkgGameBannerImg" src="" alt="Game Artwork" class="hidden h-full w-full object-cover" />
         <div id="stepPkgGameBannerPlaceholder" class="flex h-full w-full flex-col items-center justify-center gap-1.5 px-4 text-center">
@@ -664,7 +701,6 @@
           <span id="stepPkgGameBannerHint" class="text-xs font-semibold text-indigo-200/85">သက်ဆိုင်ရာ ဂိမ်းပုံ ထည့်ရန်နေရာ</span>
         </div>
 
-        <!-- Overlay back button & game badge -->
         <div class="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-black/65 via-black/25 to-transparent p-3.5">
           <button type="button" class="step-back-btn pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm">
             <i data-lucide="arrow-left" class="h-4 w-4"></i>
@@ -2299,8 +2335,10 @@
       $("menuLangDesc").textContent = t("menuLangDesc");
       $("menuItemSupportTitle").textContent = t("menuSupportTitle");
       $("menuItemSupportSub").textContent = t("menuSupportSub");
-      $("menuItemAdminChatTitle").textContent = t("menuItemAdminChatTitle");
-      $("menuItemAdminChatSub").textContent = t("menuItemAdminChatSub");
+      $("menuItemAdminChatTitle").textContent = t("menuAdminChatTitle") || "Admin Chat";
+      $("menuItemAdminChatSub").textContent =
+        t("menuAdminChatSub") ||
+        (state.lang === "en" ? "Direct chat with Admin" : "Admin နှင့် တိုက်ရိုက် စကားပြောရန်");
       $("menuItemRulesTitle").textContent = t("menuRulesTitle");
       $("menuItemRulesSub").textContent = t("menuRulesSub");
       $("menuLogoutText").textContent = t("logoutText");
