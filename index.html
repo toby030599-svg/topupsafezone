@@ -902,6 +902,13 @@
       } catch (err) { showToast(err.message, true); }
     });
 
+    $("gateResetBtn").addEventListener("click", async () => {
+      const email = $("gateEmailInput").value.trim();
+      if (!email) return showToast("Gmail ထည့်ပါ။", true);
+      if (!auth) return showToast("Demo Mode မှာ Reset မပို့နိုင်ပါ။", true);
+      try { await sendPasswordResetEmail(auth, email); showToast("Reset link ပို့ပြီးပါပြီ။"); } catch (err) { showToast(err.message, true); }
+    });
+
     $("stepProceedSummaryBtn").addEventListener("click", () => {
       if (!state.selectedPkg) return showToast("Package ရွေးပါ။", true);
       $("stepZoneIdWrap").classList.toggle("hidden", state.selectedServer.needsZone === false);
@@ -941,7 +948,7 @@
         game: state.game, server: state.selectedServer.label, packageName: `${state.selectedPkg.name} × ${state.orderQty}`,
         playerId: $("stepPlayerIdInput").value.trim(), serverId: $("stepZoneIdInput").value.trim(),
         price: total, cost: Number(state.selectedPkg.cost || total) * state.orderQty,
-        paymentMethod: "WALLET", status: "Pending", createdAt: Date.now()
+        paymentMethod: "WALLET", paidViaWallet: true, status: "Pending", createdAt: Date.now()
       };
       if (state.demoMode || !db) {
         state.profile.walletBalance -= total; state.orders.unshift({ orderId: `ord-${Date.now()}`, ...orderObj });
@@ -968,7 +975,8 @@
       const tx = { userUid: uid, userEmail: state.profile.email, customerName: state.profile.displayName, amount, status: state.demoMode ? "Approved" : "Pending", slipUrl: state.slipDataUrl, createdAt: Date.now() };
       if (state.demoMode || !db) { state.topups.unshift({ txId: `top-${Date.now()}`, ...tx }); state.profile.walletBalance += amount; renderBalances(); renderTopupHistory(); }
       else { const r = push(ref(db, "walletTopups")); tx.txId = r.key; await set(r, tx); }
-      state.slipDataUrl = ""; $("fullTopupForm").reset(); showToast("ငွေဖြည့်လွှာ တင်ပြီးပါပြီ။"); navigateTo("view-topup-history");
+      state.slipDataUrl = ""; $("slipPreviewImg").classList.add("hidden"); $("slipUploadPrompt").classList.remove("hidden"); $("fullTopupForm").reset();
+      showToast("ငွေဖြည့်လွှာ တင်ပြီးပါပြီ။"); navigateTo("view-topup-history");
     });
 
     $("supportChatForm").addEventListener("submit", async (e) => {
@@ -1008,7 +1016,9 @@
     document.querySelectorAll(".topup-filter-pill").forEach((b) => b.addEventListener("click", () => { state.topupFilter = b.dataset.topupFilter; renderTopupHistory(); }));
     document.querySelectorAll(".order-filter-pill").forEach((b) => b.addEventListener("click", () => { state.orderFilter = b.dataset.orderFilter; renderOrders(); }));
     $("orderSearchInput").addEventListener("input", (e) => { state.orderSearchQuery = e.target.value; renderOrders(); });
+    $("orderSearchBtn").addEventListener("click", renderOrders);
     $("gameSearchInput").addEventListener("input", renderAllGames);
+    $("clearGameSearchBtn").addEventListener("click", () => { $("gameSearchInput").value = ""; renderAllGames(); });
     const toggleTheme = () => applyTheme(state.theme === "dark" ? "light" : "dark");
     $("authThemeSwitch").addEventListener("click", toggleTheme); $("menuThemeSwitch").addEventListener("click", toggleTheme);
     const toggleLang = () => { state.lang = state.lang === "my" ? "en" : "my"; localStorage.setItem("sz_lang", state.lang); $("authLangLabel").textContent = state.lang === "my" ? "EN" : "MY"; $("homeLangLabel").textContent = state.lang === "my" ? "EN" : "MY"; $("menuLangBtnText").textContent = state.lang === "my" ? "English" : "မြန်မာ"; renderHomeGames(); };
