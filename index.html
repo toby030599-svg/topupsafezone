@@ -464,7 +464,7 @@
 
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <span id="connLightDot" class="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                <span id="connLightDot" title="Online" class="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]"></span>
                 <span id="demoPill" class="hidden rounded border border-amber-300/40 bg-amber-400/15 px-1 py-0 text-[8px] font-bold text-amber-200">DEMO</span>
               </div>
               <p id="topUserName" class="vivid-title truncate whitespace-nowrap text-sm font-black tracking-wide leading-tight">
@@ -522,7 +522,7 @@
             </p>
           </div>
           <div id="bannerBonusBadge" class="mt-3 w-fit rounded-full border border-amber-300/35 bg-black/30 px-3 py-1 text-[10px] font-bold text-amber-200">
-            ⚡ INSTANT WALLET & DIRECT TOP-UP
+            ⚡ INSTANT WALLET TOP-UP
           </div>
         </div>
       </section>
@@ -631,7 +631,7 @@
       <div id="allGamesCatalogGrid" class="grid grid-cols-3 gap-2.5"></div>
     </section>
 
-    <!-- FULL SCREEN PAGE: GAME SERVER & PACKAGES -->
+    <!-- FULL SCREEN PAGE: GAME SERVER & PACKAGES (Wallet Only) -->
     <section id="view-game" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="step-back-btn nav-pill-btn">
@@ -683,13 +683,9 @@
             <span class="text-sm font-extrabold text-amber-300" id="gameSelectedPkgFinal">0 Ks</span>
           </div>
 
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <select id="directPayMethod" class="rounded-xl border border-indigo-400/30 px-3 py-2 text-xs">
-              <option value="WALLET">SafeZone Wallet</option>
-              <option value="KBZPay">KBZPay (Manual Slip)</option>
-              <option value="WavePay">WavePay (Manual Slip)</option>
-            </select>
-            <input id="directSlipInput" type="text" placeholder="Slip Ref / URL (if KBZPay/WavePay)" class="hidden rounded-xl border border-indigo-400/30 px-3 py-2 text-xs" />
+          <div class="flex items-center justify-between rounded-xl border border-sky-300/30 bg-[#070b1e] px-3.5 py-2.5 text-xs">
+            <span class="font-bold text-sky-200">SafeZone Wallet</span>
+            <span id="gameWalletBalHint" class="font-extrabold text-emerald-300">0 Ks</span>
           </div>
 
           <button id="directBuyNowBtn" type="button" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black">
@@ -801,7 +797,7 @@
       </form>
     </section>
 
-    <!-- FULL SCREEN PAGE: WALLET TOP-UP HISTORY (Tap opens pop-up detail card) -->
+    <!-- FULL SCREEN PAGE: WALLET TOP-UP HISTORY -->
     <section id="view-topup-history" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="vivid-card overflow-hidden rounded-3xl">
         <div class="space-y-3 bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 p-4 text-white">
@@ -854,7 +850,7 @@
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: TRACK ORDER (Tap opens pop-up detail card + horizontal swipeable filter pills) -->
+    <!-- FULL SCREEN PAGE: TRACK ORDER -->
     <section id="view-orders" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="vivid-card overflow-hidden rounded-3xl">
         <div class="flex items-center justify-between gap-2 bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 px-4 py-3.5 text-white">
@@ -972,7 +968,7 @@
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: NOTIFICATIONS (Tap opens pop-up detail card) -->
+    <!-- FULL SCREEN PAGE: NOTIFICATIONS (Auto moves opened alert to Read) -->
     <section id="view-noti" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="step-back-btn nav-pill-btn">
@@ -998,7 +994,7 @@
       <div id="notiAlertsList" class="space-y-2.5 text-xs"></div>
     </section>
 
-    <!-- FULL SCREEN PAGE: ACCOUNT -->
+    <!-- FULL SCREEN PAGE: ACCOUNT (With UID Copy Button) -->
     <section id="view-account" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="step-back-btn nav-pill-btn">
@@ -1058,8 +1054,16 @@
         </div>
 
         <div class="rounded-xl border border-indigo-400/15 bg-[#070b1e] p-3.5">
-          <p id="lblAccountUid" class="text-[11px] font-semibold text-slate-400">UID</p>
-          <p id="accountDetailUid" class="mt-0.5 select-all font-mono text-xs font-bold text-sky-300"></p>
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p id="lblAccountUid" class="text-[11px] font-semibold text-slate-400">UID</p>
+              <p id="accountDetailUid" class="mt-0.5 truncate font-mono text-xs font-bold text-sky-300"></p>
+            </div>
+            <button id="copyUidBtn" type="button" class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-sky-300/40 bg-sky-400/15 px-3 py-1 text-[11px] font-bold text-sky-200">
+              <i data-lucide="copy" class="h-3 w-3"></i>
+              <span id="lblCopyUid">Copy</span>
+            </button>
+          </div>
         </div>
 
         <div class="rounded-2xl border border-amber-300/35 bg-amber-400/10 p-4">
@@ -1204,8 +1208,8 @@
         </button>
 
         <button id="menuItemAdminChatBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
-          <div class="flex items-center gap-3">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-fuchsia-400/20 text-fuchsia-300">
+          <div class="flex min-w-0 flex-1 items-center gap-3">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-fuchsia-400/20 text-fuchsia-300">
               <i data-lucide="message-square" class="h-4 w-4"></i>
             </span>
             <div class="min-w-0 flex-1">
@@ -1257,7 +1261,7 @@
     </div>
   </div>
 
-  <!-- Tap-to-Open Detail Pop-up Modal (for Order, TopUp History, Alerts/Maintenance, Giveaway, Rules) -->
+  <!-- Tap-to-Open Detail Pop-up Modal -->
   <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
     <div id="detailModalCard" class="vivid-card detail-popup-card w-full max-w-sm space-y-3.5 rounded-3xl border border-sky-300/40 p-5">
       <div class="flex items-start justify-between gap-3 border-b border-indigo-400/20 pb-3">
@@ -1430,7 +1434,7 @@
         marqueeDefault: "SafeZone Gaming Store • Wallet ဖြင့် Diamond နှင့် UC များကို ၂၄ နာရီ ချက်ချင်းဝယ်ယူနိုင်ပါပြီ။",
         bannerTitle: "မြန်ဆန်စိတ်ချရသော Diamond & UC",
         bannerSub: "24/7 INSTANT RECHARGE",
-        bannerBadge: "⚡ INSTANT WALLET & DIRECT TOP-UP",
+        bannerBadge: "⚡ INSTANT WALLET TOP-UP",
         cardWalletTitle: "WALLET TOP-UP",
         cardWalletSubSuffix: "ငွေဖြည့်",
         cardOrdersTitle: "TRACK ORDER",
@@ -1455,7 +1459,7 @@
         riskId: "Risk ID",
         selectedPkg: "Selected",
         nonePkg: "None",
-        buyNow: "Buy Now",
+        buyNow: "Wallet ဖြင့် ဝယ်မည်",
         topupTitle: "ငွေဖြည့်မည်",
         topupHistoryBtn: "မှတ်တမ်း",
         transferType: "ငွေလွှဲအမျိုးအစား",
@@ -1517,6 +1521,7 @@
         lblAccountEmail: "Gmail",
         lblAccountPassword: "Password",
         lblAccountUid: "UID",
+        copyBtn: "Copy",
         lblAccountForgot: "Forgot password",
         descAccountForgot: "Password reset link ကို ဤအကောင့်၏ Gmail သို့ ပို့ရန်",
         editBtn: "Edit",
@@ -1563,7 +1568,7 @@
         marqueeDefault: "SafeZone Gaming Store • Instant 24/7 Diamond & UC top-up with Wallet.",
         bannerTitle: "Fast & Trusted Diamond & UC",
         bannerSub: "24/7 INSTANT RECHARGE",
-        bannerBadge: "⚡ INSTANT WALLET & DIRECT TOP-UP",
+        bannerBadge: "⚡ INSTANT WALLET TOP-UP",
         cardWalletTitle: "WALLET TOP-UP",
         cardWalletSubSuffix: "Top-Up",
         cardOrdersTitle: "TRACK ORDER",
@@ -1588,7 +1593,7 @@
         riskId: "Risk ID",
         selectedPkg: "Selected",
         nonePkg: "None",
-        buyNow: "Buy Now",
+        buyNow: "Buy with Wallet",
         topupTitle: "Wallet Top-Up",
         topupHistoryBtn: "History",
         transferType: "Transfer Type",
@@ -1650,6 +1655,7 @@
         lblAccountEmail: "Gmail",
         lblAccountPassword: "Password",
         lblAccountUid: "UID",
+        copyBtn: "Copy",
         lblAccountForgot: "Forgot password",
         descAccountForgot: "Send a password reset link to this account's Gmail",
         editBtn: "Edit",
@@ -1735,7 +1741,6 @@
       chats: [],
       alerts: [],
       readAlertIds: loadReadAlertIds(),
-      pendingReadIds: [],
       notiTab: "new",
       contacts: { ...DEFAULT_CONTACTS },
       giveaway: { enabled: false, title: "", details: "", prize: "", imageUrl: "", history: [] },
@@ -1848,13 +1853,12 @@
       return String(a.id || a.createdAt || `alert-${idx}`);
     }
 
-    function commitPendingReadAlerts() {
-      if (!state.pendingReadIds.length) return;
-      const setIds = new Set(state.readAlertIds);
-      state.pendingReadIds.forEach((id) => setIds.add(id));
-      state.readAlertIds = Array.from(setIds);
-      state.pendingReadIds = [];
-      saveReadAlertIds(state.readAlertIds);
+    function markAlertReadImmediately(aid) {
+      if (!aid) return;
+      if (!state.readAlertIds.includes(aid)) {
+        state.readAlertIds = [...state.readAlertIds, aid];
+        saveReadAlertIds(state.readAlertIds);
+      }
       updateAlertBadge();
       renderNotiPage();
     }
@@ -1869,9 +1873,6 @@
     }
 
     function renderViewDOM(viewId) {
-      if (state.currentView === "view-noti" && viewId !== "view-noti") {
-        commitPendingReadAlerts();
-      }
       closeDetailModal();
       clearSelection();
       if (document.activeElement && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
@@ -2089,6 +2090,7 @@
       $("lblAccountEmail").textContent = t("lblAccountEmail");
       $("lblAccountPassword").textContent = t("lblAccountPassword");
       $("lblAccountUid").textContent = t("lblAccountUid");
+      $("lblCopyUid").textContent = t("copyBtn");
       $("lblAccountForgot").textContent = t("lblAccountForgot");
       $("descAccountForgot").textContent = t("descAccountForgot");
       $("editNameToggleBtn").textContent = t("editBtn");
@@ -2114,8 +2116,8 @@
       $("menuLangDesc").textContent = t("menuLangDesc");
       $("menuItemSupportTitle").textContent = t("menuSupportTitle");
       $("menuItemSupportSub").textContent = t("menuSupportSub");
-      $("menuItemAdminChatTitle").textContent = t("menuItemAdminChatTitle");
-      $("menuItemAdminChatSub").textContent = t("menuItemAdminChatSub");
+      $("menuItemAdminChatTitle").textContent = t("menuAdminChatTitle");
+      $("menuItemAdminChatSub").textContent = t("menuAdminChatSub");
       $("menuItemRulesTitle").textContent = t("menuRulesTitle");
       $("menuItemRulesSub").textContent = t("menuRulesSub");
       $("menuLogoutText").textContent = t("logoutText");
@@ -2133,10 +2135,27 @@
     }
 
     function updateConnectionLight() {
-      const online = navigator.onLine;
-      $("connLightDot").className = online
-        ? "h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"
-        : "h-2.5 w-2.5 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]";
+      const dot = $("connLightDot");
+      if (!dot) return;
+
+      if (!navigator.onLine) {
+        dot.className = "inline-block h-2 w-2 shrink-0 rounded-full bg-rose-500 shadow-[0_0_6px_#f43f5e]";
+        dot.title = "Offline";
+        return;
+      }
+
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const eff = String(conn?.effectiveType || "").toLowerCase();
+      const rtt = Number(conn?.rtt || 0);
+      const isSlow = eff === "slow-2g" || eff === "2g" || eff === "3g" || rtt >= 450;
+
+      if (isSlow) {
+        dot.className = "inline-block h-2 w-2 shrink-0 rounded-full bg-amber-400 shadow-[0_0_6px_#fbbf24]";
+        dot.title = "Slow Connection";
+      } else {
+        dot.className = "inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]";
+        dot.title = "Online";
+      }
     }
 
     function updateAlertBadge() {
@@ -2184,6 +2203,7 @@
       $("topUserName").textContent = displayName;
       $("topWalletAmount").textContent = `${bal.toLocaleString()} Ks +`;
       $("cardWalletBalanceText").textContent = `${bal.toLocaleString()} Ks • ${t("cardWalletSubSuffix")}`;
+      if ($("gameWalletBalHint")) $("gameWalletBalHint").textContent = fmtKs(bal);
 
       $("accountDetailName").textContent = displayName;
       $("accountDetailEmail").textContent = email;
@@ -2319,6 +2339,7 @@
       $("gameServerIdWrap").classList.toggle("hidden", meta.needsZone === false);
       $("gameSelectedPkgName").textContent = t("nonePkg");
       $("gameSelectedPkgFinal").textContent = "0 Ks";
+      renderBalancesAndProfile();
       renderGamePackages();
       navigateTo("view-game");
     }
@@ -2397,17 +2418,16 @@
         return showToast(state.lang === "en" ? "Enter Player ID and Server ID." : "Player ID နဲ့ Server ID ဖြည့်ပါ။", true);
       }
 
-      const method = $("directPayMethod").value;
-      const slipRef = $("directSlipInput").value.trim();
-      if (method !== "WALLET" && !slipRef) {
-        return showToast(state.lang === "en" ? "Enter payment slip / reference." : "ငွေလွှဲ Slip / Ref ထည့်ပါ။", true);
-      }
-
       const pkgPrice = Number(state.selectedPkg.price);
       const bal = Number(state.profile.walletBalance || 0);
 
-      if (method === "WALLET" && bal < pkgPrice) {
-        return showToast(state.lang === "en" ? "Insufficient wallet balance." : "Wallet လက်ကျန်ငွေ မလုံလောက်ပါ။", true);
+      if (bal < pkgPrice) {
+        return showToast(
+          state.lang === "en"
+            ? "Insufficient wallet balance. Top up your wallet first."
+            : "Wallet လက်ကျန်ငွေ မလုံလောက်ပါ။ Wallet ထဲ ငွေအရင်ဖြည့်ပါ။",
+          true
+        );
       }
 
       try {
@@ -2427,9 +2447,8 @@
           isRiskId: $("gameRiskCheckbox").checked,
           price: pkgPrice,
           cost: Number(state.selectedPkg.cost ?? pkgPrice),
-          paymentMethod: method,
-          paidViaWallet: method === "WALLET",
-          slipRef: method === "WALLET" ? "" : slipRef,
+          paymentMethod: "WALLET",
+          paidViaWallet: true,
           status: "Pending",
           createdAt: now,
           updatedAt: now
@@ -2437,26 +2456,21 @@
 
         if (state.demoMode || !db) {
           state.orders.unshift(orderObj);
-          if (method === "WALLET") {
-            state.profile.walletBalance = bal - pkgPrice;
-            renderBalancesAndProfile();
-          }
+          state.profile.walletBalance = bal - pkgPrice;
+          renderBalancesAndProfile();
           renderTrackOrdersPage();
         } else {
           const orderRef = push(ref(db, "orders"));
           orderObj.orderId = orderRef.key;
           await set(orderRef, orderObj);
 
-          if (method === "WALLET") {
-            await update(ref(db, `users/${uid}`), {
-              walletBalance: bal - pkgPrice,
-              updatedAt: now
-            });
-          }
+          await update(ref(db, `users/${uid}`), {
+            walletBalance: bal - pkgPrice,
+            updatedAt: now
+          });
         }
 
-        $("directSlipInput").value = "";
-        showToast(state.lang === "en" ? "Package order submitted." : "Package order တင်ပြီးပါပြီ။");
+        showToast(state.lang === "en" ? "Package order submitted via Wallet." : "Wallet ဖြင့် Package order တင်ပြီးပါပြီ။");
         renderTrackOrdersPage();
         navigateTo("view-orders");
       } catch (err) {
@@ -2894,9 +2908,7 @@
           const aid = card.dataset.alertId;
           const alertObj = filtered.find((item) => item._aid === aid);
           if (!alertObj) return;
-          if (aid && !state.readAlertIds.includes(aid) && !state.pendingReadIds.includes(aid)) {
-            state.pendingReadIds.push(aid);
-          }
+          markAlertReadImmediately(aid);
           const timeHtml = alertObj.createdAt
             ? `<p class="mt-2 text-[11px] text-slate-400">${new Date(alertObj.createdAt).toLocaleString()}</p>`
             : "";
@@ -3169,6 +3181,7 @@
       renderRulesPage();
       renderSupportAndAlerts();
       updateAlertBadge();
+      updateConnectionLight();
     }
 
     function exitToAuthGate() {
@@ -3246,7 +3259,7 @@
         { sender: "admin", text: "ပုံမှန် ၁ မိနစ်မှ ၅ မိနစ်အတွင်း စစ်ဆေးထည့်သွင်းပေးပါတယ်ဗျ။", createdAt: Date.now() - 350000 }
       ];
       state.readAlertIds = [];
-      state.pendingReadIds = [];
+      saveReadAlertIds([]);
       enterStoreShell(true);
       showToast(state.lang === "en" ? "Demo Mode enabled." : "Demo Mode ဝင်ရောက်ပြီးပါပြီ။");
     });
@@ -3366,6 +3379,17 @@
       });
     });
 
+    $("copyUidBtn").addEventListener("click", async () => {
+      const uidText = ($("accountDetailUid")?.textContent || "").trim();
+      if (!uidText) return;
+      try {
+        await navigator.clipboard.writeText(uidText);
+        showToast(state.lang === "en" ? `Copied UID: ${uidText}` : `UID (${uidText}) Copy ကူးပြီးပါပြီ။`);
+      } catch {
+        showToast(`UID: ${uidText}`);
+      }
+    });
+
     document.querySelectorAll("[data-open-qr]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const type = btn.dataset.openQr;
@@ -3397,7 +3421,6 @@
       renderNotiPage();
     });
     $("notiTabReadBtn").addEventListener("click", () => {
-      commitPendingReadAlerts();
       state.notiTab = "read";
       renderNotiPage();
     });
@@ -3566,9 +3589,6 @@
       navigateTo("view-all-games");
     });
 
-    $("directPayMethod").addEventListener("change", (e) => {
-      $("directSlipInput").classList.toggle("hidden", e.target.value === "WALLET");
-    });
     $("directBuyNowBtn").addEventListener("click", handleDirectBuy);
     $("fullTopupForm").addEventListener("submit", handleTopupSubmit);
 
@@ -3659,6 +3679,11 @@
 
     window.addEventListener("online", updateConnectionLight);
     window.addEventListener("offline", updateConnectionLight);
+    const netInfo = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (netInfo && typeof netInfo.addEventListener === "function") {
+      netInfo.addEventListener("change", updateConnectionLight);
+    }
+    setInterval(updateConnectionLight, 5000);
 
     // Init
     lucide.createIcons();
