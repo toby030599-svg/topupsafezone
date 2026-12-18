@@ -74,7 +74,6 @@
       user-select: none !important;
     }
 
-    /* Disable sticky hover borders on touch devices & avoid purple border lock */
     @media (hover: hover) {
       .vivid-card:hover {
         border-color: rgba(125, 211, 252, 0.45);
@@ -85,7 +84,6 @@
       }
     }
 
-    /* Tactile press feedback only while actively pressed */
     button,
     a,
     .tactile-btn {
@@ -352,22 +350,25 @@
       border: 1px solid #cbd5e1 !important;
     }
 
-    /* Hover-to-reveal details without down-arrow chevrons */
-    .hover-reveal-card {
+    @keyframes detailPopIn {
+      from {
+        opacity: 0;
+        transform: scale(0.94) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .detail-popup-card {
+      animation: detailPopIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .tap-info-card {
       cursor: pointer;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
     }
-    .hover-reveal-card:hover,
-    .hover-reveal-card.is-revealed {
-      border-color: rgba(56, 189, 248, 0.65);
-      box-shadow: 0 8px 24px -8px rgba(56, 189, 248, 0.28);
-    }
-    .hover-reveal-detail {
-      display: none;
-    }
-    .hover-reveal-card:hover .hover-reveal-detail,
-    .hover-reveal-card.is-revealed .hover-reveal-detail {
-      display: block;
+    .tap-info-card:active {
+      transform: scale(0.99);
     }
   </style>
 </head>
@@ -800,7 +801,7 @@
       </form>
     </section>
 
-    <!-- FULL SCREEN PAGE: WALLET TOP-UP HISTORY (No down arrow; hover/tap reveals details) -->
+    <!-- FULL SCREEN PAGE: WALLET TOP-UP HISTORY (Tap opens pop-up detail card) -->
     <section id="view-topup-history" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="vivid-card overflow-hidden rounded-3xl">
         <div class="space-y-3 bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 p-4 text-white">
@@ -853,7 +854,7 @@
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: TRACK ORDER (Hover/tap reveals details + horizontal swipeable filter pills) -->
+    <!-- FULL SCREEN PAGE: TRACK ORDER (Tap opens pop-up detail card + horizontal swipeable filter pills) -->
     <section id="view-orders" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="vivid-card overflow-hidden rounded-3xl">
         <div class="flex items-center justify-between gap-2 bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 px-4 py-3.5 text-white">
@@ -908,7 +909,7 @@
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: GIVEAWAY AREA (Hover/tap reveals info, no down arrows) -->
+    <!-- FULL SCREEN PAGE: GIVEAWAY AREA -->
     <section id="view-giveaway" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="step-back-btn nav-pill-btn">
@@ -971,7 +972,7 @@
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: NOTIFICATIONS (Maintenance & Alerts reveal on hover/tap, no down arrow) -->
+    <!-- FULL SCREEN PAGE: NOTIFICATIONS (Tap opens pop-up detail card) -->
     <section id="view-noti" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="step-back-btn nav-pill-btn">
@@ -981,7 +982,7 @@
         <h2 id="notiPageTitle" class="text-base font-extrabold text-white">Inbox & Alerts</h2>
       </div>
 
-      <div id="maintenanceStatusCard" class="hover-reveal-card rounded-2xl border border-amber-300/30 bg-amber-400/10 p-4 text-xs text-amber-200"></div>
+      <div id="maintenanceStatusCard" class="tap-info-card rounded-2xl border border-amber-300/30 bg-amber-400/10 p-4 text-xs text-amber-200"></div>
 
       <div class="grid grid-cols-2 gap-2 rounded-2xl border border-indigo-400/25 bg-[#070b1e] p-1.5">
         <button id="notiTabNewBtn" type="button" class="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 py-2 text-xs font-black text-white shadow">
@@ -1080,7 +1081,7 @@
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: STORE RULES & INFO (Hover/tap reveals info, no down arrows) -->
+    <!-- FULL SCREEN PAGE: STORE RULES & INFO -->
     <section id="view-rules" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="step-back-btn nav-pill-btn">
@@ -1207,12 +1208,12 @@
             <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-fuchsia-400/20 text-fuchsia-300">
               <i data-lucide="message-square" class="h-4 w-4"></i>
             </span>
-            <div>
+            <div class="min-w-0 flex-1">
               <p id="menuItemAdminChatTitle" class="font-bold text-white">Admin Chat</p>
               <p id="menuItemAdminChatSub" class="text-[11px] text-slate-400">Admin နှင့် တိုက်ရိုက် စကားပြောရန်</p>
             </div>
           </div>
-          <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
+          <i data-lucide="chevron-right" class="h-4 w-4 shrink-0 text-slate-400"></i>
         </button>
 
         <button id="menuItemRulesBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
@@ -1242,7 +1243,7 @@
 
   <!-- QR Modal -->
   <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <div class="vivid-card w-full max-w-xs space-y-3 rounded-3xl p-5 text-center">
+    <div class="vivid-card detail-popup-card w-full max-w-xs space-y-3 rounded-3xl p-5 text-center">
       <div class="flex items-center justify-between">
         <p id="qrModalTitle" class="text-sm font-black text-white">QR Code</p>
         <button id="closeQrModalBtn" type="button" class="rounded-full bg-[#070b1e] p-1.5 text-slate-300">
@@ -1253,6 +1254,27 @@
         <img id="qrModalImg" src="" alt="Payment QR" class="hidden h-full w-full object-contain" />
         <p id="qrModalFallback" class="text-xs text-slate-400">Admin မှ QR ပုံထည့်သွင်းထားခြင်း မရှိသေးပါ။<br/>09779877940 (Thet Tun Zaw)</p>
       </div>
+    </div>
+  </div>
+
+  <!-- Tap-to-Open Detail Pop-up Modal (for Order, TopUp History, Alerts/Maintenance, Giveaway, Rules) -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div id="detailModalCard" class="vivid-card detail-popup-card w-full max-w-sm space-y-3.5 rounded-3xl border border-sky-300/40 p-5">
+      <div class="flex items-start justify-between gap-3 border-b border-indigo-400/20 pb-3">
+        <div class="flex min-w-0 items-center gap-2.5">
+          <span id="detailModalIconWrap" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-400/20 text-sky-300">
+            <i id="detailModalIcon" data-lucide="info" class="h-4 w-4"></i>
+          </span>
+          <div class="min-w-0">
+            <p id="detailModalCategory" class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300"></p>
+            <h3 id="detailModalTitle" class="text-sm font-black text-white"></h3>
+          </div>
+        </div>
+        <button id="closeDetailModalBtn" type="button" class="rounded-full bg-[#070b1e] p-1.5 text-slate-300">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <div id="detailModalBody" class="max-h-[65dvh] space-y-2 overflow-y-auto text-xs leading-relaxed text-slate-200"></div>
     </div>
   </div>
 
@@ -1715,7 +1737,6 @@
       readAlertIds: loadReadAlertIds(),
       pendingReadIds: [],
       notiTab: "new",
-      revealedAlertId: null,
       contacts: { ...DEFAULT_CONTACTS },
       giveaway: { enabled: false, title: "", details: "", prize: "", imageUrl: "", history: [] },
       rules: [...DEFAULT_RULES_ITEMS.my],
@@ -1726,6 +1747,38 @@
 
     const $ = (id) => document.getElementById(id);
     const t = (key) => I18N[state.lang][key] ?? I18N.my[key] ?? "";
+
+    function openDetailModal({ category = "", title = "", bodyHtml = "", icon = "info", imgUrl = "" }) {
+      $("detailModalCategory").textContent = category;
+      $("detailModalTitle").textContent = title;
+      $("detailModalIcon").setAttribute("data-lucide", icon);
+
+      const mediaHtml = imgUrl
+        ? `<div class="mb-2.5 overflow-hidden rounded-2xl border border-indigo-400/25 bg-[#070b1e]"><img src="${imgUrl}" alt="${title}" class="max-h-56 w-full object-contain" /></div>`
+        : "";
+
+      $("detailModalBody").innerHTML = `${mediaHtml}${bodyHtml}`;
+      lucide.createIcons();
+
+      const modal = $("detailModal");
+      const card = $("detailModalCard");
+      card.style.animation = "none";
+      void card.offsetWidth;
+      card.style.animation = "detailPopIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeDetailModal() {
+      const modal = $("detailModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    $("closeDetailModalBtn").addEventListener("click", closeDetailModal);
+    $("detailModal").addEventListener("click", (e) => {
+      if (e.target === $("detailModal")) closeDetailModal();
+    });
 
     function playTapFeedback(el) {
       if (!el) return;
@@ -1801,7 +1854,6 @@
       state.pendingReadIds.forEach((id) => setIds.add(id));
       state.readAlertIds = Array.from(setIds);
       state.pendingReadIds = [];
-      state.revealedAlertId = null;
       saveReadAlertIds(state.readAlertIds);
       updateAlertBadge();
       renderNotiPage();
@@ -1820,6 +1872,7 @@
       if (state.currentView === "view-noti" && viewId !== "view-noti") {
         commitPendingReadAlerts();
       }
+      closeDetailModal();
       clearSelection();
       if (document.activeElement && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
         document.activeElement.blur();
@@ -2466,47 +2519,6 @@
       }
     }
 
-    // Hover/tap reveals details without any down-arrow icon
-    function buildHoverRevealCard({ imgUrl, title, detailHtml, icon = "image" }) {
-      return `
-        <div class="vivid-card hover-reveal-card overflow-hidden rounded-2xl p-3">
-          <div class="flex items-center gap-3">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-400/25 bg-[#070b1e]">
-              ${
-                imgUrl
-                  ? `<img src="${imgUrl}" alt="${title}" class="h-full w-full object-cover" />`
-                  : `<i data-lucide="${icon}" class="h-5 w-5 text-sky-300/85"></i>`
-              }
-            </div>
-            <div class="min-w-0 flex-1">
-              <p class="truncate text-xs font-extrabold text-white">${title}</p>
-            </div>
-          </div>
-          <div class="hover-reveal-detail mt-2.5 space-y-1.5 border-t border-indigo-400/20 pt-2.5 text-xs leading-relaxed text-slate-200">
-            ${detailHtml}
-          </div>
-        </div>
-      `;
-    }
-
-    function bindHoverRevealCards(container, onRevealCallback) {
-      if (!container) return;
-      container.querySelectorAll(".hover-reveal-card").forEach((card) => {
-        card.addEventListener("pointerenter", () => {
-          if (onRevealCallback) onRevealCallback(card);
-        });
-        card.addEventListener("click", () => {
-          const isNowRevealed = !card.classList.contains("is-revealed");
-          container.querySelectorAll(".hover-reveal-card.is-revealed").forEach((other) => {
-            if (other !== card) other.classList.remove("is-revealed");
-          });
-          card.classList.toggle("is-revealed", isNowRevealed);
-          if (isNowRevealed && onRevealCallback) onRevealCallback(card);
-        });
-      });
-      lucide.createIcons();
-    }
-
     function classifyTopupStatus(statusStr) {
       const s = String(statusStr || "pending").trim().toLowerCase();
       if (s.includes("approv") || s.includes("done") || s.includes("confirm") || s.includes("အတည်ပြု") || s.includes("ဖြည့်ပြီး")) {
@@ -2563,43 +2575,52 @@
       }
 
       box.innerHTML = list
-        .map((item) => {
+        .map((item, idx) => {
           const bucket = classifyTopupStatus(item.status);
           const isApproved = bucket === "approved";
           const statusLabel = isApproved ? t("statusDoneTopup") : t("statusPendingTopup");
           const amountText = `+${fmtKs(item.amount)}`;
           const shortDate = fmtShortDate(item.createdAt);
-          const imgUrl = item.imageUrl || item.slipUrl || "";
-          const detailHtml =
-            state.lang === "en"
-              ? `Amount: <strong class="text-emerald-300">${amountText}</strong><br/>Status: <span class="font-bold ${isApproved ? "text-emerald-300" : "text-amber-300"}">${item.status || statusLabel}</span><br/>Date: ${new Date(item.createdAt || 0).toLocaleString()}${item.adminNote ? `<br/>Note: ${item.adminNote}` : ""}${imgUrl ? `<div class="mt-2"><img src="${imgUrl}" alt="Slip" class="max-h-44 rounded-xl border border-indigo-400/25 object-contain" /></div>` : ""}`
-              : `ပမာဏ: <strong class="text-emerald-300">${amountText}</strong><br/>အခြေအနေ: <span class="font-bold ${isApproved ? "text-emerald-300" : "text-amber-300"}">${item.status || statusLabel}</span><br/>ရက်စွဲ: ${new Date(item.createdAt || 0).toLocaleString()}${item.adminNote ? `<br/>Admin Note: ${item.adminNote}` : ""}${imgUrl ? `<div class="mt-2"><img src="${imgUrl}" alt="Slip" class="max-h-44 rounded-xl border border-indigo-400/25 object-contain" /></div>` : ""}`;
-
           return `
-            <div class="hover-reveal-card overflow-hidden rounded-2xl border ${isApproved ? "border-emerald-500/35 bg-[#070b1e]/85" : "border-amber-400/35 bg-[#070b1e]/85"} px-3.5 py-3">
-              <div class="flex items-center justify-between gap-3">
-                <div class="flex min-w-0 items-center gap-3">
-                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${isApproved ? "bg-emerald-600/30 text-emerald-400 border border-emerald-500/40" : "bg-amber-500/20 text-amber-300 border border-amber-400/40"}">
-                    <i data-lucide="${isApproved ? "check" : "clock"}" class="h-5 w-5"></i>
-                  </span>
-                  <div class="min-w-0">
-                    <p class="truncate text-sm font-black text-white">${amountText}</p>
-                    <p class="mt-0.5 text-[11px] font-semibold text-slate-400">Ks • ${shortDate}</p>
-                  </div>
-                </div>
-                <span class="shrink-0 rounded-lg border px-2.5 py-1 text-[11px] font-extrabold ${isApproved ? "border-emerald-500/45 bg-emerald-500/15 text-emerald-300" : "border-amber-400/45 bg-amber-500/15 text-amber-300"}">
-                  ${statusLabel}
+            <div data-topup-idx="${idx}" class="topup-pop-item tap-info-card flex items-center justify-between gap-3 rounded-2xl border ${isApproved ? "border-emerald-500/35 bg-[#070b1e]/85" : "border-amber-400/35 bg-[#070b1e]/85"} px-3.5 py-3">
+              <div class="flex min-w-0 items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${isApproved ? "bg-emerald-600/30 text-emerald-400 border border-emerald-500/40" : "bg-amber-500/20 text-amber-300 border border-amber-400/40"}">
+                  <i data-lucide="${isApproved ? "check" : "clock"}" class="h-5 w-5"></i>
                 </span>
+                <div class="min-w-0">
+                  <p class="truncate text-sm font-black text-white">${amountText}</p>
+                  <p class="mt-0.5 text-[11px] font-semibold text-slate-400">Ks • ${shortDate}</p>
+                </div>
               </div>
-              <div class="hover-reveal-detail mt-2.5 border-t border-indigo-400/20 pt-2.5 text-xs leading-relaxed text-slate-200">
-                ${detailHtml}
-              </div>
+              <span class="shrink-0 rounded-lg border px-2.5 py-1 text-[11px] font-extrabold ${isApproved ? "border-emerald-500/45 bg-emerald-500/15 text-emerald-300" : "border-amber-400/45 bg-amber-500/15 text-amber-300"}">
+                ${statusLabel}
+              </span>
             </div>
           `;
         })
         .join("");
 
-      bindHoverRevealCards(box);
+      box.querySelectorAll(".topup-pop-item").forEach((el) => {
+        el.addEventListener("click", () => {
+          const item = list[Number(el.dataset.topupIdx)];
+          if (!item) return;
+          const isApproved = classifyTopupStatus(item.status) === "approved";
+          const statusLabel = isApproved ? t("statusDoneTopup") : t("statusPendingTopup");
+          const bodyHtml =
+            state.lang === "en"
+              ? `<p>Amount: <strong class="text-emerald-300">+${fmtKs(item.amount)}</strong></p><p>Status: <span class="font-bold ${isApproved ? "text-emerald-300" : "text-amber-300"}">${item.status || statusLabel}</span></p><p>Date: ${new Date(item.createdAt || 0).toLocaleString()}</p>${item.txId ? `<p class="font-mono text-[11px] text-slate-400">Ref: ${item.txId}</p>` : ""}${item.adminNote ? `<p class="text-sky-300">Note: ${item.adminNote}</p>` : ""}`
+              : `<p>ပမာဏ: <strong class="text-emerald-300">+${fmtKs(item.amount)}</strong></p><p>အခြေအနေ: <span class="font-bold ${isApproved ? "text-emerald-300" : "text-amber-300"}">${item.status || statusLabel}</span></p><p>ရက်စွဲ: ${new Date(item.createdAt || 0).toLocaleString()}</p>${item.txId ? `<p class="font-mono text-[11px] text-slate-400">Ref: ${item.txId}</p>` : ""}${item.adminNote ? `<p class="text-sky-300">Admin Note: ${item.adminNote}</p>` : ""}`;
+          openDetailModal({
+            category: t("topupHistoryTitle"),
+            title: `+${fmtKs(item.amount)}`,
+            bodyHtml,
+            icon: isApproved ? "check-circle-2" : "clock",
+            imgUrl: item.imageUrl || item.slipUrl || ""
+          });
+        });
+      });
+
+      lucide.createIcons();
     }
 
     function classifyOrderStatus(statusStr) {
@@ -2610,7 +2631,6 @@
       return "pending";
     }
 
-    // Order details reveal when hovered or tapped (no down arrow)
     function renderTrackOrdersPage() {
       const listBox = $("ordersDynamicList");
       if (!listBox) return;
@@ -2665,32 +2685,47 @@
       };
 
       listBox.innerHTML = filtered
-        .map((o) => {
+        .map((o, idx) => {
           const bucket = classifyOrderStatus(o.status);
           const st = statusBadgeMap[bucket] || statusBadgeMap.pending;
-          const timeText = o.createdAt ? new Date(o.createdAt).toLocaleString() : "";
           return `
-            <div class="hover-reveal-card rounded-2xl border border-indigo-400/25 bg-[#070b1e]/85 p-3.5">
-              <div class="flex items-center justify-between gap-2">
-                <p class="truncate text-xs font-black text-white">${o.game || ""} • ${o.packageName || ""}</p>
-                <span class="shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold ${st.cls}">
-                  ${st.label}
-                </span>
-              </div>
-              <div class="hover-reveal-detail mt-2 border-t border-indigo-400/20 pt-2 text-[11px] text-slate-300">
-                <p>ID: <span class="font-mono font-bold text-sky-300">${o.playerId || ""}</span>${o.serverId ? ` (${o.serverId})` : ""}</p>
-                <p class="mt-0.5 font-bold text-amber-300">${fmtKs(o.price)}</p>
-                ${o.orderId ? `<p class="mt-0.5 font-mono text-[10px] text-slate-400">Order: ${o.orderId}</p>` : ""}
-                ${o.server ? `<p class="mt-0.5 text-[10px] text-slate-400">Server: ${o.server}</p>` : ""}
-                ${timeText ? `<p class="mt-0.5 text-[10px] text-slate-400">${timeText}</p>` : ""}
-                ${o.reason ? `<p class="mt-1 text-[11px] text-rose-300">Note: ${o.reason}</p>` : ""}
-              </div>
+            <div data-order-idx="${idx}" class="order-pop-item tap-info-card flex items-center justify-between gap-2 rounded-2xl border border-indigo-400/25 bg-[#070b1e]/85 p-3.5">
+              <p class="truncate text-xs font-black text-white">${o.game || ""} • ${o.packageName || ""}</p>
+              <span class="shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold ${st.cls}">
+                ${st.label}
+              </span>
             </div>
           `;
         })
         .join("");
 
-      bindHoverRevealCards(listBox);
+      listBox.querySelectorAll(".order-pop-item").forEach((el) => {
+        el.addEventListener("click", () => {
+          const o = filtered[Number(el.dataset.orderIdx)];
+          if (!o) return;
+          const bucket = classifyOrderStatus(o.status);
+          const st = statusBadgeMap[bucket] || statusBadgeMap.pending;
+          const timeText = o.createdAt ? new Date(o.createdAt).toLocaleString() : "";
+          const bodyHtml = `
+            <p>Game: <strong class="text-white">${o.game || "-"}</strong> • <strong class="text-sky-300">${o.packageName || "-"}</strong></p>
+            <p>Player ID: <span class="font-mono font-bold text-sky-300">${o.playerId || ""}</span>${o.serverId ? ` (${o.serverId})` : ""}</p>
+            <p>Price: <strong class="text-amber-300">${fmtKs(o.price)}</strong></p>
+            <p>Status: <span class="font-bold text-white">${st.label}</span></p>
+            ${o.orderId ? `<p class="font-mono text-[11px] text-slate-400">Order ID: ${o.orderId}</p>` : ""}
+            ${o.server ? `<p class="text-[11px] text-slate-400">Server: ${o.server}</p>` : ""}
+            ${timeText ? `<p class="text-[11px] text-slate-400">${timeText}</p>` : ""}
+            ${o.reason ? `<p class="text-rose-300">Note: ${o.reason}</p>` : ""}
+          `;
+          openDetailModal({
+            category: t("ordersTitle"),
+            title: `${o.game || ""} • ${o.packageName || ""}`,
+            bodyHtml,
+            icon: "package-check"
+          });
+        });
+      });
+
+      lucide.createIcons();
     }
 
     function renderGiveawayPage() {
@@ -2698,23 +2733,42 @@
       const histBox = $("giveawayHistoryBox");
       if (!box || !histBox) return;
 
-      if (!state.giveaway || !state.giveaway.enabled) {
-        box.innerHTML = buildHoverRevealCard({
-          imgUrl: state.giveaway?.imageUrl || "",
-          title: t("giveawayEmptyTitle"),
-          detailHtml: `<p>${t("giveawayEmptyDesc")}</p>`,
-          icon: "gift"
+      const activeItem = !state.giveaway || !state.giveaway.enabled
+        ? {
+            title: t("giveawayEmptyTitle"),
+            bodyHtml: `<p>${t("giveawayEmptyDesc")}</p>`,
+            imgUrl: state.giveaway?.imageUrl || "",
+            icon: "gift"
+          }
+        : {
+            title: state.giveaway.title || "Giveaway Event",
+            bodyHtml: `${state.giveaway.prize ? `<p class="font-bold text-emerald-300">Prize: ${state.giveaway.prize}</p>` : ""}<p>${state.giveaway.details || state.giveaway.description || ""}</p>`,
+            imgUrl: state.giveaway.imageUrl || "",
+            icon: "gift"
+          };
+
+      box.innerHTML = `
+        <div id="activeGiveawayCard" class="vivid-card tap-info-card flex items-center gap-3 rounded-2xl p-3.5">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-amber-300/30 bg-[#070b1e]">
+            ${
+              activeItem.imgUrl
+                ? `<img src="${activeItem.imgUrl}" alt="${activeItem.title}" class="h-full w-full object-cover" />`
+                : `<i data-lucide="gift" class="h-5 w-5 text-amber-300"></i>`
+            }
+          </div>
+          <p class="min-w-0 flex-1 truncate text-xs font-extrabold text-white">${activeItem.title}</p>
+        </div>
+      `;
+
+      $("activeGiveawayCard").addEventListener("click", () => {
+        openDetailModal({
+          category: t("giveawayTitle"),
+          title: activeItem.title,
+          bodyHtml: activeItem.bodyHtml,
+          icon: activeItem.icon,
+          imgUrl: activeItem.imgUrl
         });
-      } else {
-        const detailHtml = `${state.giveaway.prize ? `<p class="font-bold text-emerald-300">Prize: ${state.giveaway.prize}</p>` : ""}<p>${state.giveaway.details || state.giveaway.description || ""}</p>`;
-        box.innerHTML = buildHoverRevealCard({
-          imgUrl: state.giveaway.imageUrl || "",
-          title: state.giveaway.title || "Giveaway Event",
-          detailHtml,
-          icon: "gift"
-        });
-      }
-      bindHoverRevealCards(box);
+      });
 
       const pastList = Array.isArray(state.giveaway?.history) ? state.giveaway.history : [];
       if (!pastList.length) {
@@ -2723,18 +2777,39 @@
         histBox.innerHTML =
           `<h3 class="px-1 font-bold text-sky-300">${t("pastGiveaways")}</h3>` +
           pastList
-            .map((g) => {
-              const detailHtml = `${g.winner ? `<p class="text-amber-300 font-bold">Winner: ${g.winner}</p>` : ""}${g.prize ? `<p class="text-emerald-300">Prize: ${g.prize}</p>` : ""}${g.description ? `<p>${g.description}</p>` : ""}`;
-              return buildHoverRevealCard({
-                imgUrl: g.imageUrl || "",
-                title: g.title || "Giveaway",
-                detailHtml,
-                icon: "trophy"
-              });
-            })
+            .map(
+              (g, idx) => `
+              <div data-gw-idx="${idx}" class="gw-hist-card vivid-card tap-info-card flex items-center gap-3 rounded-2xl p-3">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-400/25 bg-[#070b1e]">
+                  ${
+                    g.imageUrl
+                      ? `<img src="${g.imageUrl}" alt="${g.title || "Giveaway"}" class="h-full w-full object-cover" />`
+                      : `<i data-lucide="trophy" class="h-5 w-5 text-amber-300"></i>`
+                  }
+                </div>
+                <p class="min-w-0 flex-1 truncate text-xs font-extrabold text-white">${g.title || "Giveaway"}</p>
+              </div>
+            `
+            )
             .join("");
-        bindHoverRevealCards(histBox);
+
+        histBox.querySelectorAll(".gw-hist-card").forEach((el) => {
+          el.addEventListener("click", () => {
+            const g = pastList[Number(el.dataset.gwIdx)];
+            if (!g) return;
+            const bodyHtml = `${g.winner ? `<p class="font-bold text-amber-300">Winner: ${g.winner}</p>` : ""}${g.prize ? `<p class="text-emerald-300">Prize: ${g.prize}</p>` : ""}${g.description ? `<p>${g.description}</p>` : ""}`;
+            openDetailModal({
+              category: t("pastGiveaways"),
+              title: g.title || "Giveaway",
+              bodyHtml,
+              icon: "trophy",
+              imgUrl: g.imageUrl || ""
+            });
+          });
+        });
       }
+
+      lucide.createIcons();
     }
 
     function renderRulesPage() {
@@ -2743,16 +2818,37 @@
       const fallbackByLang = DEFAULT_RULES_ITEMS[state.lang] || DEFAULT_RULES_ITEMS.my;
       const list = Array.isArray(state.rules) && state.rules.length ? state.rules : fallbackByLang;
       box.innerHTML = list
-        .map((r) =>
-          buildHoverRevealCard({
-            imgUrl: r.imageUrl || "",
-            title: r.title || "Rule",
-            detailHtml: `<p>${r.description || r.body || ""}</p>`,
-            icon: "file-text"
-          })
+        .map(
+          (r, idx) => `
+          <div data-rule-idx="${idx}" class="rule-pop-card vivid-card tap-info-card flex items-center gap-3 rounded-2xl p-3.5">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-400/25 bg-[#070b1e]">
+              ${
+                r.imageUrl
+                  ? `<img src="${r.imageUrl}" alt="${r.title || "Rule"}" class="h-full w-full object-cover" />`
+                  : `<i data-lucide="file-text" class="h-5 w-5 text-sky-300"></i>`
+              }
+            </div>
+            <p class="min-w-0 flex-1 truncate text-xs font-extrabold text-white">${r.title || "Rule"}</p>
+          </div>
+        `
         )
         .join("");
-      bindHoverRevealCards(box);
+
+      box.querySelectorAll(".rule-pop-card").forEach((el) => {
+        el.addEventListener("click", () => {
+          const r = list[Number(el.dataset.ruleIdx)];
+          if (!r) return;
+          openDetailModal({
+            category: t("rulesTitle"),
+            title: r.title || "Rule",
+            bodyHtml: `<p>${r.description || r.body || ""}</p>`,
+            icon: "file-text",
+            imgUrl: r.imageUrl || ""
+          });
+        });
+      });
+
+      lucide.createIcons();
     }
 
     function renderNotiPage() {
@@ -2783,30 +2879,37 @@
       }
 
       listEl.innerHTML = filtered
-        .map((a) => {
-          const revealed = state.revealedAlertId === a._aid;
-          return `
-            <div data-alert-id="${a._aid}" class="vivid-card hover-reveal-card overflow-hidden rounded-2xl p-3.5 ${revealed ? "is-revealed" : ""} ${isNewTab ? "border-sky-400/45" : "border-indigo-400/20 opacity-90"}">
-              <div class="flex items-center gap-2.5">
-                <span class="h-2.5 w-2.5 shrink-0 rounded-full ${isNewTab ? "bg-rose-500 shadow-[0_0_8px_#f43f5e]" : "bg-slate-500"}"></span>
-                <p class="truncate text-xs font-extrabold text-white">${a.title || "Service Alert"}</p>
-              </div>
-              <div class="hover-reveal-detail mt-2.5 border-t border-indigo-400/20 pt-2.5 text-xs leading-relaxed text-slate-200">
-                <p>${a.body || a.description || ""}</p>
-                ${a.createdAt ? `<p class="mt-2 text-[10px] text-slate-400">${new Date(a.createdAt).toLocaleString()}</p>` : ""}
-              </div>
-            </div>
-          `;
-        })
+        .map(
+          (a) => `
+          <div data-alert-id="${a._aid}" class="alert-pop-card vivid-card tap-info-card flex items-center gap-2.5 rounded-2xl p-3.5 ${isNewTab ? "border-sky-400/45" : "border-indigo-400/20 opacity-90"}">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full ${isNewTab ? "bg-rose-500 shadow-[0_0_8px_#f43f5e]" : "bg-slate-500"}"></span>
+            <p class="min-w-0 flex-1 truncate text-xs font-extrabold text-white">${a.title || "Service Alert"}</p>
+          </div>
+        `
+        )
         .join("");
 
-      bindHoverRevealCards(listEl, (card) => {
-        const aid = card.dataset.alertId;
-        state.revealedAlertId = aid;
-        if (aid && !state.readAlertIds.includes(aid) && !state.pendingReadIds.includes(aid)) {
-          state.pendingReadIds.push(aid);
-        }
+      listEl.querySelectorAll(".alert-pop-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const aid = card.dataset.alertId;
+          const alertObj = filtered.find((item) => item._aid === aid);
+          if (!alertObj) return;
+          if (aid && !state.readAlertIds.includes(aid) && !state.pendingReadIds.includes(aid)) {
+            state.pendingReadIds.push(aid);
+          }
+          const timeHtml = alertObj.createdAt
+            ? `<p class="mt-2 text-[11px] text-slate-400">${new Date(alertObj.createdAt).toLocaleString()}</p>`
+            : "";
+          openDetailModal({
+            category: t("notiTitle"),
+            title: alertObj.title || "Service Alert",
+            bodyHtml: `<p>${alertObj.body || alertObj.description || ""}</p>${timeHtml}`,
+            icon: "bell"
+          });
+        });
       });
+
+      lucide.createIcons();
     }
 
     function renderSupportAndAlerts() {
@@ -2834,10 +2937,22 @@
         .join("");
 
       const maint = state.maintenance || {};
-      $("maintenanceStatusCard").innerHTML = maint.active
-        ? `<p class="font-black">⚠️ Server Maintenance Active</p><p class="hover-reveal-detail mt-1.5 border-t border-amber-300/20 pt-1.5">${maint.message || "Server maintenance in progress."}</p>`
-        : `<p class="font-black text-emerald-300">${t("serviceOkTitle")}</p><p class="hover-reveal-detail mt-1.5 border-t border-amber-300/20 pt-1.5 text-slate-200/90">${maint.message || t("serviceOkDesc")}</p>`;
-      bindHoverRevealCards($("maintenanceStatusCard").parentElement);
+      const maintCard = $("maintenanceStatusCard");
+      const maintTitle = maint.active ? "⚠️ Server Maintenance Active" : t("serviceOkTitle");
+      const maintMsg = maint.message || (maint.active ? "Server maintenance in progress." : t("serviceOkDesc"));
+
+      maintCard.innerHTML = maint.active
+        ? `<p class="font-black">${maintTitle}</p>`
+        : `<p class="font-black text-emerald-300">${maintTitle}</p>`;
+
+      maintCard.onclick = () => {
+        openDetailModal({
+          category: t("notiTitle"),
+          title: maintTitle,
+          bodyHtml: `<p>${maintMsg}</p>`,
+          icon: maint.active ? "alert-triangle" : "check-circle-2"
+        });
+      };
 
       renderNotiPage();
       renderSupportChatBox();
@@ -3279,13 +3394,11 @@
 
     $("notiTabNewBtn").addEventListener("click", () => {
       state.notiTab = "new";
-      state.revealedAlertId = null;
       renderNotiPage();
     });
     $("notiTabReadBtn").addEventListener("click", () => {
       commitPendingReadAlerts();
       state.notiTab = "read";
-      state.revealedAlertId = null;
       renderNotiPage();
     });
 
@@ -3415,7 +3528,6 @@
 
     $("openNotiPageBtn").addEventListener("click", () => {
       state.notiTab = "new";
-      state.revealedAlertId = null;
       renderNotiPage();
       navigateTo("view-noti");
     });
