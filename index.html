@@ -21,528 +21,84 @@
       --header-bg: rgba(250, 249, 255, 0.96); --marquee-bg: #e7e4fb;
       --accent-primary: #4f46e5; --accent-bright: #6366f1; --accent-soft: #4338ca; --accent-ink: #ffffff;
     }
-    html { scroll-behavior: smooth; overflow-x: hidden; overflow-y: auto; -webkit-tap-highlight-color: transparent !important; }
-    body {
-      background: radial-gradient(circle at 50% 0%, var(--bg-top) 0%, var(--bg-deep) 68%);
-      color: var(--text-main);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100dvh; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-    html, body, main, section, header, footer, div, button, a, p, span, h1, h2, h3 {
-      -webkit-tap-highlight-color: transparent !important; -webkit-touch-callout: none !important;
-      -webkit-user-select: none !important; user-select: none !important;
-    }
-    @media (hover: hover) {
-      .vivid-card:hover { border-color: var(--accent-bright); }
-      .nav-pill-btn:hover { border-color: var(--accent-bright); background: var(--surface-dark); }
-    }
-    button, a, .tactile-btn { transition: transform 0.1s ease, filter 0.12s ease; cursor: pointer; }
-    button.is-tapped, .tactile-btn.is-tapped { transform: scale(0.96); filter: brightness(1.08); }
-    .order-filter-scroll { display: flex; align-items: center; gap: 0.5rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-    .order-filter-scroll::-webkit-scrollbar { display: none; }
-    *:focus, *:focus-visible { outline: none !important; }
+    body { background: radial-gradient(circle at 50% 0%, var(--bg-top) 0%, var(--bg-deep) 68%); color: var(--text-main); font-family: system-ui, -apple-system, sans-serif; min-height: 100dvh; }
     .vivid-card { background: linear-gradient(155deg, var(--bg-card-top), var(--bg-card-bot)); border: 1px solid var(--border-card); }
-    .banner-vivid { background: linear-gradient(135deg, #281b5c 0%, #161030 58%, #341f6e 100%); border: 1px solid rgba(129, 140, 248, 0.35); }
-    html.light-theme .banner-vivid { background: linear-gradient(135deg, #e5e1ff 0%, #f5f3ff 58%, #dcd6ff 100%); }
-    html.light-theme .text-white { color: #17122b !important; }
-    html.light-theme .text-slate-200, html.light-theme .text-slate-300 { color: #362e59 !important; }
-    html.light-theme .text-slate-400 { color: #635a8a !important; }
-    input, select, textarea { background-color: var(--surface-dark) !important; color: var(--text-main) !important; -webkit-user-select: text !important; user-select: text !important; }
-    .vivid-title { color: #a5b4fc; }
-    html.light-theme .vivid-title { color: #4338ca; }
     .vivid-btn { background: linear-gradient(135deg, #6366f1, #4f46e5); color: #ffffff !important; }
-    .nav-pill-btn { display: inline-flex; align-items: center; gap: 0.375rem; border-radius: 9999px; border: 1px solid var(--border-card); background: var(--bg-card-top); padding: 0.375rem 0.75rem; font-size: 0.75rem; font-weight: 700; color: var(--text-main); }
-    .theme-switch-track { position: relative; width: 58px; height: 30px; border-radius: 9999px; background: #1f1742; border: 1px solid rgba(129, 140, 248, 0.35); cursor: pointer; }
-    .theme-switch-track.is-light { background: #c7d2fe; border-color: #4f46e5; }
-    .theme-switch-thumb { position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 9999px; background: #f5f3ff; color: #161030; display: flex; align-items: center; justify-content: center; transition: transform 0.25s ease; }
-    .theme-switch-track.is-light .theme-switch-thumb { transform: translateX(28px); background: #4338ca; color: #ffffff; }
-    .logo-shield { clip-path: polygon(50% 0%, 93% 22%, 93% 76%, 50% 100%, 7% 76%, 7% 22%); background: #6366f1; padding: 2px; }
-    .logo-shield-inner { clip-path: polygon(50% 0%, 93% 22%, 93% 76%, 50% 100%, 7% 76%, 7% 22%); background: #110d24; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .marquee-track { display: flex; width: max-content; animation: fastSmoothMarquee 22s linear infinite; }
-    @keyframes fastSmoothMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    #view-chat:not(.hidden) { display: flex; flex-direction: column; height: 100dvh; max-height: 100dvh; padding-bottom: 0.75rem; overflow: hidden; }
-    .slip-upload-zone { border: 2px dashed rgba(99, 102, 241, 0.5); background: var(--surface-dark); }
-    .filter-pill-active { background: #4f46e5 !important; color: #ffffff !important; border-color: #818cf8 !important; }
-    .filter-pill-idle { background: var(--surface-dark); color: var(--text-main); border: 1px solid var(--border-card); }
-    .step-pkg-card.is-picked { border-color: #a5b4fc !important; background: rgba(99, 102, 241, 0.2) !important; }
-    .pkg-oos { opacity: 0.55; cursor: not-allowed !important; }
+    input, select, textarea { background-color: var(--surface-dark) !important; color: var(--text-main) !important; }
   </style>
 </head>
 <body class="flex min-h-dvh flex-col">
-
-  <!-- AUTH GATE -->
   <section id="authGateScreen" class="flex min-h-dvh items-center justify-center px-4 py-8">
-    <div class="vivid-card w-full max-w-md rounded-3xl p-6 shadow-2xl">
-      <div class="mb-4 flex items-center justify-between gap-2">
-        <button id="authLangToggleBtn" type="button" class="tactile-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#070b1e] px-3 py-1.5 text-xs font-bold text-indigo-200">
-          <i data-lucide="languages" class="h-3.5 w-3.5"></i><span id="authLangLabel">EN</span>
-        </button>
-        <div class="flex items-center gap-2">
-          <span id="authThemeLabel" class="text-[11px] font-bold text-slate-300">Dark</span>
-          <button id="authThemeSwitch" type="button" role="switch" aria-checked="false" class="theme-switch-track">
-            <span class="theme-switch-thumb"><i id="authThemeIcon" data-lucide="moon" class="h-3.5 w-3.5"></i></span>
-          </button>
-        </div>
+    <div class="vivid-card w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-4">
+      <div class="text-center">
+        <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-indigo-300">GAMING TOP-UP PORTAL</p>
+        <h1 class="mt-1 text-lg font-black text-white">SafeZone Gaming Store Top-up</h1>
       </div>
-
-      <div class="mb-5 flex flex-col items-center text-center">
-        <div class="logo-shield h-24 w-24">
-          <div class="logo-shield-inner">
-            <img id="authLogoImg" src="" alt="SafeZone Logo" class="hidden h-full w-full object-contain p-1.5" />
-            <span id="authLogoFallback" class="vivid-title text-3xl font-black">SZ</span>
-          </div>
-        </div>
-        <div class="mt-3.5 w-full rounded-2xl border border-indigo-400/25 bg-[#070b1e] px-3 py-2.5">
-          <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-indigo-300">GAMING TOP-UP PORTAL</p>
-          <h1 class="vivid-title mt-0.5 text-base font-black sm:text-lg">SafeZone Gaming Store Top-up</h1>
-        </div>
-        <p id="authSubtitle" class="mt-2 text-xs text-slate-300/80">အကောင့် ဝင်/ဖွင့်ပြီးမှ Store ထဲသို့ ဝင်ရောက်ပါမည်</p>
-      </div>
-
-      <div class="mb-4 grid grid-cols-2 gap-2 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-1">
-        <button id="modeLoginBtn" type="button" class="vivid-btn rounded-xl py-2 text-xs font-extrabold">Login</button>
-        <button id="modeCreateBtn" type="button" class="rounded-xl py-2 text-xs font-semibold text-slate-300">Create Account</button>
-      </div>
-
       <form id="gateAuthForm" class="space-y-3">
-        <div id="gateNameWrap" class="hidden">
-          <label id="lblDisplayName" class="mb-1 block text-xs font-medium text-slate-300">Name</label>
-          <input id="gateNameInput" type="text" placeholder="Your Gamer Name" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm" />
-        </div>
-        <div>
-          <label id="lblEmail" class="mb-1 block text-xs font-medium text-slate-300">Gmail</label>
-          <input id="gateEmailInput" type="email" required placeholder="name@gmail.com" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm" />
-        </div>
-        <div>
-          <label id="lblPassword" class="mb-1 block text-xs font-medium text-slate-300">Password</label>
-          <input id="gatePasswordInput" type="password" required minlength="6" placeholder="••••••••" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm" />
-        </div>
-        <button id="gateAuthSubmitBtn" type="submit" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black">Login & Enter Store</button>
+        <input id="gateEmailInput" type="email" required placeholder="name@gmail.com" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm" />
+        <input id="gatePasswordInput" type="password" required minlength="6" placeholder="••••••••" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm" />
+        <button type="submit" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black">Login & Enter Store</button>
       </form>
-
-      <button id="gateResetBtn" type="button" class="mt-3 w-full text-center text-xs font-semibold text-indigo-300">Forgot password</button>
-      <div class="mt-4 border-t border-indigo-400/20 pt-3.5">
-        <button id="enterDemoModeBtn" type="button" class="w-full rounded-xl border border-indigo-300/35 bg-indigo-400/15 py-2 text-xs font-extrabold text-indigo-200">⚡ Enter Demo Mode</button>
-      </div>
+      <button id="enterDemoModeBtn" type="button" class="w-full rounded-xl border border-indigo-300/35 bg-indigo-400/15 py-2 text-xs font-extrabold text-indigo-200">⚡ Enter Demo Mode</button>
     </div>
   </section>
 
-  <!-- MAIN APP SHELL -->
   <div id="mainAppShell" class="hidden flex-1 flex-col">
-    <div id="homeChromeWrap">
-      <header class="sticky top-0 z-30 border-b border-indigo-400/20 backdrop-blur-md" style="background: var(--header-bg);">
-        <div class="mx-auto flex max-w-md items-center justify-between gap-2 px-3 py-2.5 sm:max-w-3xl">
-          <div class="flex min-w-0 items-center gap-2.5">
-            <div class="logo-shield h-10 w-10 shrink-0">
-              <div class="logo-shield-inner">
-                <img id="topLogoImg" src="" alt="Logo" class="hidden h-full w-full object-contain p-0.5" />
-                <span id="topLogoFallback" class="vivid-title text-xs font-black">SZ</span>
-              </div>
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span id="connLightDot" class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
-                <span id="demoPill" class="hidden rounded border border-indigo-300/40 bg-indigo-400/15 px-1 text-[8px] font-bold text-indigo-200">DEMO</span>
-              </div>
-              <p id="topUserName" class="vivid-title truncate text-sm font-black">Gamer</p>
-            </div>
-          </div>
-          <div class="flex shrink-0 items-center gap-1.5">
-            <div class="pointer-events-none flex items-center rounded-full border border-indigo-300/35 bg-[#111b44] px-2.5 py-1 text-xs font-extrabold text-indigo-200">
-              <span id="topWalletAmount">0 Ks +</span>
-            </div>
-            <button id="homeLangToggleBtn" type="button" class="flex h-8 items-center rounded-full border border-indigo-400/30 bg-[#111b44] px-2 text-[10px] font-extrabold text-indigo-200">
-              <span id="homeLangLabel">EN</span>
-            </button>
-            <button id="openNotiPageBtn" type="button" class="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#111b44] text-indigo-300">
-              <i data-lucide="bell" class="h-4 w-4"></i>
-              <span id="notiBadgeCount" class="hidden absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-black text-white">0</span>
-            </button>
-            <button id="openMenuPageBtn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#111b44] text-indigo-200">
-              <i data-lucide="menu" class="h-4 w-4"></i>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <div id="marqueeBar" class="flex w-full items-center gap-2 overflow-hidden border-b border-indigo-400/15 px-3 py-1.5 text-[11px] text-indigo-100" style="background: var(--marquee-bg);">
-        <span class="shrink-0 text-indigo-300"><i data-lucide="megaphone" class="h-3.5 w-3.5"></i></span>
-        <div class="min-w-0 flex-1 overflow-hidden">
-          <div class="marquee-track">
-            <span class="marquee-item mx-6 whitespace-nowrap">SafeZone Gaming Store • Wallet ဖြင့် Diamond နှင့် UC များကို ၂၄ နာရီ ချက်ချင်းဝယ်ယူနိုင်ပါပြီ။</span>
-            <span class="marquee-item mx-6 whitespace-nowrap">SafeZone Gaming Store • Wallet ဖြင့် Diamond နှင့် UC များကို ၂၄ နာရီ ချက်ချင်းဝယ်ယူနိုင်ပါပြီ။</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- HOME -->
-    <main id="view-home" class="mx-auto w-full max-w-md flex-1 space-y-4 px-3.5 pt-4 pb-8 sm:max-w-3xl">
-      <div id="maintBannerAlert" class="hidden rounded-2xl border border-rose-500/50 bg-rose-950/80 px-4 py-2.5 text-xs font-bold text-rose-200"></div>
-
-      <section id="wideBannerBox" class="banner-vivid relative overflow-hidden rounded-3xl">
-        <img id="bannerBgImg" src="" alt="Banner" class="hidden h-44 w-full object-cover sm:h-56" />
-        <div id="bannerDefaultContent" class="flex min-h-[156px] flex-col justify-between p-4 sm:min-h-[195px] sm:p-6">
-          <div>
-            <h2 id="bannerTitleText" class="text-lg font-black text-white sm:text-2xl">မြန်ဆန်စိတ်ချရသော Diamond & UC</h2>
-            <p id="bannerSubText" class="mt-1 text-xs font-semibold text-indigo-200/90">24/7 INSTANT RECHARGE</p>
-          </div>
-          <div id="bannerBonusBadge" class="mt-3 w-fit rounded-full border border-indigo-300/35 bg-black/30 px-3 py-1 text-[10px] font-bold text-indigo-200">⚡ INSTANT WALLET TOP-UP</div>
-        </div>
-      </section>
-
-      <section class="grid grid-cols-2 gap-2.5">
-        <button id="cardWalletBtn" type="button" class="vivid-card flex items-center justify-between gap-1.5 rounded-2xl p-2.5 text-left">
-          <div class="flex min-w-0 flex-1 items-center gap-2">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300"><i data-lucide="wallet" class="h-4 w-4"></i></span>
-            <div class="min-w-0 flex-1">
-              <p id="cardWalletTitle" class="text-[10px] font-extrabold text-white">WALLET TOP-UP</p>
-              <p id="cardWalletBalanceText" class="mt-0.5 text-[10px] text-indigo-200/90">0 Ks • ငွေဖြည့်</p>
-            </div>
-          </div>
-          <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-indigo-300/70"></i>
-        </button>
-        <button id="cardOrdersBtn" type="button" class="vivid-card flex items-center justify-between gap-1.5 rounded-2xl p-2.5 text-left">
-          <div class="flex min-w-0 flex-1 items-center gap-2">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300"><i data-lucide="package-check" class="h-4 w-4"></i></span>
-            <div class="min-w-0 flex-1">
-              <p id="cardOrdersTitle" class="text-[10px] font-extrabold text-white">TRACK ORDER</p>
-              <p id="cardOrdersSubText" class="mt-0.5 text-[10px] text-indigo-200/90">အော်ဒါ စစ်ဆေး</p>
-            </div>
-          </div>
-          <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-indigo-300/70"></i>
-        </button>
-        <button id="cardGiveawayBtn" type="button" class="vivid-card flex items-center justify-between gap-1.5 rounded-2xl p-2.5 text-left">
-          <div class="flex min-w-0 flex-1 items-center gap-2">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300"><i data-lucide="gift" class="h-4 w-4"></i></span>
-            <div class="min-w-0 flex-1">
-              <p id="cardGiveawayTitle" class="text-[10px] font-extrabold text-white">GIVEAWAY AREA</p>
-              <p id="cardGiveawaySub" class="mt-0.5 text-[10px] text-indigo-200/90">ကံစမ်းရန် • View</p>
-            </div>
-          </div>
-          <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-indigo-300/70"></i>
-        </button>
-        <button id="cardSupportBtn" type="button" class="vivid-card flex items-center justify-between gap-1.5 rounded-2xl p-2.5 text-left">
-          <div class="flex min-w-0 flex-1 items-center gap-2">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300"><i data-lucide="headphones" class="h-4 w-4"></i></span>
-            <div class="min-w-0 flex-1">
-              <p id="cardSupportTitle" class="text-[10px] font-extrabold text-white">SUPPORT</p>
-              <p id="cardSupportSub" class="mt-0.5 text-[10px] text-indigo-200/90">ဆက်သွယ်ရန် • 24/7</p>
-            </div>
-          </div>
-          <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-indigo-300/70"></i>
-        </button>
-      </section>
-
-      <section class="space-y-3 pt-1">
-        <div class="flex items-center justify-between">
-          <h2 id="homeGamesHeading" class="text-sm font-black text-white sm:text-base">TOP UP GAMES</h2>
-          <button id="viewAllGamesBtn" type="button" class="inline-flex items-center gap-1 rounded-xl border border-indigo-300/35 bg-[#111b44] px-3 py-1 text-[11px] font-bold text-indigo-200">
-            <span id="viewAllBtnText">View All</span><i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
-          </button>
-        </div>
-        <div id="homeTopGamesGrid" class="grid grid-cols-3 gap-2.5"></div>
-      </section>
-    </main>
-
-    <!-- ALL GAMES -->
-    <section id="view-all-games" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
-      <div class="flex items-center justify-between">
-        <button type="button" class="step-back-btn nav-pill-btn"><i data-lucide="x" class="h-3.5 w-3.5"></i><span class="lbl-back">Home</span></button>
-        <h2 id="allGamesPageTitle" class="text-base font-extrabold text-white">Select Game</h2>
-      </div>
-      <div class="vivid-card rounded-2xl p-3">
-        <div class="relative flex items-center">
-          <i data-lucide="search" class="pointer-events-none absolute left-3 h-4 w-4 text-indigo-300"></i>
-          <input id="gameSearchInput" type="text" placeholder="Game name ရှာရန်..." class="w-full rounded-xl border border-indigo-400/30 py-2 pl-9 pr-8 text-xs" />
-          <button id="clearGameSearchBtn" type="button" class="hidden absolute right-2.5 text-slate-400"><i data-lucide="x" class="h-4 w-4"></i></button>
-        </div>
-      </div>
-      <div id="allGamesCatalogGrid" class="grid grid-cols-3 gap-2.5"></div>
-    </section>
-
-    <!-- STEP 1: SERVERS -->
-    <section id="view-game-servers" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
-      <div class="flex items-center justify-between">
-        <button type="button" class="step-back-btn nav-pill-btn"><i data-lucide="arrow-left" class="h-3.5 w-3.5"></i><span class="lbl-back">Back</span></button>
-        <h2 id="stepServerPageTitle" class="text-base font-extrabold text-white">Game</h2>
-      </div>
-      <div class="vivid-card space-y-2 rounded-2xl p-4 text-xs">
-        <p id="lblAboutCategory" class="font-extrabold text-indigo-300">About Category</p>
-        <p id="stepCategoryDesc"></p>
-      </div>
-      <div id="stepServerCardsGrid" class="grid grid-cols-3 gap-2.5"></div>
-    </section>
-
-    <!-- STEP 2: PACKAGES -->
-    <section id="view-game-packages" class="hidden w-full flex-1 pb-24">
-      <div class="relative h-56 w-full overflow-hidden bg-gradient-to-br from-indigo-900 via-[#1a1238] to-[#0b0816]">
-        <img id="stepPkgGameBannerImg" src="" alt="Game Artwork" class="hidden h-full w-full object-cover" />
-        <div id="stepPkgGameBannerPlaceholder" class="flex h-full w-full flex-col items-center justify-center gap-1 px-4 text-center">
-          <i data-lucide="image" class="h-7 w-7 text-indigo-300"></i>
-          <span id="stepPkgGameBannerTitle" class="text-base font-black text-white">GAME IMAGE</span>
-        </div>
-        <div class="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-3.5">
-          <button type="button" class="step-back-btn pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full bg-black/45 text-white"><i data-lucide="arrow-left" class="h-4 w-4"></i></button>
-          <span id="stepPkgGameBadge" class="rounded-full bg-black/50 px-3 py-1 text-xs font-extrabold text-white"></span>
-        </div>
-      </div>
-      <div class="mx-auto w-full max-w-3xl space-y-4 px-3.5 pt-4">
+    <header class="sticky top-0 z-30 border-b border-indigo-400/20 px-4 py-3" style="background: var(--header-bg);">
+      <div class="mx-auto flex max-w-3xl items-center justify-between">
         <div>
-          <p id="stepSelectedServerLabel" class="text-lg font-black text-white">Server</p>
-          <p id="stepSelectedServerSub" class="text-xs text-slate-400">SafeZone Wallet</p>
+          <p id="topUserName" class="text-sm font-black text-white">Gamer</p>
+          <p id="topWalletAmount" class="text-xs font-bold text-indigo-300">0 Ks</p>
         </div>
-        <div id="stepPackageGrid" class="grid grid-cols-3 gap-2.5"></div>
-      </div>
-      <div class="fixed inset-x-0 bottom-0 z-30 border-t border-indigo-400/25 px-3.5 py-3 backdrop-blur-md" style="background: var(--header-bg);">
-        <div class="mx-auto flex max-w-3xl items-center justify-between gap-3">
-          <div class="min-w-0">
-            <p id="stepPickedPkgSummary" class="truncate text-xs font-bold text-slate-300">No package selected</p>
-            <p id="stepPickedPkgPrice" class="text-sm font-black text-indigo-300">0 Ks</p>
-          </div>
-          <button id="stepProceedSummaryBtn" type="button" class="vivid-btn shrink-0 rounded-full px-6 py-2.5 text-xs font-black">Buy Now</button>
+        <div class="flex gap-2">
+          <button id="navTopupBtn" type="button" class="vivid-btn rounded-xl px-3 py-1.5 text-xs font-bold">Top-Up</button>
+          <button id="navOrdersBtn" type="button" class="rounded-xl border border-indigo-400/30 px-3 py-1.5 text-xs font-bold text-indigo-200">Orders</button>
+          <button id="navChatBtn" type="button" class="rounded-xl border border-indigo-400/30 px-3 py-1.5 text-xs font-bold text-indigo-200">Chat</button>
         </div>
       </div>
-    </section>
-
-    <!-- STEP 3: SUMMARY -->
-    <section id="view-game-summary" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
-      <div class="flex items-center justify-between">
-        <button type="button" class="step-back-btn nav-pill-btn"><i data-lucide="arrow-left" class="h-3.5 w-3.5"></i><span class="lbl-back">Back</span></button>
-        <h2 class="text-base font-extrabold text-white">Order Summary</h2>
+    </header>
+    <main class="mx-auto w-full max-w-3xl flex-1 space-y-4 p-4">
+      <div id="maintBannerAlert" class="hidden rounded-2xl border border-rose-500/50 bg-rose-950/80 px-4 py-2.5 text-xs font-bold text-rose-200"></div>
+      <div id="marqueeBar" class="rounded-2xl border border-indigo-400/20 bg-indigo-950/50 px-4 py-2 text-xs text-indigo-200">SafeZone Gaming Store • 24/7 Instant Top-up</div>
+      <div id="panel-home" class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div class="vivid-card rounded-2xl p-4 space-y-2">
+          <p class="font-black text-white">MOBILE LEGENDS</p>
+          <p class="text-xs text-indigo-300">86 Diamonds • 5,200 Ks</p>
+          <button type="button" data-game="MLBB" data-pkg="86 Diamonds" data-price="5200" data-cost="4800" class="buy-pkg-btn vivid-btn w-full rounded-xl py-2 text-xs font-bold">Buy with Wallet</button>
+        </div>
+        <div class="vivid-card rounded-2xl p-4 space-y-2">
+          <p class="font-black text-white">PUBG MOBILE</p>
+          <p class="text-xs text-indigo-300">UC 60 • 4,200 Ks</p>
+          <button type="button" data-game="PUBG" data-pkg="UC 60" data-price="4200" data-cost="3800" class="buy-pkg-btn vivid-btn w-full rounded-xl py-2 text-xs font-bold">Buy with Wallet</button>
+        </div>
+        <div class="vivid-card rounded-2xl p-4 space-y-2">
+          <p class="font-black text-white">FREE FIRE</p>
+          <p class="text-xs text-indigo-300">100 Diamonds • 3,800 Ks</p>
+          <button type="button" data-game="FF" data-pkg="100 Diamonds" data-price="3800" data-cost="3400" class="buy-pkg-btn vivid-btn w-full rounded-xl py-2 text-xs font-bold">Buy with Wallet</button>
+        </div>
       </div>
-      <div class="vivid-card space-y-4 rounded-2xl p-4">
-        <div class="flex items-center justify-between gap-3 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-3.5">
-          <div>
-            <p id="summaryPkgName" class="text-sm font-black text-white"></p>
-            <p id="summaryPkgUnitPrice" class="text-xs font-bold text-indigo-300"></p>
-          </div>
-          <div class="flex items-center gap-2 rounded-xl border border-indigo-400/30 bg-[#111b44] px-2 py-1">
-            <button id="qtyMinusBtn" type="button" class="h-7 w-7 rounded-lg bg-[#070b1e] text-sm font-black text-white">-</button>
-            <span id="summaryQtyVal" class="min-w-[20px] text-center text-xs font-black text-white">1</span>
-            <button id="qtyPlusBtn" type="button" class="h-7 w-7 rounded-lg bg-[#070b1e] text-sm font-black text-white">+</button>
-          </div>
-        </div>
-        <div class="flex items-center justify-between border-t border-indigo-400/20 pt-3">
-          <span class="text-sm font-bold text-slate-300">Total</span>
-          <span id="summaryTotalPrice" class="text-lg font-black text-indigo-300">0 Ks</span>
-        </div>
-        <div class="grid grid-cols-1 gap-3 border-t border-indigo-400/20 pt-4 sm:grid-cols-2">
-          <div>
-            <label class="mb-1 block text-xs font-semibold text-slate-300">Player ID</label>
-            <input id="stepPlayerIdInput" type="text" placeholder="e.g. 123456789" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-xs" />
-          </div>
-          <div id="stepZoneIdWrap">
-            <label class="mb-1 block text-xs font-semibold text-slate-300">Zone / Server ID</label>
-            <input id="stepZoneIdInput" type="text" placeholder="e.g. 1234" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-xs" />
-          </div>
-        </div>
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <button id="stepCheckIgnBtn" type="button" class="rounded-lg border border-indigo-300/40 bg-indigo-400/15 px-3 py-1.5 text-xs font-bold text-indigo-200">Check IGN</button>
-            <span id="stepIgnLabel" class="text-xs font-semibold text-emerald-300">IGN not checked</span>
-          </div>
-          <label class="flex items-center gap-1.5 text-xs text-slate-300"><input id="stepRiskCheckbox" type="checkbox" /> Risk ID</label>
-        </div>
-        <button id="stepConfirmToCheckoutBtn" type="button" class="vivid-btn w-full rounded-xl py-3 text-sm font-black">Confirm</button>
-      </div>
-    </section>
-
-    <!-- STEP 4: CHECKOUT -->
-    <section id="view-game-checkout" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
-      <div class="flex items-center justify-between">
-        <button type="button" class="step-back-btn nav-pill-btn"><i data-lucide="arrow-left" class="h-3.5 w-3.5"></i><span class="lbl-back">Back</span></button>
-        <h2 class="text-base font-extrabold text-white">Checkout</h2>
-      </div>
-      <div class="vivid-card space-y-4 rounded-2xl p-4">
-        <div class="space-y-2 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-3.5 text-xs">
-          <div class="flex justify-between"><span id="checkoutItemLabel" class="font-bold text-white"></span><span id="checkoutSubtotalText"></span></div>
-          <div class="flex justify-between border-t border-indigo-400/15 pt-2"><span>Total</span><span id="checkoutTotalText" class="text-base font-black text-indigo-300"></span></div>
-        </div>
-        <div class="space-y-1.5 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-3.5 text-xs">
-          <div class="flex justify-between"><span class="text-slate-400">IGN</span><span id="checkoutIgnText" class="text-emerald-300"></span></div>
-          <div class="flex justify-between"><span class="text-slate-400">Player ID</span><span id="checkoutPlayerIdText" class="font-mono font-bold"></span></div>
-          <div id="checkoutZoneRow" class="flex justify-between"><span class="text-slate-400">Zone</span><span id="checkoutZoneIdText" class="font-mono font-bold"></span></div>
-        </div>
-        <div class="space-y-2 rounded-2xl border border-indigo-300/35 bg-[#070b1e] p-3.5 text-xs">
-          <div class="flex items-center justify-between">
-            <div><p class="font-black text-white">SafeZone Wallet</p><p id="checkoutWalletBalText" class="text-indigo-300">Balance: 0 Ks</p></div>
-            <button id="checkoutTopupShortcutBtn" type="button" class="rounded-xl border border-indigo-300/40 bg-indigo-400/15 px-3 py-1.5 font-extrabold text-indigo-200">+ Top up</button>
-          </div>
-          <p id="checkoutWalletStatusHint" class="text-emerald-300"></p>
-        </div>
-        <button id="checkoutPayBtn" type="button" class="vivid-btn w-full rounded-xl py-3 text-sm font-black">Pay Now</button>
-      </div>
-    </section>
-
-    <!-- TOP-UP -->
-    <section id="view-topup" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
-      <div class="flex items-center justify-between">
-        <button type="button" class="step-back-btn nav-pill-btn"><i data-lucide="x" class="h-3.5 w-3.5"></i><span class="lbl-back">Back</span></button>
-        <h2 class="text-base font-extrabold text-white">ငွေဖြည့်မည်</h2>
-        <button id="topupHistoryShortcutBtn" type="button" class="nav-pill-btn"><i data-lucide="history" class="h-3.5 w-3.5"></i><span>မှတ်တမ်း</span></button>
-      </div>
-      <form id="fullTopupForm" class="space-y-4">
-        <div class="vivid-card space-y-3 rounded-2xl p-4">
-          <label class="block text-xs font-bold text-slate-300">ငွေပမာဏ ထည့်ရန် (အနည်းဆုံး 5,000 ကျပ်)</label>
-          <input id="fullTopupAmount" type="number" min="5000" step="100" required placeholder="5000" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm font-bold" />
-        </div>
-        <div class="vivid-card space-y-2.5 rounded-2xl p-4">
-          <p class="text-xs font-bold text-white">Payment Screenshot (ငွေလွှဲ ID ပါတဲ့ပုံ)</p>
-          <label for="fullTopupSlipFile" class="slip-upload-zone flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl p-6 text-center">
-            <img id="slipPreviewImg" src="" alt="Slip" class="hidden max-h-48 rounded-xl object-contain" />
-            <div id="slipUploadPrompt" class="flex flex-col items-center gap-2">
-              <i data-lucide="upload-cloud" class="h-6 w-6 text-indigo-300"></i>
-              <span class="text-sm font-extrabold text-indigo-300">ငွေလွှဲပုံထည့်ရန်နှိပ်ပါ</span>
-            </div>
-            <input id="fullTopupSlipFile" type="file" accept="image/*" class="hidden" />
-          </label>
-        </div>
-        <button id="submitTopupBtn" type="submit" class="vivid-btn w-full rounded-xl py-3 text-sm font-black">ငွေဖြည့်လွှာ တင်မည်</button>
+      <form id="topupForm" class="hidden vivid-card rounded-2xl p-4 space-y-3">
+        <h2 class="text-sm font-black text-white">Wallet Top-Up (Min 5,000 Ks)</h2>
+        <input id="topupAmount" type="number" min="5000" required placeholder="5000" class="w-full rounded-xl border border-indigo-400/30 px-3 py-2 text-sm" />
+        <input id="topupSlipFile" type="file" accept="image/*" required class="w-full text-xs text-slate-300" />
+        <button type="submit" class="vivid-btn w-full rounded-xl py-2.5 text-xs font-black">Submit Top-Up</button>
       </form>
-    </section>
-
-    <!-- TOP-UP HISTORY -->
-    <section id="view-topup-history" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
-      <div class="vivid-card overflow-hidden rounded-3xl">
-        <div class="flex items-center justify-between bg-indigo-700 p-4 text-white">
-          <div class="flex items-center gap-3">
-            <button type="button" class="step-back-btn flex h-9 w-9 items-center justify-center rounded-xl bg-black/20"><i data-lucide="arrow-left" class="h-4 w-4"></i></button>
-            <div><h2 class="text-lg font-black">TopUp Order History</h2><p id="topupHistoryCountSub" class="text-xs text-indigo-100">0</p></div>
-          </div>
-          <select id="topupDateFilter" class="rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-slate-900">
-            <option value="all">All</option><option value="today">Today</option><option value="7d">7d</option><option value="30d">30d</option>
-          </select>
-        </div>
-        <div class="space-y-3 p-4">
-          <div class="flex gap-2">
-            <button type="button" data-topup-filter="all" class="topup-filter-pill filter-pill-active rounded-full px-4 py-1.5 text-xs font-extrabold">အားလုံး</button>
-            <button type="button" data-topup-filter="pending" class="topup-filter-pill filter-pill-idle rounded-full px-4 py-1.5 text-xs font-extrabold">စစ်ဆေးဆဲ</button>
-            <button type="button" data-topup-filter="approved" class="topup-filter-pill filter-pill-idle rounded-full px-4 py-1.5 text-xs font-extrabold">အတည်ပြုပြီး</button>
-          </div>
-          <div id="fullWalletHistoryBox" class="space-y-2.5 text-xs"></div>
-          <button id="topupHistoryAddMoreBtn" type="button" class="vivid-btn w-full rounded-xl py-3 text-sm font-black">+ ငွေထပ်ဖြည့်မည်</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ORDERS -->
-    <section id="view-orders" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
-      <div class="vivid-card overflow-hidden rounded-3xl">
-        <div class="flex items-center justify-between bg-indigo-700 px-4 py-3.5 text-white">
-          <div class="flex items-center gap-3">
-            <button type="button" class="step-back-btn flex h-9 w-9 items-center justify-center rounded-full bg-black/20"><i data-lucide="arrow-left" class="h-4 w-4"></i></button>
-            <h2 class="text-base font-black">ဝယ်ယူမှုမှတ်တမ်းများ</h2>
-          </div>
-          <span id="ordersTotalBadge" class="rounded-full bg-black/20 px-3 py-1 text-xs font-extrabold">Order 0</span>
-        </div>
-        <div class="space-y-3 p-4">
-          <div class="flex gap-2">
-            <input id="orderSearchInput" type="text" placeholder="Game ID / Order ID" class="flex-1 rounded-xl border border-indigo-400/30 px-3.5 py-2 text-xs" />
-            <button id="orderSearchBtn" type="button" class="vivid-btn rounded-xl px-4 py-2 text-xs font-black">ရှာမည်</button>
-          </div>
-          <div class="order-filter-scroll">
-            <button type="button" data-order-filter="all" class="order-filter-pill filter-pill-active rounded-full px-3.5 py-1.5 text-xs font-extrabold">အားလုံး</button>
-            <button type="button" data-order-filter="pending" class="order-filter-pill filter-pill-idle rounded-full px-3.5 py-1.5 text-xs font-extrabold">စောင့်ဆိုင်း</button>
-            <button type="button" data-order-filter="done" class="order-filter-pill filter-pill-idle rounded-full px-3.5 py-1.5 text-xs font-extrabold">ထည့်ပြီး</button>
-            <button type="button" data-order-filter="failed" class="order-filter-pill filter-pill-idle rounded-full px-3.5 py-1.5 text-xs font-extrabold">မအောင်မြင်</button>
-            <button type="button" data-order-filter="refunded" class="order-filter-pill filter-pill-idle rounded-full px-3.5 py-1.5 text-xs font-extrabold">ပြန်အမ်းပြီး</button>
-          </div>
-          <div id="ordersDynamicList" class="space-y-2.5 text-xs"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- GIVEAWAY / SUPPORT / CHAT / NOTI / ACCOUNT / RULES / MENU -->
-    <section id="view-giveaway" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
-      <div class="flex items-center justify-between"><button type="button" class="step-back-btn nav-pill-btn"><i data-lucide="x" class="h-3.5 w-3.5"></i><span class="lbl-back">Back</span></button><h2 class="text-base font-extrabold">Giveaway Area</h2></div>
-      <div id="giveawayAreaBox" class="space-y-3 text-xs"></div>
-      <div id="giveawayHistoryBox" class="space-y-2.5 text-xs"></div>
-    </section>
-
-    <section id="view-support" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
-      <div class="flex items-center justify-between"><button type="button" class="step-back-btn nav-pill-btn"><i data-lucide="x" class="h-3.5 w-3.5"></i><span class="lbl-back">Back</span></button><h2 class="text-base font-extrabold">Support</h2></div>
-      <div class="vivid-card rounded-2xl p-4"><div id="supportLinksGrid" class="grid grid-cols-1 gap-2 sm:grid-cols-2 text-xs"></div></div>
-    </section>
-
-    <section id="view-chat" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-3 px-3.5 pt-4">
-      <div class="flex items-center justify-between"><button type="button" class="step-back-btn nav-pill-btn"><i data-lucide="x" class="h-3.5 w-3.5"></i><span class="lbl-back">Back</span></button><h2 class="text-base font-extrabold">Admin Chat</h2></div>
-      <div class="vivid-card flex min-h-0 flex-1 flex-col gap-3 rounded-2xl p-3.5 text-xs">
-        <div id="supportChatBox" class="min-h-0 flex-1 space-y-2 overflow-y-auto rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3"></div>
-        <form id="supportChatForm" class="flex gap-2">
-          <input id="supportChatInput" type="text" placeholder="Admin ထံ စာပို့ရန်..." class="flex-1 rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-xs" />
-          <button type="submit" class="vivid-btn rounded-xl px-4 py-2.5 font-extrabold">Send</button>
+      <div id="ordersList" class="hidden vivid-card rounded-2xl p-4 space-y-2 text-xs"></div>
+      <div id="chatPanel" class="hidden vivid-card rounded-2xl p-4 space-y-3 text-xs">
+        <div id="chatBox" class="max-h-64 space-y-2 overflow-y-auto"></div>
+        <form id="chatForm" class="flex gap-2">
+          <input id="chatInput" type="text" placeholder="Message admin..." class="flex-1 rounded-xl border border-indigo-400/30 px-3 py-2" />
+          <button type="submit" class="vivid-btn rounded-xl px-4 py-2 font-bold">Send</button>
         </form>
       </div>
-    </section>
-
-    <section id="view-noti" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
-      <div class="flex items-center justify-between"><button type="button" class="step-back-btn nav-pill-btn"><i data-lucide="x" class="h-3.5 w-3.5"></i><span class="lbl-back">Back</span></button><h2 class="text-base font-extrabold">Inbox & Alerts</h2></div>
-      <div id="maintenanceStatusCard" class="rounded-2xl border border-indigo-300/30 bg-indigo-400/10 p-4 text-xs"></div>
-      <div class="grid grid-cols-2 gap-2 rounded-2xl border border-indigo-400/25 bg-[#070b1e] p-1.5">
-        <button id="notiTabNewBtn" type="button" class="rounded-xl bg-indigo-600 py-2 text-xs font-black text-white">New (<span id="notiTabNewCount">0</span>)</button>
-        <button id="notiTabReadBtn" type="button" class="rounded-xl py-2 text-xs font-bold text-slate-300">Read (<span id="notiTabReadCount">0</span>)</button>
-      </div>
-      <div id="notiAlertsList" class="space-y-2.5 text-xs"></div>
-    </section>
-
-    <section id="view-account" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
-      <div class="flex items-center justify-between"><button type="button" class="step-back-btn nav-pill-btn"><i data-lucide="x" class="h-3.5 w-3.5"></i><span class="lbl-back">Back</span></button><h2 class="text-base font-extrabold">Account</h2></div>
-      <div class="vivid-card space-y-3 rounded-2xl p-4 text-xs">
-        <div class="rounded-xl bg-[#070b1e] p-3.5"><p class="text-slate-400">Name</p><p id="accountDetailName" class="font-bold text-white"></p></div>
-        <div class="rounded-xl bg-[#070b1e] p-3.5"><p class="text-slate-400">Gmail</p><p id="accountDetailEmail" class="text-slate-200"></p></div>
-        <div class="flex items-center justify-between rounded-xl bg-[#070b1e] p-3.5">
-          <div><p class="text-slate-400">UID</p><p id="accountDetailUid" class="font-mono text-indigo-300"></p></div>
-          <button id="copyUidBtn" type="button" class="rounded-lg bg-indigo-400/20 px-3 py-1 font-bold text-indigo-200">Copy</button>
-        </div>
-        <button id="accountSendResetBtn" type="button" class="vivid-btn w-full rounded-xl py-2.5 font-black">Request Password Reset</button>
-      </div>
-    </section>
-
-    <section id="view-rules" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
-      <div class="flex items-center justify-between"><button type="button" class="step-back-btn nav-pill-btn"><i data-lucide="x" class="h-3.5 w-3.5"></i><span class="lbl-back">Back</span></button><h2 class="text-base font-extrabold">Store Rules & Info</h2></div>
-      <div id="rulesContentBox" class="space-y-2.5 text-xs"></div>
-    </section>
-
-    <section id="view-menu" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-2.5 px-3.5 pt-4 pb-12 text-xs">
-      <div class="flex items-center justify-between"><button type="button" class="step-back-btn nav-pill-btn"><i data-lucide="x" class="h-3.5 w-3.5"></i><span class="lbl-back">Home</span></button><h2 class="text-base font-extrabold">Menu</h2></div>
-      <button id="menuItemAccountBtn" type="button" class="vivid-card flex w-full justify-between rounded-2xl p-3.5 font-bold"><span>Account</span><span>›</span></button>
-      <button id="menuItemWalletBtn" type="button" class="vivid-card flex w-full justify-between rounded-2xl p-3.5 font-bold"><span>Wallet Top-Up</span><span>›</span></button>
-      <button id="menuItemTopupHistoryBtn" type="button" class="vivid-card flex w-full justify-between rounded-2xl p-3.5 font-bold"><span>Wallet Top-Up History</span><span>›</span></button>
-      <button id="menuItemOrdersBtn" type="button" class="vivid-card flex w-full justify-between rounded-2xl p-3.5 font-bold"><span>Track Order</span><span>›</span></button>
-      <div class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5">
-        <div><p class="font-bold">Dark / Light Mode</p><p id="menuThemeStateText" class="text-[11px] text-slate-400">Dark Mode</p></div>
-        <button id="menuThemeSwitch" type="button" class="theme-switch-track"><span class="theme-switch-thumb"><i id="menuThemeIcon" data-lucide="moon" class="h-3.5 w-3.5"></i></span></button>
-      </div>
-      <button id="menuLangToggleBtn" type="button" class="vivid-card flex w-full justify-between rounded-2xl p-3.5 font-bold"><span>Language</span><span id="menuLangBtnText">English</span></button>
-      <button id="menuItemSupportBtn" type="button" class="vivid-card flex w-full justify-between rounded-2xl p-3.5 font-bold"><span>Support</span><span>›</span></button>
-      <button id="menuItemAdminChatBtn" type="button" class="vivid-card flex w-full justify-between rounded-2xl p-3.5 font-bold"><span>Admin Chat</span><span>›</span></button>
-      <button id="menuItemRulesBtn" type="button" class="vivid-card flex w-full justify-between rounded-2xl p-3.5 font-bold"><span>Store Rules & Info</span><span>›</span></button>
-      <button id="menuLogoutBtn" type="button" class="mt-2 w-full rounded-2xl border border-rose-500/40 bg-rose-500/15 py-3 font-extrabold text-rose-300">Log Out</button>
-    </section>
-
-    <footer id="homeFooterWrap" class="mt-auto border-t border-indigo-400/15 py-4 text-center text-xs text-slate-400">
-      © <span id="copyrightYear">2026</span> SafeZone Gaming Store Top-up.
-    </footer>
+    </main>
   </div>
-
-  <!-- DETAIL MODAL -->
-  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
-    <div class="vivid-card w-full max-w-sm space-y-3 rounded-3xl p-5">
-      <div class="flex items-start justify-between border-b border-indigo-400/20 pb-2.5">
-        <div><p id="detailModalCategory" class="text-[10px] font-extrabold text-indigo-300"></p><h3 id="detailModalTitle" class="text-sm font-black"></h3></div>
-        <button id="closeDetailModalBtn" type="button" class="rounded-full bg-[#070b1e] p-1.5"><i data-lucide="x" class="h-4 w-4"></i></button>
-      </div>
-      <div id="detailModalBody" class="max-h-[65dvh] space-y-2 overflow-y-auto text-xs"></div>
-    </div>
-  </div>
-  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden rounded-xl border border-indigo-300/40 bg-[#140f2c] px-4 py-2 text-xs font-semibold text-indigo-100"></div>
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden rounded-xl bg-indigo-950 px-4 py-2 text-xs font-bold text-indigo-100 border border-indigo-400/40"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getDatabase, ref, set, push, update, onValue, off, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getDatabase, ref, set, push, update, onValue, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const FIREBASE_CONFIG = {
       apiKey: "REPLACE_WITH_API_KEY",
@@ -554,480 +110,105 @@
       appId: "REPLACE_WITH_APP_ID"
     };
 
-    const MIN_TOPUP = 5000;
-    const DEFAULT_GAMES = [
-      { key: "MLBB", title: "MOBILE LEGENDS", ctaMy: "Top Up", ctaEn: "Top Up", needsZone: true, imageUrl: "" },
-      { key: "PUBG", title: "PUBG MOBILE", ctaMy: "Top Up", ctaEn: "Top Up", needsZone: false, imageUrl: "" },
-      { key: "FF", title: "FREE FIRE", ctaMy: "Top Up", ctaEn: "Top Up", needsZone: false, imageUrl: "" }
-    ];
-    const GAME_SERVERS_MAP = {
-      MLBB: [
-        { id: "mm-glb", label: "Myanmar / Global", badge: "MM • GLB", needsZone: true },
-        { id: "my", label: "Malaysia Server", badge: "MY", needsZone: true },
-        { id: "sg", label: "Singapore Server", badge: "SG", needsZone: true }
-      ],
-      PUBG: [{ id: "pubg-uc", label: "PUBG UC", badge: "UC", needsZone: false }]
-    };
-    const FALLBACK_PACKAGES = {
-      MLBB: [
-        { id: "ml-wp", name: "Weekly Pass", badge: "PASS", price: 6200, cost: 5700 },
-        { id: "ml-86", name: "86 Diamonds", badge: "50+50", price: 5200, cost: 4800 },
-        { id: "ml-257", name: "257 Diamonds", badge: "250+250", price: 15400, cost: 14300 }
-      ],
-      PUBG: [{ id: "pubg-60", name: "UC 60", badge: "UC", price: 4200, cost: 3800 }],
-      FF: [{ id: "ff-100", name: "100 Diamonds", badge: "DM", price: 3800, cost: 3400 }]
-    };
-
-    const hasRealFirebase = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("REPLACE_WITH_") && FIREBASE_CONFIG.projectId && !FIREBASE_CONFIG.projectId.startsWith("REPLACE_WITH_");
+    const hasRealFirebase = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("REPLACE_WITH_");
     let auth = null, db = null;
     if (hasRealFirebase) { const app = initializeApp(FIREBASE_CONFIG); auth = getAuth(app); db = getDatabase(app); }
 
     const $ = (id) => document.getElementById(id);
-    const fmtKs = (n) => `${Number(n || 0).toLocaleString()} Ks`;
+    const state = { demoMode: false, user: null, profile: { uid: "demo-001", displayName: "Gamer", email: "", walletBalance: 0, status: "active" }, slipUrl: "" };
+    const toast = (m) => { const el = $("toast"); el.textContent = m; el.classList.remove("hidden"); setTimeout(() => el.classList.add("hidden"), 2500); };
 
-    const state = {
-      theme: localStorage.getItem("sz_theme") === "light" ? "light" : "dark",
-      lang: localStorage.getItem("sz_lang") === "en" ? "en" : "my",
-      demoMode: false, user: null, authMode: "login",
-      profile: { uid: "demo-uid-001", displayName: "Gamer", email: "", walletBalance: 0, status: "active" },
-      games: [...DEFAULT_GAMES], game: "MLBB",
-      selectedServer: { id: "mm-glb", label: "Myanmar / Global", needsZone: true },
-      packages: { ...FALLBACK_PACKAGES }, selectedPkg: null, orderQty: 1, slipDataUrl: "",
-      orders: [], orderFilter: "all", orderSearchQuery: "",
-      topups: [], topupFilter: "all", topupDateFilter: "all",
-      chats: [], alerts: [], readAlertIds: JSON.parse(localStorage.getItem("sz_read_alerts") || "[]"), notiTab: "new",
-      contacts: { tgChannel: "https://t.me/safezone_channel", tgAccount: "https://t.me/safezone_admin", viberNumber: "09-770000000", fbPage: "https://facebook.com/safezonegaming" },
-      giveaway: { enabled: false, title: "", prize: "", details: "", imageUrl: "", history: [] },
-      giveawayPosts: [],
-      rules: [{ title: "Player ID စစ်ဆေးမှု", description: "Player ID နှင့် Zone ID ကို မှန်ကန်စွာ ထည့်ပါ။" }],
-      maintenance: { active: false, message: "" },
-      marquee: { active: true, text: "" },
-      outOfStock: [],
-      navStack: ["view-home"], userUnsubs: []
+    const showPanel = (name) => {
+      ["panel-home", "topupForm", "ordersList", "chatPanel"].forEach((id) => $(id).classList.add("hidden"));
+      $(name).classList.remove("hidden");
     };
 
-    function showToast(msg, isErr = false) {
-      const el = $("toast"); el.textContent = msg;
-      el.className = `fixed bottom-4 right-4 z-50 rounded-xl border px-4 py-2 text-xs font-semibold ${isErr ? "border-rose-500/50 bg-rose-950 text-rose-200" : "border-indigo-300/40 bg-[#140f2c] text-indigo-100"}`;
-      el.classList.remove("hidden"); clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.add("hidden"), 2600);
-    }
+    const enterApp = (demo) => {
+      state.demoMode = demo;
+      $("authGateScreen").classList.add("hidden");
+      $("mainAppShell").classList.remove("hidden"); $("mainAppShell").classList.add("flex");
+      $("topUserName").textContent = state.profile.displayName;
+      $("topWalletAmount").textContent = `${Number(state.profile.walletBalance || 0).toLocaleString()} Ks`;
+      if (db && state.user) {
+        onValue(ref(db, `users/${state.user.uid}`), (s) => {
+          const v = s.val() || {};
+          state.profile = { ...state.profile, ...v, uid: state.user.uid };
+          $("topUserName").textContent = state.profile.displayName || "Gamer";
+          $("topWalletAmount").textContent = `${Number(state.profile.walletBalance || 0).toLocaleString()} Ks`;
+        });
+        onValue(query(ref(db, "orders"), orderByChild("userUid"), equalTo(state.user.uid)), (s) => {
+          const rows = []; s.forEach((c) => rows.push({ id: c.key, ...c.val() }));
+          $("ordersList").innerHTML = rows.reverse().map((o) => `<div class="border-b border-indigo-400/15 py-2"><b>${o.game}</b> • ${o.packageName} • ${o.status}</div>`).join("") || "No orders";
+        });
+        onValue(query(ref(db, "chats"), orderByChild("userUid"), equalTo(state.user.uid)), (s) => {
+          const rows = []; s.forEach((c) => rows.push(c.val()));
+          $("chatBox").innerHTML = rows.map((m) => `<div class="rounded-xl bg-indigo-950/70 px-3 py-2"><b>${m.sender}:</b> ${m.text}</div>`).join("");
+        });
+      }
+    };
 
-    function openDetailModal({ category, title, bodyHtml, imgUrl = "" }) {
-      $("detailModalCategory").textContent = category || "";
-      $("detailModalTitle").textContent = title || "";
-      $("detailModalBody").innerHTML = `${imgUrl ? `<img src="${imgUrl}" class="mb-2 max-h-52 w-full rounded-xl object-contain" />` : ""}${bodyHtml}`;
-      $("detailModal").classList.remove("hidden"); $("detailModal").classList.add("flex");
-    }
-    $("closeDetailModalBtn").addEventListener("click", () => { $("detailModal").classList.add("hidden"); $("detailModal").classList.remove("flex"); });
-
-    function renderView(viewId) {
-      ["view-home","view-all-games","view-game-servers","view-game-packages","view-game-summary","view-game-checkout","view-topup","view-topup-history","view-orders","view-giveaway","view-support","view-chat","view-noti","view-account","view-rules","view-menu"]
-        .forEach((id) => $(id).classList.toggle("hidden", id !== viewId));
-      const isHome = viewId === "view-home";
-      $("homeChromeWrap").classList.toggle("hidden", !isHome);
-      $("homeFooterWrap").classList.toggle("hidden", !isHome);
-      if (viewId === "view-chat") setTimeout(() => { $("supportChatBox").scrollTop = $("supportChatBox").scrollHeight; }, 40);
-    }
-    function navigateTo(v) { if (state.navStack[state.navStack.length - 1] !== v) state.navStack.push(v); renderView(v); }
-    function stepBack() { if (state.navStack.length > 1) state.navStack.pop(); renderView(state.navStack[state.navStack.length - 1] || "view-home"); }
-
-    function applyTheme(theme) {
-      state.theme = theme === "light" ? "light" : "dark";
-      localStorage.setItem("sz_theme", state.theme);
-      const isLight = state.theme === "light";
-      document.documentElement.classList.toggle("light-theme", isLight);
-      ["authThemeSwitch", "menuThemeSwitch"].forEach((id) => $(id)?.classList.toggle("is-light", isLight));
-      $("menuThemeStateText").textContent = isLight ? "Light Mode" : "Dark Mode";
-    }
-
-    function isPkgOutOfStock(gameKey, pkgName) {
-      return state.outOfStock.some((x) => String(x.game || "").toUpperCase() === String(gameKey || "").toUpperCase() && String(x.packageName || "").toLowerCase() === String(pkgName || "").toLowerCase());
-    }
-
-    function renderBalances() {
-      const bal = Number(state.profile.walletBalance || 0);
-      $("topUserName").textContent = state.profile.displayName || "Gamer";
-      $("topWalletAmount").textContent = `${bal.toLocaleString()} Ks +`;
-      $("cardWalletBalanceText").textContent = `${bal.toLocaleString()} Ks • ငွေဖြည့်`;
-      $("accountDetailName").textContent = state.profile.displayName || "";
-      $("accountDetailEmail").textContent = state.profile.email || "";
-      $("accountDetailUid").textContent = state.profile.uid || "";
-      $("checkoutWalletBalText").textContent = `Balance: ${fmtKs(bal)}`;
-    }
-
-    function renderHomeGames() {
-      const grid = $("homeTopGamesGrid");
-      grid.innerHTML = state.games.slice(0, 3).map((g) => `
-        <button type="button" data-g="${g.key}" class="vivid-card flex flex-col justify-between rounded-2xl p-2 text-left">
-          <div class="flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-[#140e2e]">
-            ${g.imageUrl ? `<img src="${g.imageUrl}" class="h-full w-full object-cover" />` : `<span class="vivid-title text-xs font-black">${g.key}</span>`}
-          </div>
-          <p class="mt-1.5 text-center text-[10px] font-black text-white">${g.title}</p>
-          <div class="vivid-btn mt-2 rounded-lg py-1 text-center text-[10px] font-extrabold">${state.lang === "en" ? g.ctaEn : g.ctaMy}</div>
-        </button>
-      `).join("");
-      grid.querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => openGameStep1(b.dataset.g)));
-    }
-
-    function renderAllGames() {
-      const q = ($("gameSearchInput").value || "").trim().toLowerCase();
-      const list = state.games.filter((g) => !q || g.title.toLowerCase().includes(q) || g.key.toLowerCase().includes(q));
-      $("allGamesCatalogGrid").innerHTML = list.map((g) => `
-        <button type="button" data-g="${g.key}" class="vivid-card flex flex-col justify-between rounded-2xl p-2 text-left">
-          <div class="flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-[#140e2e]">
-            ${g.imageUrl ? `<img src="${g.imageUrl}" class="h-full w-full object-cover" />` : `<span class="vivid-title text-xs font-black">${g.key}</span>`}
-          </div>
-          <p class="mt-1.5 text-center text-[10px] font-black text-white">${g.title}</p>
-          <div class="vivid-btn mt-2 rounded-lg py-1 text-center text-[10px] font-extrabold">Top Up</div>
-        </button>
-      `).join("");
-      $("allGamesCatalogGrid").querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => openGameStep1(b.dataset.g)));
-    }
-
-    function openGameStep1(gameKey) {
-      const meta = state.games.find((g) => g.key === gameKey) || { key: gameKey, title: gameKey, needsZone: true };
-      state.game = meta.key;
-      $("stepServerPageTitle").textContent = meta.title;
-      const servers = GAME_SERVERS_MAP[meta.key] || [{ id: "glb", label: `${meta.title} Global`, badge: meta.key, needsZone: meta.needsZone !== false }];
-      $("stepServerCardsGrid").innerHTML = servers.map((s, i) => `
-        <button type="button" data-si="${i}" class="vivid-card rounded-2xl p-3 text-center text-xs font-black text-white">${s.label}</button>
-      `).join("");
-      $("stepServerCardsGrid").querySelectorAll("[data-si]").forEach((b) => b.addEventListener("click", () => {
-        state.selectedServer = servers[Number(b.dataset.si)];
-        state.selectedPkg = null; state.orderQty = 1;
-        $("stepPkgGameBadge").textContent = meta.title;
-        $("stepSelectedServerLabel").textContent = state.selectedServer.label;
-        renderPackages();
-        navigateTo("view-game-packages");
-      }));
-      navigateTo("view-game-servers");
-    }
-
-    function renderPackages() {
-      const list = state.packages[state.game] || FALLBACK_PACKAGES.MLBB;
-      $("stepPackageGrid").innerHTML = list.map((p) => {
-        const oos = isPkgOutOfStock(state.game, p.name);
-        const picked = state.selectedPkg && state.selectedPkg.id === p.id;
-        return `
-          <button type="button" data-pid="${p.id}" ${oos ? "disabled" : ""} class="step-pkg-card vivid-card flex flex-col justify-between rounded-2xl p-2.5 text-left ${picked ? "is-picked" : ""} ${oos ? "pkg-oos" : ""}">
-            <p class="text-[11px] font-black text-white">${p.name}</p>
-            <p class="mt-1.5 text-[11px] font-black ${oos ? "text-rose-400" : "text-indigo-300"}">${oos ? "Out of Stock" : fmtKs(p.price)}</p>
-          </button>
-        `;
-      }).join("");
-      $("stepPackageGrid").querySelectorAll("[data-pid]").forEach((b) => b.addEventListener("click", () => {
-        state.selectedPkg = list.find((x) => x.id === b.dataset.pid);
-        $("stepPickedPkgSummary").textContent = state.selectedPkg.name;
-        $("stepPickedPkgPrice").textContent = fmtKs(state.selectedPkg.price);
-        renderPackages();
-      }));
-    }
-
-    function renderOrders() {
-      const q = (state.orderSearchQuery || "").trim().toLowerCase();
-      const filtered = state.orders.filter((o) => {
-        const st = String(o.status || "pending").toLowerCase();
-        const matchFilter = state.orderFilter === "all" ||
-          (state.orderFilter === "pending" && st === "pending") ||
-          (state.orderFilter === "done" && (st === "approved" || st === "completed" || st === "done")) ||
-          (state.orderFilter === "failed" && (st === "rejected" || st === "failed")) ||
-          (state.orderFilter === "refunded" && st === "refunded");
-        const matchQ = !q || `${o.orderId || ""} ${o.playerId || ""} ${o.packageName || ""}`.toLowerCase().includes(q);
-        return matchFilter && matchQ;
-      });
-      $("ordersTotalBadge").textContent = `Order ${filtered.length}`;
-      $("ordersDynamicList").innerHTML = filtered.length ? filtered.map((o) => `
-        <div class="flex items-center justify-between rounded-2xl border border-indigo-400/25 bg-[#070b1e]/85 p-3.5">
-          <div><p class="font-black text-white">${o.game} • ${o.packageName}</p><p class="text-[11px] text-slate-400">ID: ${o.playerId} • ${fmtKs(o.price)}</p></div>
-          <span class="rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-[10px] font-extrabold text-indigo-200">${o.status}</span>
-        </div>
-      `).join("") : `<div class="rounded-2xl border border-dashed border-indigo-400/30 p-6 text-center text-slate-400">Order မရှိသေးပါ</div>`;
-    }
-
-    function renderTopupHistory() {
-      const filtered = state.topups.filter((x) => {
-        const st = String(x.status || "pending").toLowerCase();
-        if (state.topupFilter === "all") return true;
-        if (state.topupFilter === "approved") return st === "approved" || st === "done";
-        return st === "pending";
-      });
-      $("topupHistoryCountSub").textContent = `${filtered.length} items`;
-      $("fullWalletHistoryBox").innerHTML = filtered.length ? filtered.map((x) => `
-        <div class="flex items-center justify-between rounded-2xl border border-indigo-400/25 bg-[#070b1e]/85 p-3.5">
-          <div><p class="font-black text-white">+${fmtKs(x.amount)}</p><p class="text-[11px] text-slate-400">${new Date(x.createdAt || 0).toLocaleString()}</p></div>
-          <span class="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-300">${x.status}</span>
-        </div>
-      `).join("") : `<div class="rounded-2xl border border-dashed border-indigo-400/30 p-6 text-center text-slate-400">ငွေဖြည့်မှတ်တမ်း မရှိသေးပါ</div>`;
-    }
-
-    function renderAlertsAndSupport() {
-      const maint = state.maintenance || {};
-      $("maintBannerAlert").classList.toggle("hidden", !maint.active);
-      $("maintBannerAlert").textContent = maint.active ? `⚠️ ${maint.message || "Server Maintenance Active"}` : "";
-      $("maintenanceStatusCard").innerHTML = maint.active
-        ? `<p class="font-black text-rose-400">⚠️ ${maint.message || "Server Maintenance Active"}</p>`
-        : `<p class="font-black text-emerald-300">✓ All services running normally</p>`;
-
-      const unread = state.alerts.filter((a) => !state.readAlertIds.includes(a.id));
-      $("notiBadgeCount").textContent = String(unread.length);
-      $("notiBadgeCount").classList.toggle("hidden", unread.length === 0);
-      $("notiTabNewCount").textContent = String(unread.length);
-      $("notiTabReadCount").textContent = String(state.alerts.length - unread.length);
-
-      const list = state.notiTab === "new" ? unread : state.alerts.filter((a) => state.readAlertIds.includes(a.id));
-      $("notiAlertsList").innerHTML = list.length ? list.map((a) => `
-        <div data-aid="${a.id}" class="vivid-card cursor-pointer rounded-2xl p-3.5">
-          <p class="font-black text-white">${a.title}</p>
-          <p class="mt-1 text-slate-300">${a.body || ""}</p>
-        </div>
-      `).join("") : `<div class="vivid-card rounded-2xl p-4 text-center text-slate-400">No alerts</div>`;
-      $("notiAlertsList").querySelectorAll("[data-aid]").forEach((el) => el.addEventListener("click", () => {
-        const aid = el.dataset.aid;
-        if (!state.readAlertIds.includes(aid)) { state.readAlertIds.push(aid); localStorage.setItem("sz_read_alerts", JSON.stringify(state.readAlertIds)); }
-        const a = state.alerts.find((x) => x.id === aid);
-        if (a) openDetailModal({ category: "Alert", title: a.title, bodyHtml: `<p>${a.body || ""}</p>` });
-        renderAlertsAndSupport();
-      }));
-
-      const c = state.contacts;
-      $("supportLinksGrid").innerHTML = [
-        ["Telegram Channel", c.tgChannel], ["Telegram Admin", c.tgAccount], ["Viber", c.viberNumber], ["Facebook", c.fbPage]
-      ].map(([k, v]) => `<div class="rounded-xl bg-[#070b1e] p-3"><p class="text-slate-400">${k}</p><p class="font-bold text-indigo-300">${v || ""}</p></div>`).join("");
-    }
-
-    function renderChat() {
-      $("supportChatBox").innerHTML = state.chats.length ? state.chats.map((m) => `
-        <div class="flex ${m.sender === "user" ? "justify-end" : "justify-start"}">
-          <div class="max-w-[82%] rounded-2xl px-3.5 py-2 ${m.sender === "user" ? "bg-indigo-600 text-white" : "bg-indigo-950 text-indigo-100"}">${m.text}</div>
-        </div>
-      `).join("") : `<p class="text-slate-400">No messages yet.</p>`;
-      $("supportChatBox").scrollTop = $("supportChatBox").scrollHeight;
-    }
-
-    function renderGiveawayAndRules() {
-      const postsHtml = state.giveawayPosts.filter((p) => p.active !== false).map((p) => `
-        <div class="vivid-card rounded-2xl p-3.5"><p class="font-black text-white">${p.pinned ? "📌 " : ""}${p.title}</p><p class="mt-1 text-slate-300">${p.description || ""}</p></div>
-      `).join("");
-      $("giveawayAreaBox").innerHTML = postsHtml || `<div class="vivid-card rounded-2xl p-4">${state.giveaway.enabled ? `<b>${state.giveaway.title}</b><p>${state.giveaway.details || ""}</p>` : "လက်ရှိ Giveaway မရှိပါ။"}</div>`;
-      $("rulesContentBox").innerHTML = state.rules.map((r) => `<div class="vivid-card rounded-2xl p-3.5"><p class="font-black text-white">${r.title}</p><p class="mt-1 text-slate-300">${r.description || ""}</p></div>`).join("");
-    }
-
-    function attachPublicListeners() {
-      if (!db) return;
-      onValue(ref(db, "config"), (snap) => {
-        const cfg = snap.val() || {};
-        const marqText = cfg.marquee?.text || cfg.noticeText || "";
-        const marqActive = cfg.marquee ? cfg.marquee.active !== false : true;
-        $("marqueeBar").classList.toggle("hidden", !marqActive);
-        if (marqText) document.querySelectorAll(".marquee-item").forEach((el) => (el.textContent = marqText));
-        if (cfg.contacts) state.contacts = { ...state.contacts, ...cfg.contacts };
-        if (cfg.maintenance) state.maintenance = cfg.maintenance;
-        if (Array.isArray(cfg.outOfStock)) state.outOfStock = cfg.outOfStock;
-        if (Array.isArray(cfg.giveawayPosts)) state.giveawayPosts = cfg.giveawayPosts;
-        if (cfg.giveaway) state.giveaway = { ...state.giveaway, ...cfg.giveaway };
-        if (cfg.rules) {
-          if (Array.isArray(cfg.rules)) state.rules = cfg.rules;
-          else if (cfg.rules.active !== false && cfg.rules.title) state.rules = [cfg.rules];
-        }
-        renderAlertsAndSupport(); renderGiveawayAndRules(); renderPackages();
-      });
-      onValue(ref(db, "alerts"), (snap) => {
-        const list = []; snap.forEach((c) => list.push({ id: c.key, ...c.val() }));
-        state.alerts = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        renderAlertsAndSupport();
+    if (db) {
+      onValue(ref(db, "config"), (s) => {
+        const c = s.val() || {};
+        if (c.marquee?.text) $("marqueeBar").textContent = c.marquee.text;
+        $("maintBannerAlert").classList.toggle("hidden", !c.maintenance?.active);
+        $("maintBannerAlert").textContent = c.maintenance?.message || "Maintenance Active";
       });
     }
+    if (auth) onAuthStateChanged(auth, (u) => { if (u) { state.user = u; enterApp(false); } });
 
-    function attachUserSubs(uid) {
-      if (!db) return;
-      state.userUnsubs.forEach(({ r, fn }) => off(r, "value", fn)); state.userUnsubs = [];
-      const uRef = ref(db, `users/${uid}`);
-      const uFn = (s) => {
-        const v = s.val() || {};
-        state.profile = { uid, displayName: v.displayName || state.user?.email?.split("@")[0] || "Gamer", email: v.email || state.user?.email || "", walletBalance: Number(v.walletBalance || 0), status: v.status || "active" };
-        renderBalances();
-      };
-      onValue(uRef, uFn); state.userUnsubs.push({ r: uRef, fn: uFn });
-
-      const oQ = query(ref(db, "orders"), orderByChild("userUid"), equalTo(uid));
-      const oFn = (s) => { const a = []; s.forEach((c) => a.push({ orderId: c.key, ...c.val() })); state.orders = a.sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0)); renderOrders(); };
-      onValue(oQ, oFn); state.userUnsubs.push({ r: oQ, fn: oFn });
-
-      const tQ = query(ref(db, "walletTopups"), orderByChild("userUid"), equalTo(uid));
-      const tFn = (s) => { const a = []; s.forEach((c) => a.push({ txId: c.key, ...c.val() })); state.topups = a.sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0)); renderTopupHistory(); };
-      onValue(tQ, tFn); state.userUnsubs.push({ r: tQ, fn: tFn });
-
-      const cQ = query(ref(db, "chats"), orderByChild("userUid"), equalTo(uid));
-      const cFn = (s) => { const a = []; s.forEach((c) => a.push(c.val())); state.chats = a.sort((x, y) => (x.createdAt || 0) - (y.createdAt || 0)); renderChat(); };
-      onValue(cQ, cFn); state.userUnsubs.push({ r: cQ, fn: cFn });
-    }
-
-    function enterStore(isDemo) {
-      state.demoMode = isDemo;
-      $("demoPill").classList.toggle("hidden", !isDemo);
-      $("authGateScreen").classList.add("hidden"); $("mainAppShell").classList.remove("hidden"); $("mainAppShell").classList.add("flex");
-      state.navStack = ["view-home"]; renderView("view-home");
-      renderBalances(); renderHomeGames(); renderAllGames(); renderOrders(); renderTopupHistory(); renderAlertsAndSupport(); renderGiveawayAndRules(); renderChat();
-    }
-
-    if (auth) {
-      onAuthStateChanged(auth, (user) => {
-        state.user = user || null;
-        if (user) { attachUserSubs(user.uid); enterStore(false); }
-        else if (!state.demoMode) { $("mainAppShell").classList.add("hidden"); $("authGateScreen").classList.remove("hidden"); }
-      });
-    }
-
-    $("enterDemoModeBtn").addEventListener("click", () => {
-      state.profile = { uid: "demo-uid-001", displayName: "TharGyi", email: "demo.gamer@gmail.com", walletBalance: 25000, status: "active" };
-      state.orders = [{ orderId: "SZ-1001", game: "MLBB", packageName: "86 Diamonds", playerId: "12345678", price: 5200, status: "Pending", createdAt: Date.now() }];
-      state.topups = [{ txId: "t-1", amount: 15000, status: "Approved", createdAt: Date.now() }];
-      state.alerts = [{ id: "a1", title: "Welcome", body: "SafeZone Ready", createdAt: Date.now() }];
-      state.chats = [{ sender: "admin", text: "မင်္ဂလာပါ", createdAt: Date.now() }];
-      enterStore(true);
-    });
-
-    $("modeLoginBtn").addEventListener("click", () => { state.authMode = "login"; $("gateNameWrap").classList.add("hidden"); $("gateAuthSubmitBtn").textContent = "Login & Enter Store"; });
-    $("modeCreateBtn").addEventListener("click", () => { state.authMode = "create"; $("gateNameWrap").classList.remove("hidden"); $("gateAuthSubmitBtn").textContent = "Create Account & Enter"; });
     $("gateAuthForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!auth || !db) return showToast("Firebase config မထည့်ရသေးပါ။ Demo Mode သုံးပါ။", true);
-      const email = $("gateEmailInput").value.trim(), pass = $("gatePasswordInput").value, name = $("gateNameInput").value.trim();
-      try {
-        if (state.authMode === "create") {
-          const cred = await createUserWithEmailAndPassword(auth, email, pass);
-          if (name) await updateProfile(cred.user, { displayName: name });
-          await set(ref(db, `users/${cred.user.uid}`), { displayName: name || email.split("@")[0], email, walletBalance: 0, status: "active", createdAt: Date.now() });
-        } else { await signInWithEmailAndPassword(auth, email, pass); }
-      } catch (err) { showToast(err.message, true); }
+      if (!auth) return toast("Firebase config not set. Use Demo Mode.");
+      await signInWithEmailAndPassword(auth, $("gateEmailInput").value.trim(), $("gatePasswordInput").value);
     });
+    $("enterDemoModeBtn").addEventListener("click", () => { state.profile.walletBalance = 25000; enterApp(true); });
+    $("navTopupBtn").addEventListener("click", () => showPanel("topupForm"));
+    $("navOrdersBtn").addEventListener("click", () => showPanel("ordersList"));
+    $("navChatBtn").addEventListener("click", () => showPanel("chatPanel"));
+    $("panel-home").addEventListener("click", () => showPanel("panel-home"));
 
-    $("gateResetBtn").addEventListener("click", async () => {
-      const email = $("gateEmailInput").value.trim();
-      if (!email) return showToast("Gmail ထည့်ပါ။", true);
-      if (!auth) return showToast("Demo Mode မှာ Reset မပို့နိုင်ပါ။", true);
-      try { await sendPasswordResetEmail(auth, email); showToast("Reset link ပို့ပြီးပါပြီ။"); } catch (err) { showToast(err.message, true); }
-    });
-
-    $("stepProceedSummaryBtn").addEventListener("click", () => {
-      if (!state.selectedPkg) return showToast("Package ရွေးပါ။", true);
-      $("stepZoneIdWrap").classList.toggle("hidden", state.selectedServer.needsZone === false);
-      $("summaryPkgName").textContent = state.selectedPkg.name;
-      $("summaryPkgUnitPrice").textContent = fmtKs(state.selectedPkg.price);
-      $("summaryQtyVal").textContent = String(state.orderQty);
-      $("summaryTotalPrice").textContent = fmtKs(state.selectedPkg.price * state.orderQty);
-      navigateTo("view-game-summary");
-    });
-    $("qtyMinusBtn").addEventListener("click", () => { state.orderQty = Math.max(1, state.orderQty - 1); $("summaryQtyVal").textContent = String(state.orderQty); $("summaryTotalPrice").textContent = fmtKs(state.selectedPkg.price * state.orderQty); });
-    $("qtyPlusBtn").addEventListener("click", () => { state.orderQty = Math.min(99, state.orderQty + 1); $("summaryQtyVal").textContent = String(state.orderQty); $("summaryTotalPrice").textContent = fmtKs(state.selectedPkg.price * state.orderQty); });
-    $("stepCheckIgnBtn").addEventListener("click", () => {
-      const pid = $("stepPlayerIdInput").value.trim(), sid = $("stepZoneIdInput").value.trim();
-      if (!pid) return showToast("Player ID ထည့်ပါ။", true);
-      $("stepIgnLabel").textContent = `ID: ${pid}${sid ? ` (${sid})` : ""}`;
-    });
-    $("stepConfirmToCheckoutBtn").addEventListener("click", () => {
-      const pid = $("stepPlayerIdInput").value.trim(), zid = $("stepZoneIdInput").value.trim();
-      if (!pid || (state.selectedServer.needsZone !== false && !zid)) return showToast("ID ဖြည့်ပါ။", true);
-      const total = state.selectedPkg.price * state.orderQty;
-      $("checkoutItemLabel").textContent = `${state.game} • ${state.selectedPkg.name} × ${state.orderQty}`;
-      $("checkoutSubtotalText").textContent = fmtKs(total); $("checkoutTotalText").textContent = fmtKs(total);
-      $("checkoutIgnText").textContent = $("stepIgnLabel").textContent;
-      $("checkoutPlayerIdText").textContent = pid; $("checkoutZoneIdText").textContent = zid;
-      $("checkoutZoneRow").classList.toggle("hidden", state.selectedServer.needsZone === false);
-      $("checkoutWalletStatusHint").textContent = state.profile.walletBalance >= total ? "Wallet လုံလောက်ပါသည်။" : "Wallet မလုံလောက်ပါ။ Top-up ဖြည့်ပါ။";
-      navigateTo("view-game-checkout");
-    });
-    $("checkoutTopupShortcutBtn").addEventListener("click", () => navigateTo("view-topup"));
-    $("checkoutPayBtn").addEventListener("click", async () => {
-      if (state.profile.status === "banned") return showToast("Account is banned.", true);
-      const total = state.selectedPkg.price * state.orderQty;
-      if (state.profile.walletBalance < total) return navigateTo("view-topup");
+    document.querySelectorAll(".buy-pkg-btn").forEach((btn) => btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      if (state.profile.status === "banned") return toast("Account banned");
+      const price = Number(btn.dataset.price), cost = Number(btn.dataset.cost);
+      if (state.profile.walletBalance < price) return toast("Insufficient wallet balance");
       const uid = state.user?.uid || state.profile.uid;
-      const orderObj = {
-        userUid: uid, userEmail: state.profile.email, customerName: state.profile.displayName,
-        game: state.game, server: state.selectedServer.label, packageName: `${state.selectedPkg.name} × ${state.orderQty}`,
-        playerId: $("stepPlayerIdInput").value.trim(), serverId: $("stepZoneIdInput").value.trim(),
-        price: total, cost: Number(state.selectedPkg.cost || total) * state.orderQty,
-        paymentMethod: "WALLET", paidViaWallet: true, status: "Pending", createdAt: Date.now()
-      };
+      const order = { userUid: uid, customerName: state.profile.displayName, game: btn.dataset.game, packageName: btn.dataset.pkg, price, cost, status: "Pending", createdAt: Date.now() };
       if (state.demoMode || !db) {
-        state.profile.walletBalance -= total; state.orders.unshift({ orderId: `ord-${Date.now()}`, ...orderObj });
-        renderBalances(); renderOrders();
+        state.profile.walletBalance -= price;
+        $("topWalletAmount").textContent = `${state.profile.walletBalance.toLocaleString()} Ks`;
+        $("ordersList").innerHTML += `<div>${order.game} • ${order.packageName} • Pending</div>`;
       } else {
-        const refNew = push(ref(db, "orders")); orderObj.orderId = refNew.key;
-        await set(refNew, orderObj);
-        await update(ref(db, `users/${uid}`), { walletBalance: state.profile.walletBalance - total });
+        const r = push(ref(db, "orders")); order.orderId = r.key; await set(r, order);
+        await update(ref(db, `users/${uid}`), { walletBalance: state.profile.walletBalance - price });
       }
-      showToast("Order တင်ပြီးပါပြီ။"); navigateTo("view-orders");
-    });
+      toast("Order submitted");
+    }));
 
-    $("fullTopupSlipFile").addEventListener("change", (e) => {
+    $("topupSlipFile").addEventListener("change", (e) => {
       const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader(); r.onload = () => { state.slipDataUrl = String(r.result || ""); $("slipPreviewImg").src = state.slipDataUrl; $("slipPreviewImg").classList.remove("hidden"); $("slipUploadPrompt").classList.add("hidden"); };
-      r.readAsDataURL(f);
+      const rd = new FileReader(); rd.onload = () => { state.slipUrl = String(rd.result || ""); }; rd.readAsDataURL(f);
     });
-    $("fullTopupForm").addEventListener("submit", async (e) => {
+    $("topupForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const amount = Number($("fullTopupAmount").value || 0);
-      if (amount < MIN_TOPUP) return showToast(`အနည်းဆုံး ${fmtKs(MIN_TOPUP)} ဖြည့်ပါ။`, true);
-      if (!state.slipDataUrl) return showToast("Screenshot ထည့်ပါ။", true);
+      const amount = Number($("topupAmount").value || 0);
       const uid = state.user?.uid || state.profile.uid;
-      const tx = { userUid: uid, userEmail: state.profile.email, customerName: state.profile.displayName, amount, status: state.demoMode ? "Approved" : "Pending", slipUrl: state.slipDataUrl, createdAt: Date.now() };
-      if (state.demoMode || !db) { state.topups.unshift({ txId: `top-${Date.now()}`, ...tx }); state.profile.walletBalance += amount; renderBalances(); renderTopupHistory(); }
-      else { const r = push(ref(db, "walletTopups")); tx.txId = r.key; await set(r, tx); }
-      state.slipDataUrl = ""; $("slipPreviewImg").classList.add("hidden"); $("slipUploadPrompt").classList.remove("hidden"); $("fullTopupForm").reset();
-      showToast("ငွေဖြည့်လွှာ တင်ပြီးပါပြီ။"); navigateTo("view-topup-history");
+      const tx = { userUid: uid, customerName: state.profile.displayName, amount, slipUrl: state.slipUrl, status: "Pending", createdAt: Date.now() };
+      if (state.demoMode || !db) { state.profile.walletBalance += amount; toast("Demo top-up added"); }
+      else { const r = push(ref(db, "walletTopups")); tx.txId = r.key; await set(r, tx); toast("Top-up submitted"); }
+      e.target.reset();
     });
 
-    $("supportChatForm").addEventListener("submit", async (e) => {
+    $("chatForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const text = $("supportChatInput").value.trim(); if (!text) return;
-      const msg = { userUid: state.user?.uid || state.profile.uid, customerName: state.profile.displayName, sender: "user", text, createdAt: Date.now() };
-      if (state.demoMode || !db) { state.chats.push(msg); renderChat(); } else { await set(push(ref(db, "chats")), msg); }
-      $("supportChatInput").value = "";
-    });
-
-    document.querySelectorAll(".step-back-btn").forEach((b) => b.addEventListener("click", stepBack));
-    $("cardWalletBtn").addEventListener("click", () => navigateTo("view-topup"));
-    $("cardOrdersBtn").addEventListener("click", () => navigateTo("view-orders"));
-    $("cardGiveawayBtn").addEventListener("click", () => navigateTo("view-giveaway"));
-    $("cardSupportBtn").addEventListener("click", () => navigateTo("view-support"));
-    $("viewAllGamesBtn").addEventListener("click", () => navigateTo("view-all-games"));
-    $("openNotiPageBtn").addEventListener("click", () => navigateTo("view-noti"));
-    $("openMenuPageBtn").addEventListener("click", () => navigateTo("view-menu"));
-    $("topupHistoryShortcutBtn").addEventListener("click", () => navigateTo("view-topup-history"));
-    $("topupHistoryAddMoreBtn").addEventListener("click", () => navigateTo("view-topup"));
-    $("menuItemAccountBtn").addEventListener("click", () => navigateTo("view-account"));
-    $("menuItemWalletBtn").addEventListener("click", () => navigateTo("view-topup"));
-    $("menuItemTopupHistoryBtn").addEventListener("click", () => navigateTo("view-topup-history"));
-    $("menuItemOrdersBtn").addEventListener("click", () => navigateTo("view-orders"));
-    $("menuItemSupportBtn").addEventListener("click", () => navigateTo("view-support"));
-    $("menuItemAdminChatBtn").addEventListener("click", () => navigateTo("view-chat"));
-    $("menuItemRulesBtn").addEventListener("click", () => navigateTo("view-rules"));
-    $("menuLogoutBtn").addEventListener("click", async () => { if (auth) await signOut(auth); state.demoMode = false; $("mainAppShell").classList.add("hidden"); $("authGateScreen").classList.remove("hidden"); });
-    $("accountSendResetBtn").addEventListener("click", async () => {
+      const text = $("chatInput").value.trim(); if (!text) return;
       const uid = state.user?.uid || state.profile.uid;
-      if (db) await set(push(ref(db, "accountRequests")), { uid, userName: state.profile.displayName, type: "Forgot Password", detail: state.profile.email, status: "pending", createdAt: Date.now() });
-      showToast("Reset request ပို့ပြီးပါပြီ။");
+      const msg = { userUid: uid, customerName: state.profile.displayName, sender: "user", text, createdAt: Date.now() };
+      if (state.demoMode || !db) $("chatBox").innerHTML += `<div><b>user:</b> ${text}</div>`;
+      else await set(push(ref(db, "chats")), msg);
+      $("chatInput").value = "";
     });
-    $("copyUidBtn").addEventListener("click", () => { navigator.clipboard?.writeText(state.profile.uid); showToast("UID copied"); });
-    $("notiTabNewBtn").addEventListener("click", () => { state.notiTab = "new"; renderAlertsAndSupport(); });
-    $("notiTabReadBtn").addEventListener("click", () => { state.notiTab = "read"; renderAlertsAndSupport(); });
-    document.querySelectorAll(".topup-filter-pill").forEach((b) => b.addEventListener("click", () => { state.topupFilter = b.dataset.topupFilter; renderTopupHistory(); }));
-    document.querySelectorAll(".order-filter-pill").forEach((b) => b.addEventListener("click", () => { state.orderFilter = b.dataset.orderFilter; renderOrders(); }));
-    $("orderSearchInput").addEventListener("input", (e) => { state.orderSearchQuery = e.target.value; renderOrders(); });
-    $("orderSearchBtn").addEventListener("click", renderOrders);
-    $("gameSearchInput").addEventListener("input", renderAllGames);
-    $("clearGameSearchBtn").addEventListener("click", () => { $("gameSearchInput").value = ""; renderAllGames(); });
-    const toggleTheme = () => applyTheme(state.theme === "dark" ? "light" : "dark");
-    $("authThemeSwitch").addEventListener("click", toggleTheme); $("menuThemeSwitch").addEventListener("click", toggleTheme);
-    const toggleLang = () => { state.lang = state.lang === "my" ? "en" : "my"; localStorage.setItem("sz_lang", state.lang); $("authLangLabel").textContent = state.lang === "my" ? "EN" : "MY"; $("homeLangLabel").textContent = state.lang === "my" ? "EN" : "MY"; $("menuLangBtnText").textContent = state.lang === "my" ? "English" : "မြန်မာ"; renderHomeGames(); };
-    $("authLangToggleBtn").addEventListener("click", toggleLang); $("homeLangToggleBtn").addEventListener("click", toggleLang); $("menuLangToggleBtn").addEventListener("click", toggleLang);
-
-    $("copyrightYear").textContent = String(new Date().getFullYear());
-    applyTheme(state.theme);
-    attachPublicListeners();
-    lucide.createIcons();
   </script>
 </body>
 </html>
