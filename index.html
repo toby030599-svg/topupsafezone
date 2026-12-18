@@ -12,7 +12,7 @@
       --bg-top: #1d2b64;
       --bg-card-top: rgba(19, 29, 66, 0.96);
       --bg-card-bot: rgba(9, 14, 34, 0.98);
-      --border-card: rgba(125, 211, 252, 0.28);
+      --border-card: rgba(125, 211, 252, 0.25);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --surface-dark: #060a1b;
@@ -25,7 +25,7 @@
       --bg-top: #f8fafc;
       --bg-card-top: rgba(255, 255, 255, 0.96);
       --bg-card-bot: rgba(241, 245, 249, 0.98);
-      --border-card: rgba(79, 70, 229, 0.22);
+      --border-card: rgba(79, 70, 229, 0.2);
       --text-main: #0f172a;
       --text-muted: #475569;
       --surface-dark: #f1f5f9;
@@ -37,7 +37,7 @@
       scroll-behavior: smooth;
       overflow-x: hidden;
       overflow-y: auto;
-      -webkit-tap-highlight-color: transparent;
+      -webkit-tap-highlight-color: transparent !important;
     }
 
     body {
@@ -74,24 +74,31 @@
       user-select: none !important;
     }
 
-    /* Tactile button press feedback so user immediately feels & sees every tap */
+    /* Disable sticky hover borders on touch devices & avoid purple border lock */
+    @media (hover: hover) {
+      .vivid-card:hover {
+        border-color: rgba(125, 211, 252, 0.45);
+      }
+      .nav-pill-btn:hover {
+        border-color: rgba(125, 211, 252, 0.6);
+        background: linear-gradient(135deg, rgba(30, 41, 92, 0.98), rgba(29, 78, 216, 0.75));
+      }
+    }
+
+    /* Tactile press feedback only while actively pressed */
     button,
     a,
     .tactile-btn {
-      transition: transform 0.11s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+      transition: transform 0.1s ease, filter 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
       cursor: pointer;
     }
-    button:active,
-    a:active,
-    .tactile-btn:active,
     button.is-tapped,
     .tactile-btn.is-tapped {
-      transform: scale(0.95) !important;
-      filter: brightness(1.14) !important;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45), 0 6px 16px -4px rgba(56, 189, 248, 0.45) !important;
+      transform: scale(0.96);
+      filter: brightness(1.12);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.4);
     }
 
-    /* Horizontal scroll strip for order filter pills (allows dragging/swiping horizontally) */
     .order-filter-scroll {
       display: flex;
       align-items: center;
@@ -116,7 +123,10 @@
     }
 
     .vivid-card {
-      box-shadow: 0 10px 26px -14px rgba(56, 189, 248, 0.3);
+      background: linear-gradient(145deg, var(--bg-card-top), var(--bg-card-bot));
+      border: 1px solid var(--border-card);
+      box-shadow: 0 10px 26px -14px rgba(56, 189, 248, 0.25);
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.25s ease;
     }
 
     .banner-vivid {
@@ -218,14 +228,6 @@
       background: linear-gradient(90deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
       color: #060b1e !important;
     }
-    .vivid-card {
-      background: linear-gradient(145deg, var(--bg-card-top), var(--bg-card-bot));
-      border: 1px solid var(--border-card);
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.25s ease;
-    }
-    .vivid-card:hover {
-      border-color: rgba(192, 132, 252, 0.72);
-    }
 
     .nav-pill-btn {
       display: inline-flex;
@@ -239,10 +241,6 @@
       font-weight: 700;
       color: #bae6fd;
       transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .nav-pill-btn:hover {
-      border-color: rgba(192, 132, 252, 0.7);
-      background: linear-gradient(135deg, rgba(30, 41, 92, 0.98), rgba(49, 46, 129, 0.92));
     }
 
     .theme-switch-track {
@@ -353,6 +351,24 @@
       color: #1e293b !important;
       border: 1px solid #cbd5e1 !important;
     }
+
+    /* Hover-to-reveal details without down-arrow chevrons */
+    .hover-reveal-card {
+      cursor: pointer;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+    .hover-reveal-card:hover,
+    .hover-reveal-card.is-revealed {
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 8px 24px -8px rgba(56, 189, 248, 0.28);
+    }
+    .hover-reveal-detail {
+      display: none;
+    }
+    .hover-reveal-card:hover .hover-reveal-detail,
+    .hover-reveal-card.is-revealed .hover-reveal-detail {
+      display: block;
+    }
   </style>
 </head>
 <body class="flex min-h-dvh flex-col">
@@ -396,7 +412,7 @@
 
       <div class="mb-4 grid grid-cols-2 gap-2 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-1">
         <button id="modeLoginBtn" type="button" class="vivid-btn rounded-xl py-2 text-xs font-extrabold">Login</button>
-        <button id="modeCreateBtn" type="button" class="rounded-xl py-2 text-xs font-semibold text-slate-300 hover:text-white">Create Account</button>
+        <button id="modeCreateBtn" type="button" class="rounded-xl py-2 text-xs font-semibold text-slate-300">Create Account</button>
       </div>
 
       <form id="gateAuthForm" class="space-y-3">
@@ -412,17 +428,17 @@
           <label id="lblPassword" class="mb-1 block text-xs font-medium text-slate-300">Password</label>
           <input id="gatePasswordInput" type="password" required minlength="6" placeholder="••••••••" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-sky-300 focus:outline-none" />
         </div>
-        <button id="gateAuthSubmitBtn" type="submit" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black shadow-lg shadow-indigo-500/20 hover:opacity-95">
+        <button id="gateAuthSubmitBtn" type="submit" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black shadow-lg shadow-indigo-500/20">
           Login & Enter Store
         </button>
       </form>
 
-      <button id="gateResetBtn" type="button" class="mt-3 w-full text-center text-xs font-semibold text-sky-300 hover:underline">
+      <button id="gateResetBtn" type="button" class="mt-3 w-full text-center text-xs font-semibold text-sky-300">
         Forgot password
       </button>
 
       <div class="mt-4 border-t border-indigo-400/20 pt-3.5">
-        <button id="enterDemoModeBtn" type="button" class="w-full rounded-xl border border-amber-300/35 bg-amber-400/15 py-2 text-xs font-extrabold text-amber-200 hover:bg-amber-400/25">
+        <button id="enterDemoModeBtn" type="button" class="w-full rounded-xl border border-amber-300/35 bg-amber-400/15 py-2 text-xs font-extrabold text-amber-200">
           ⚡ Enter Demo Mode
         </button>
       </div>
@@ -461,16 +477,16 @@
               <span id="topWalletAmount" class="whitespace-nowrap">0 Ks +</span>
             </div>
 
-            <button id="homeLangToggleBtn" type="button" title="Switch Language" class="flex h-8 items-center justify-center rounded-full border border-indigo-400/30 bg-[#111b44] px-2 text-[10px] font-extrabold text-sky-200 hover:bg-indigo-900/60">
+            <button id="homeLangToggleBtn" type="button" title="Switch Language" class="flex h-8 items-center justify-center rounded-full border border-indigo-400/30 bg-[#111b44] px-2 text-[10px] font-extrabold text-sky-200">
               <span id="homeLangLabel">EN</span>
             </button>
 
-            <button id="openNotiPageBtn" type="button" title="Service & Maintenance Alerts" class="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#111b44] text-amber-300 hover:bg-indigo-900/60">
+            <button id="openNotiPageBtn" type="button" title="Service & Maintenance Alerts" class="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#111b44] text-amber-300">
               <i data-lucide="bell" class="h-4 w-4"></i>
               <span id="notiBadgeCount" class="hidden absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-black text-white">0</span>
             </button>
 
-            <button id="openMenuPageBtn" type="button" title="Menu" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#111b44] text-purple-200 hover:bg-indigo-900/60">
+            <button id="openMenuPageBtn" type="button" title="Menu" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#111b44] text-purple-200">
               <i data-lucide="menu" class="h-4 w-4"></i>
             </button>
           </div>
@@ -575,7 +591,7 @@
       <section class="space-y-3 pt-1">
         <div class="flex items-center justify-between">
           <h2 id="homeGamesHeading" class="text-sm font-black tracking-wide text-white sm:text-base">TOP UP GAMES</h2>
-          <button id="viewAllGamesBtn" type="button" class="inline-flex items-center gap-1 rounded-xl border border-sky-300/35 bg-[#111b44] px-3 py-1 text-[11px] font-bold text-sky-200 hover:border-purple-300/60 hover:bg-indigo-900/50">
+          <button id="viewAllGamesBtn" type="button" class="inline-flex items-center gap-1 rounded-xl border border-sky-300/35 bg-[#111b44] px-3 py-1 text-[11px] font-bold text-sky-200">
             <span id="viewAllBtnText">View All</span>
             <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
           </button>
@@ -605,7 +621,7 @@
             placeholder="Game name အစ စာလုံးဖြင့် ရှာရန် (e.g. M, P, F)..."
             class="w-full rounded-xl border border-indigo-400/30 py-2 pl-9 pr-8 text-xs focus:border-sky-300 focus:outline-none"
           />
-          <button id="clearGameSearchBtn" type="button" title="Clear" class="hidden absolute right-2.5 text-slate-400 hover:text-white">
+          <button id="clearGameSearchBtn" type="button" title="Clear" class="hidden absolute right-2.5 text-slate-400">
             <i data-lucide="x" class="h-4 w-4"></i>
           </button>
         </div>
@@ -647,7 +663,7 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2 border-t border-indigo-400/20 pt-3">
           <div class="flex items-center gap-2">
-            <button id="gameCheckIgnBtn" type="button" class="rounded-lg border border-sky-300/40 bg-sky-400/15 px-3 py-1 text-xs font-semibold text-sky-200 hover:bg-sky-400/25">
+            <button id="gameCheckIgnBtn" type="button" class="rounded-lg border border-sky-300/40 bg-sky-400/15 px-3 py-1 text-xs font-semibold text-sky-200">
               Check IGN
             </button>
             <span id="gameIgnLabel" class="text-xs text-slate-300/75">IGN not checked</span>
@@ -727,13 +743,13 @@
                     <p id="wavePhoneText" class="font-mono text-sm font-black text-white">09779877940</p>
                     <p id="waveNameText" class="truncate text-xs font-semibold text-sky-300">Thet Tun Zaw</p>
                   </div>
-                  <button type="button" data-copy-phone="09779877940" class="shrink-0 rounded-xl bg-sky-500 px-3.5 py-1.5 text-xs font-black text-slate-950 hover:bg-sky-400">
+                  <button type="button" data-copy-phone="09779877940" class="shrink-0 rounded-xl bg-sky-500 px-3.5 py-1.5 text-xs font-black text-slate-950">
                     Copy
                   </button>
                 </div>
                 <button type="button" data-open-qr="wave" class="flex w-full items-center justify-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#070b1e] py-1.5 text-xs font-bold text-slate-200">
                   <i data-lucide="qr-code" class="h-3.5 w-3.5 text-sky-300"></i>
-                  <span>QR ကြည့်ရန်</span>
+                  <span class="lbl-qr-view">QR ကြည့်ရန်</span>
                 </button>
               </div>
             </div>
@@ -751,13 +767,13 @@
                     <p id="kpayPhoneText" class="font-mono text-sm font-black text-white">09779877940</p>
                     <p id="kpayNameText" class="truncate text-xs font-semibold text-sky-300">Thet Tun Zaw</p>
                   </div>
-                  <button type="button" data-copy-phone="09779877940" class="shrink-0 rounded-xl bg-sky-500 px-3.5 py-1.5 text-xs font-black text-slate-950 hover:bg-sky-400">
+                  <button type="button" data-copy-phone="09779877940" class="shrink-0 rounded-xl bg-sky-500 px-3.5 py-1.5 text-xs font-black text-slate-950">
                     Copy
                   </button>
                 </div>
                 <button type="button" data-open-qr="kpay" class="flex w-full items-center justify-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#070b1e] py-1.5 text-xs font-bold text-slate-200">
                   <i data-lucide="qr-code" class="h-3.5 w-3.5 text-sky-300"></i>
-                  <span>QR ကြည့်ရန်</span>
+                  <span class="lbl-qr-view">QR ကြည့်ရန်</span>
                 </button>
               </div>
             </div>
@@ -784,12 +800,12 @@
       </form>
     </section>
 
-    <!-- FULL SCREEN PAGE: WALLET TOP-UP HISTORY (Styled with check icon, amount, date, status badge & expandable arrow) -->
+    <!-- FULL SCREEN PAGE: WALLET TOP-UP HISTORY (No down arrow; hover/tap reveals details) -->
     <section id="view-topup-history" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="vivid-card overflow-hidden rounded-3xl">
         <div class="space-y-3 bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 p-4 text-white">
           <div class="flex items-start gap-3">
-            <button type="button" class="step-back-btn flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white hover:bg-white/25">
+            <button type="button" class="step-back-btn flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
               <i data-lucide="arrow-left" class="h-4 w-4"></i>
             </button>
             <div>
@@ -801,24 +817,23 @@
           <div class="relative">
             <i data-lucide="calendar" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600"></i>
             <select id="topupDateFilter" class="w-full appearance-none rounded-xl border-0 bg-white py-2.5 pl-10 pr-9 text-xs font-bold text-slate-800 shadow-sm">
-              <option value="all">ရက်စွဲ အားလုံး</option>
-              <option value="today">ယနေ့ (Today)</option>
-              <option value="7d">နောက်ဆုံး ၇ ရက်</option>
-              <option value="30d">နောက်ဆုံး ၃၀ ရက်</option>
+              <option id="optDateAll" value="all">ရက်စွဲ အားလုံး</option>
+              <option id="optDateToday" value="today">ယနေ့ (Today)</option>
+              <option id="optDate7d" value="7d">နောက်ဆုံး ၇ ရက်</option>
+              <option id="optDate30d" value="30d">နောက်ဆုံး ၃၀ ရက်</option>
             </select>
-            <i data-lucide="chevron-down" class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600"></i>
           </div>
         </div>
 
         <div class="space-y-4 p-4">
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" data-topup-filter="all" class="topup-filter-pill filter-pill-active rounded-full px-4 py-1.5 text-xs font-extrabold">
+            <button type="button" data-topup-filter="all" id="topupFilterAll" class="topup-filter-pill filter-pill-active rounded-full px-4 py-1.5 text-xs font-extrabold">
               အားလုံး
             </button>
-            <button type="button" data-topup-filter="pending" class="topup-filter-pill filter-pill-idle rounded-full px-4 py-1.5 text-xs font-extrabold">
+            <button type="button" data-topup-filter="pending" id="topupFilterPending" class="topup-filter-pill filter-pill-idle rounded-full px-4 py-1.5 text-xs font-extrabold">
               စစ်ဆေးဆဲ
             </button>
-            <button type="button" data-topup-filter="approved" class="topup-filter-pill filter-pill-idle rounded-full px-4 py-1.5 text-xs font-extrabold">
+            <button type="button" data-topup-filter="approved" id="topupFilterApproved" class="topup-filter-pill filter-pill-idle rounded-full px-4 py-1.5 text-xs font-extrabold">
               အတည်ပြုပြီး
             </button>
           </div>
@@ -826,8 +841,8 @@
           <div id="fullWalletHistoryBox" class="space-y-2.5 text-xs"></div>
 
           <div class="pt-1">
-            <button id="topupHistoryAddMoreBtn" type="button" class="flex w-full items-center justify-center gap-1.5 rounded-xl bg-blue-600 py-3 text-sm font-black text-white shadow-md hover:bg-blue-500">
-              <span>+ ငွေထပ်ဖြည့်မည်</span>
+            <button id="topupHistoryAddMoreBtn" type="button" class="flex w-full items-center justify-center gap-1.5 rounded-xl bg-blue-600 py-3 text-sm font-black text-white shadow-md">
+              <span id="lblAddMoreTopup">+ ငွေထပ်ဖြည့်မည်</span>
             </button>
           </div>
         </div>
@@ -838,12 +853,12 @@
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: TRACK ORDER (Horizontal swipeable filter bar + Admin status auto-routing) -->
+    <!-- FULL SCREEN PAGE: TRACK ORDER (Hover/tap reveals details + horizontal swipeable filter pills) -->
     <section id="view-orders" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="vivid-card overflow-hidden rounded-3xl">
         <div class="flex items-center justify-between gap-2 bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 px-4 py-3.5 text-white">
           <div class="flex items-center gap-3">
-            <button type="button" class="step-back-btn flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25">
+            <button type="button" class="step-back-btn flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white">
               <i data-lucide="arrow-left" class="h-4 w-4"></i>
             </button>
             <h2 id="ordersPageTitle" class="text-base font-black text-white">ဝယ်ယူမှုမှတ်တမ်းများ</h2>
@@ -861,26 +876,25 @@
               placeholder="Game ID သို့ Order နံပါတ်"
               class="flex-1 rounded-xl border border-indigo-400/30 bg-[#1e293b] px-3.5 py-2.5 text-xs font-semibold text-white placeholder-slate-400 focus:border-blue-400 focus:outline-none"
             />
-            <button id="orderSearchBtn" type="button" class="shrink-0 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-black text-white hover:bg-blue-500">
+            <button id="orderSearchBtn" type="button" class="shrink-0 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-black text-white">
               ရှာမည်
             </button>
           </div>
 
-          <!-- Horizontal swipeable status filter pills -->
           <div id="orderFilterScrollBox" class="order-filter-scroll">
-            <button type="button" data-order-filter="all" class="order-filter-pill filter-pill-active shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold">
+            <button type="button" data-order-filter="all" id="orderFilterAll" class="order-filter-pill filter-pill-active shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold">
               အားလုံး
             </button>
-            <button type="button" data-order-filter="pending" class="order-filter-pill filter-pill-idle shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold">
+            <button type="button" data-order-filter="pending" id="orderFilterPending" class="order-filter-pill filter-pill-idle shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold">
               စောင့်ဆိုင်း
             </button>
-            <button type="button" data-order-filter="done" class="order-filter-pill filter-pill-idle shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold">
+            <button type="button" data-order-filter="done" id="orderFilterDone" class="order-filter-pill filter-pill-idle shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold">
               ထည့်ပြီး
             </button>
-            <button type="button" data-order-filter="failed" class="order-filter-pill filter-pill-idle shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold">
+            <button type="button" data-order-filter="failed" id="orderFilterFailed" class="order-filter-pill filter-pill-idle shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold">
               မအောင်မြင်
             </button>
-            <button type="button" data-order-filter="refunded" class="order-filter-pill filter-pill-idle shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold">
+            <button type="button" data-order-filter="refunded" id="orderFilterRefunded" class="order-filter-pill filter-pill-idle shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold">
               ပြန်အမ်းပြီး
             </button>
           </div>
@@ -894,7 +908,7 @@
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: GIVEAWAY AREA -->
+    <!-- FULL SCREEN PAGE: GIVEAWAY AREA (Hover/tap reveals info, no down arrows) -->
     <section id="view-giveaway" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="step-back-btn nav-pill-btn">
@@ -957,7 +971,7 @@
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: NOTIFICATIONS -->
+    <!-- FULL SCREEN PAGE: NOTIFICATIONS (Maintenance & Alerts reveal on hover/tap, no down arrow) -->
     <section id="view-noti" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="step-back-btn nav-pill-btn">
@@ -967,7 +981,7 @@
         <h2 id="notiPageTitle" class="text-base font-extrabold text-white">Inbox & Alerts</h2>
       </div>
 
-      <div id="maintenanceStatusCard" class="rounded-2xl border border-amber-300/30 bg-amber-400/10 p-4 text-xs text-amber-200"></div>
+      <div id="maintenanceStatusCard" class="hover-reveal-card rounded-2xl border border-amber-300/30 bg-amber-400/10 p-4 text-xs text-amber-200"></div>
 
       <div class="grid grid-cols-2 gap-2 rounded-2xl border border-indigo-400/25 bg-[#070b1e] p-1.5">
         <button id="notiTabNewBtn" type="button" class="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 py-2 text-xs font-black text-white shadow">
@@ -1000,7 +1014,7 @@
               <p id="lblAccountName" class="text-[11px] font-semibold text-slate-400">Name</p>
               <p id="accountDetailName" class="mt-0.5 text-sm font-bold text-white"></p>
             </div>
-            <button id="editNameToggleBtn" type="button" class="rounded-lg border border-sky-300/40 bg-sky-400/15 px-3 py-1 text-[11px] font-bold text-sky-200 hover:bg-sky-400/25">
+            <button id="editNameToggleBtn" type="button" class="rounded-lg border border-sky-300/40 bg-sky-400/15 px-3 py-1 text-[11px] font-bold text-sky-200">
               Edit
             </button>
           </div>
@@ -1016,7 +1030,7 @@
               <p id="lblAccountEmail" class="text-[11px] font-semibold text-slate-400">Gmail</p>
               <p id="accountDetailEmail" class="mt-0.5 text-sm font-semibold text-slate-200"></p>
             </div>
-            <button id="editEmailToggleBtn" type="button" class="rounded-lg border border-sky-300/40 bg-sky-400/15 px-3 py-1 text-[11px] font-bold text-sky-200 hover:bg-sky-400/25">
+            <button id="editEmailToggleBtn" type="button" class="rounded-lg border border-sky-300/40 bg-sky-400/15 px-3 py-1 text-[11px] font-bold text-sky-200">
               Edit
             </button>
           </div>
@@ -1032,7 +1046,7 @@
               <p id="lblAccountPassword" class="text-[11px] font-semibold text-slate-400">Password</p>
               <p class="mt-0.5 text-sm font-semibold tracking-widest text-slate-200">••••••••</p>
             </div>
-            <button id="editPasswordToggleBtn" type="button" class="rounded-lg border border-sky-300/40 bg-sky-400/15 px-3 py-1 text-[11px] font-bold text-sky-200 hover:bg-sky-400/25">
+            <button id="editPasswordToggleBtn" type="button" class="rounded-lg border border-sky-300/40 bg-sky-400/15 px-3 py-1 text-[11px] font-bold text-sky-200">
               Edit
             </button>
           </div>
@@ -1058,7 +1072,7 @@
                 <p id="descAccountForgot" class="mt-0.5 text-[11px] text-amber-100/80">Password reset link ကို ဤအကောင့်၏ Gmail သို့ ပို့ရန်</p>
               </div>
             </div>
-            <button id="accountSendResetBtn" type="button" class="shrink-0 rounded-xl border border-amber-300/50 bg-amber-300 px-3 py-1.5 text-[11px] font-black text-slate-950 hover:opacity-95">
+            <button id="accountSendResetBtn" type="button" class="shrink-0 rounded-xl border border-amber-300/50 bg-amber-300 px-3 py-1.5 text-[11px] font-black text-slate-950">
               Send Link
             </button>
           </div>
@@ -1066,7 +1080,7 @@
       </div>
     </section>
 
-    <!-- FULL SCREEN PAGE: STORE RULES & INFO -->
+    <!-- FULL SCREEN PAGE: STORE RULES & INFO (Hover/tap reveals info, no down arrows) -->
     <section id="view-rules" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
         <button type="button" class="step-back-btn nav-pill-btn">
@@ -1214,7 +1228,7 @@
           <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
         </button>
 
-        <button id="menuLogoutBtn" type="button" class="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl border border-rose-500/40 bg-rose-500/15 py-3 font-extrabold text-rose-300 hover:bg-rose-500/25">
+        <button id="menuLogoutBtn" type="button" class="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl border border-rose-500/40 bg-rose-500/15 py-3 font-extrabold text-rose-300">
           <i data-lucide="log-out" class="h-4 w-4"></i>
           <span id="menuLogoutText">Log Out</span>
         </button>
@@ -1330,26 +1344,48 @@
       ]
     };
 
-    const DEFAULT_RULES_ITEMS = [
-      {
-        id: "rule-1",
-        title: "Player ID နှင့် Server / Zone ID စစ်ဆေးမှု",
-        description: "Player ID နှင့် Server / Zone ID ကို မှန်ကန်စွာ စစ်ဆေးပြီးမှ ဝယ်ယူပါ။ မှားယွင်းထည့်သွင်းသော ID များအတွက် ပြန်အမ်းရန် ခက်ခဲနိုင်ပါသည်။",
-        imageUrl: ""
-      },
-      {
-        id: "rule-2",
-        title: "Wallet Top-Up စည်းမျဉ်း",
-        description: "Wallet Top-Up ပြုလုပ်ရာတွင် 09779877940 (Thet Tun Zaw) သို့ ငွေလွှဲပြီး ငွေလွှဲ ID ပါဝင်သော Screenshot အပြည့်အစုံကို တင်ပေးပါ။",
-        imageUrl: ""
-      },
-      {
-        id: "rule-3",
-        title: "အကူအညီ ရယူခြင်း",
-        description: "ကြန့်ကြာမှု သို့မဟုတ် အကူအညီ လိုအပ်ပါက Support သို့မဟုတ် Admin Chat မှ ၂၄ နာရီ ဆက်သွယ်နိုင်ပါသည်။",
-        imageUrl: ""
-      }
-    ];
+    const DEFAULT_RULES_ITEMS = {
+      my: [
+        {
+          id: "rule-1",
+          title: "Player ID နှင့် Server / Zone ID စစ်ဆေးမှု",
+          description: "Player ID နှင့် Server / Zone ID ကို မှန်ကန်စွာ စစ်ဆေးပြီးမှ ဝယ်ယူပါ။ မှားယွင်းထည့်သွင်းသော ID များအတွက် ပြန်အမ်းရန် ခက်ခဲနိုင်ပါသည်။",
+          imageUrl: ""
+        },
+        {
+          id: "rule-2",
+          title: "Wallet Top-Up စည်းမျဉ်း",
+          description: "Wallet Top-Up ပြုလုပ်ရာတွင် 09779877940 (Thet Tun Zaw) သို့ ငွေလွှဲပြီး ငွေလွှဲ ID ပါဝင်သော Screenshot အပြည့်အစုံကို တင်ပေးပါ။",
+          imageUrl: ""
+        },
+        {
+          id: "rule-3",
+          title: "အကူအညီ ရယူခြင်း",
+          description: "ကြန့်ကြာမှု သို့မဟုတ် အကူအညီ လိုအပ်ပါက Support သို့မဟုတ် Admin Chat မှ ၂၄ နာရီ ဆက်သွယ်နိုင်ပါသည်။",
+          imageUrl: ""
+        }
+      ],
+      en: [
+        {
+          id: "rule-1",
+          title: "Player ID & Server / Zone ID Verification",
+          description: "Double-check your Player ID and Server / Zone ID before purchasing. Refunds are difficult for incorrectly entered IDs.",
+          imageUrl: ""
+        },
+        {
+          id: "rule-2",
+          title: "Wallet Top-Up Guidelines",
+          description: "Transfer to 09779877940 (Thet Tun Zaw) and upload a clear screenshot showing the full transfer reference/ID.",
+          imageUrl: ""
+        },
+        {
+          id: "rule-3",
+          title: "Customer Support",
+          description: "For delays or assistance, contact our team 24/7 via Support or Admin Chat.",
+          imageUrl: ""
+        }
+      ]
+    };
 
     const I18N = {
       my: {
@@ -1403,13 +1439,34 @@
         transferType: "ငွေလွှဲအမျိုးအစား",
         topupAmount: "ငွေပမာဏ ထည့်ရန် (အနည်းဆုံး 5,000 ကျပ်)",
         transferNumbers: "ငွေလွှဲနံပါတ်",
+        qrViewBtn: "QR ကြည့်ရန်",
         screenshotTitle: "Payment Screenshot ( ငွေလွှဲ Id ပါတဲ့ပုံ )",
         uploadTap: "ငွေလွှဲပုံထည့်ရန်နှိပ်ပါ",
         submitTopup: "ငွေဖြည့်လွှာ တင်မည်",
         topupHistoryTitle: "TopUp Order History",
+        recentCountPrefix: "နောက်ဆုံး",
+        countUnit: "ခု",
+        dateAll: "ရက်စွဲ အားလုံး",
+        dateToday: "ယနေ့ (Today)",
+        date7d: "နောက်ဆုံး ၇ ရက်",
+        date30d: "နောက်ဆုံး ၃၀ ရက်",
+        filterAll: "အားလုံး",
+        topupFilterPending: "စစ်ဆေးဆဲ",
+        topupFilterApproved: "အတည်ပြုပြီး",
+        statusDoneTopup: "ဖြည့်ပြီး",
+        statusPendingTopup: "စစ်ဆေးဆဲ",
+        addMoreTopup: "+ ငွေထပ်ဖြည့်မည်",
         noTopupHistory: "ငွေဖြည့်မှတ်တမ်း မရှိသေးပါ",
         ordersTitle: "ဝယ်ယူမှုမှတ်တမ်းများ",
+        orderSearchPlaceholder: "Game ID သို့ Order နံပါတ်",
+        orderSearchBtn: "ရှာမည်",
+        orderFilterPending: "စောင့်ဆိုင်း",
+        orderFilterDone: "ထည့်ပြီး",
+        orderFilterFailed: "မအောင်မြင်",
+        orderFilterRefunded: "ပြန်အမ်းပြီး",
+        orderCountPrefix: "Order",
         emptyOrders: "Order မရှိသေးပါ",
+        goGameBtn: "ဂိမ်းငွေ ဖြည့်မည်",
         giveawayTitle: "Giveaway Area",
         giveawayEmptyTitle: "🎁 Giveaway Area",
         giveawayEmptyDesc: "လက်ရှိတွင် Giveaway Event မစတင်သေးပါ။ Admin ဘက်မှ စတင်သည့်အခါ ဤနေရာတွင် ပေါ်လာပါမည်။",
@@ -1417,6 +1474,10 @@
         noPastGiveaways: "ယခင် Giveaway မှတ်တမ်း မရှိသေးပါ။",
         supportTitle: "Support",
         officialChannels: "Official Channels & Admin Links",
+        supportDescTitle: "Support ဆိုင်ရာ အချက်အလက်များ",
+        supportDescBody1: "• ငွေဖြည့်မှု ကြန့်ကြာခြင်း၊ Order ID မှားယွင်းခြင်း သို့မဟုတ် အကောင့်ဆိုင်ရာ အခက်အခဲများ ရှိပါက အထက်ပါ Official Telegram / Viber / Facebook Link များမှတစ်ဆင့် Admin ထံ ဆက်သွယ်နိုင်ပါသည်။",
+        supportDescBody2: "• အမြန်ဆုံး စစ်ဆေးပေးနိုင်ရန် ဆက်သွယ်သည့်အခါ သင်၏ Gmail၊ Player ID နှင့် ငွေလွှဲပြေစာ (Screenshot) ကို တစ်ပါတည်း ပေးပို့ပေးပါ။",
+        supportDescBody3: "• SafeZone Support Team မှ နေ့စဉ် ၂၄ နာရီ စစ်ဆေးဖြေရှင်းပေးနေပါသည်။",
         adminChatTitle: "Admin Chat",
         directChat: "Direct Chat with Admin",
         chatPlaceholder: "Admin ထံ စာပို့ရန်...",
@@ -1425,7 +1486,7 @@
         notiTitle: "Inbox & Alerts",
         notiTabNew: "New",
         notiTabRead: "Read",
-        serviceOkTitle: "✅ Service Status",
+        serviceOkTitle: "✓ Service Status",
         serviceOkDesc: "All services are running normally.",
         noNewAlerts: "မဖတ်ရသေးသော Noti အသစ် မရှိသေးပါ။",
         noReadAlerts: "ဖတ်ပြီးသား Noti မရှိသေးပါ။",
@@ -1511,13 +1572,34 @@
         transferType: "Transfer Type",
         topupAmount: "Amount (Min 5,000 MMK)",
         transferNumbers: "Transfer Numbers",
+        qrViewBtn: "View QR",
         screenshotTitle: "Payment Screenshot (with Transfer ID)",
         uploadTap: "Tap to upload payment screenshot",
         submitTopup: "Submit Top-Up",
         topupHistoryTitle: "TopUp Order History",
-        noTopupHistory: "ငွေဖြည့်မှတ်တမ်း မရှိသေးပါ",
-        ordersTitle: "ဝယ်ယူမှုမှတ်တမ်းများ",
-        emptyOrders: "Order မရှိသေးပါ",
+        recentCountPrefix: "Last",
+        countUnit: "items",
+        dateAll: "All Dates",
+        dateToday: "Today",
+        date7d: "Last 7 Days",
+        date30d: "Last 30 Days",
+        filterAll: "All",
+        topupFilterPending: "Pending",
+        topupFilterApproved: "Approved",
+        statusDoneTopup: "Completed",
+        statusPendingTopup: "Pending",
+        addMoreTopup: "+ Top Up More",
+        noTopupHistory: "No top-up history yet.",
+        ordersTitle: "Order History",
+        orderSearchPlaceholder: "Game ID or Order Number",
+        orderSearchBtn: "Search",
+        orderFilterPending: "Pending",
+        orderFilterDone: "Completed",
+        orderFilterFailed: "Failed",
+        orderFilterRefunded: "Refunded",
+        orderCountPrefix: "Order",
+        emptyOrders: "No orders yet.",
+        goGameBtn: "Top Up Game",
         giveawayTitle: "Giveaway Area",
         giveawayEmptyTitle: "🎁 Giveaway Area",
         giveawayEmptyDesc: "No active giveaway right now. Events started by Admin will show here.",
@@ -1525,6 +1607,10 @@
         noPastGiveaways: "No past giveaways yet.",
         supportTitle: "Support",
         officialChannels: "Official Channels & Admin Links",
+        supportDescTitle: "Support Information",
+        supportDescBody1: "• For delayed top-ups, wrong Order IDs, or account issues, reach out to Admin via our official Telegram, Viber, or Facebook links above.",
+        supportDescBody2: "• For faster verification, please include your Gmail, Player ID, and payment screenshot when contacting support.",
+        supportDescBody3: "• SafeZone Support Team assists customers 24/7.",
         adminChatTitle: "Admin Chat",
         directChat: "Direct Chat with Admin",
         chatPlaceholder: "Send a message to Admin...",
@@ -1533,7 +1619,7 @@
         notiTitle: "Inbox & Alerts",
         notiTabNew: "New",
         notiTabRead: "Read",
-        serviceOkTitle: "✅ Service Status",
+        serviceOkTitle: "✓ Service Status",
         serviceOkDesc: "All services are running normally.",
         noNewAlerts: "No unread notifications.",
         noReadAlerts: "No read notifications yet.",
@@ -1629,10 +1715,10 @@
       readAlertIds: loadReadAlertIds(),
       pendingReadIds: [],
       notiTab: "new",
-      expandedAlertId: null,
+      revealedAlertId: null,
       contacts: { ...DEFAULT_CONTACTS },
       giveaway: { enabled: false, title: "", details: "", prize: "", imageUrl: "", history: [] },
-      rules: [...DEFAULT_RULES_ITEMS],
+      rules: [...DEFAULT_RULES_ITEMS.my],
       maintenance: { active: false, message: "" },
       authMode: "login",
       userUnsubs: []
@@ -1641,11 +1727,10 @@
     const $ = (id) => document.getElementById(id);
     const t = (key) => I18N[state.lang][key] ?? I18N.my[key] ?? "";
 
-    // Subtle tactile audio click so every button tap feels responsive
     function playTapFeedback(el) {
       if (!el) return;
       el.classList.add("is-tapped");
-      setTimeout(() => el.classList.remove("is-tapped"), 160);
+      setTimeout(() => el.classList.remove("is-tapped"), 140);
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
@@ -1716,7 +1801,7 @@
       state.pendingReadIds.forEach((id) => setIds.add(id));
       state.readAlertIds = Array.from(setIds);
       state.pendingReadIds = [];
-      state.expandedAlertId = null;
+      state.revealedAlertId = null;
       saveReadAlertIds(state.readAlertIds);
       updateAlertBadge();
       renderNotiPage();
@@ -1905,16 +1990,38 @@
       $("lblTransferType").textContent = t("transferType");
       $("lblTopupAmount").textContent = t("topupAmount");
       $("lblTransferNumbers").textContent = t("transferNumbers");
+      document.querySelectorAll(".lbl-qr-view").forEach((el) => (el.textContent = t("qrViewBtn")));
       $("lblScreenshotTitle").textContent = t("screenshotTitle");
       $("lblUploadTap").textContent = t("uploadTap");
       $("submitTopupBtn").textContent = t("submitTopup");
 
       $("topupHistoryPageTitle").textContent = t("topupHistoryTitle");
+      $("optDateAll").textContent = t("dateAll");
+      $("optDateToday").textContent = t("dateToday");
+      $("optDate7d").textContent = t("date7d");
+      $("optDate30d").textContent = t("date30d");
+      $("topupFilterAll").textContent = t("filterAll");
+      $("topupFilterPending").textContent = t("topupFilterPending");
+      $("topupFilterApproved").textContent = t("topupFilterApproved");
+      $("lblAddMoreTopup").textContent = t("addMoreTopup");
+
       $("ordersPageTitle").textContent = t("ordersTitle");
+      $("orderSearchInput").placeholder = t("orderSearchPlaceholder");
+      $("orderSearchBtn").textContent = t("orderSearchBtn");
+      $("orderFilterAll").textContent = t("filterAll");
+      $("orderFilterPending").textContent = t("orderFilterPending");
+      $("orderFilterDone").textContent = t("orderFilterDone");
+      $("orderFilterFailed").textContent = t("orderFilterFailed");
+      $("orderFilterRefunded").textContent = t("orderFilterRefunded");
 
       $("giveawayPageTitle").textContent = t("giveawayTitle");
       $("supportPageTitle").textContent = t("supportTitle");
       $("lblOfficialChannels").textContent = t("officialChannels");
+      $("supportDescTitle").textContent = t("supportDescTitle");
+      $("supportDescBody1").textContent = t("supportDescBody1");
+      $("supportDescBody2").textContent = t("supportDescBody2");
+      $("supportDescBody3").textContent = t("supportDescBody3");
+
       $("adminChatPageTitle").textContent = t("adminChatTitle");
       $("lblDirectChat").textContent = t("directChat");
       $("supportChatInput").placeholder = t("chatPlaceholder");
@@ -1954,8 +2061,8 @@
       $("menuLangDesc").textContent = t("menuLangDesc");
       $("menuItemSupportTitle").textContent = t("menuSupportTitle");
       $("menuItemSupportSub").textContent = t("menuSupportSub");
-      $("menuItemAdminChatTitle").textContent = t("menuAdminChatTitle");
-      $("menuItemAdminChatSub").textContent = t("menuAdminChatSub");
+      $("menuItemAdminChatTitle").textContent = t("menuItemAdminChatTitle");
+      $("menuItemAdminChatSub").textContent = t("menuItemAdminChatSub");
       $("menuItemRulesTitle").textContent = t("menuRulesTitle");
       $("menuItemRulesSub").textContent = t("menuRulesSub");
       $("menuLogoutText").textContent = t("logoutText");
@@ -2173,7 +2280,7 @@
           const active = state.selectedPkg && state.selectedPkg.id === pkg.id;
           return `
             <button type="button" data-id="${pkg.id}" class="pkg-item rounded-xl border p-3 text-left transition ${
-              active ? "border-sky-300 bg-sky-400/15" : "border-indigo-400/20 bg-[#070b1e] hover:border-indigo-400/45"
+              active ? "border-sky-300 bg-sky-400/15" : "border-indigo-400/20 bg-[#070b1e]"
             }">
               <p class="text-xs font-bold text-white">${pkg.name}</p>
               <p class="mt-1 text-sm font-extrabold text-amber-300">${fmtKs(pkg.price)}</p>
@@ -2359,46 +2466,47 @@
       }
     }
 
-    function buildExpandableMediaCard({ imgUrl, title, description, extraHtml = "", icon = "image" }) {
-      const descContent = description || extraHtml || "";
+    // Hover/tap reveals details without any down-arrow icon
+    function buildHoverRevealCard({ imgUrl, title, detailHtml, icon = "image" }) {
       return `
-        <div class="vivid-card expandable-card overflow-hidden rounded-2xl">
-          <button type="button" class="expandable-trigger flex w-full items-center gap-3 p-3 text-left">
-            <div class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-400/25 bg-[#070b1e]">
+        <div class="vivid-card hover-reveal-card overflow-hidden rounded-2xl p-3">
+          <div class="flex items-center gap-3">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-400/25 bg-[#070b1e]">
               ${
                 imgUrl
                   ? `<img src="${imgUrl}" alt="${title}" class="h-full w-full object-cover" />`
-                  : `<i data-lucide="${icon}" class="h-5 w-5 text-sky-300/80"></i>`
+                  : `<i data-lucide="${icon}" class="h-5 w-5 text-sky-300/85"></i>`
               }
             </div>
             <div class="min-w-0 flex-1">
               <p class="truncate text-xs font-extrabold text-white">${title}</p>
             </div>
-            <i data-lucide="chevron-down" class="expand-chevron h-4 w-4 shrink-0 text-sky-300 transition-transform duration-200"></i>
-          </button>
-          <div class="expandable-body hidden space-y-2 border-t border-indigo-400/20 bg-[#070b1e]/80 px-3.5 py-3 text-xs leading-relaxed text-slate-200">
-            ${descContent}
+          </div>
+          <div class="hover-reveal-detail mt-2.5 space-y-1.5 border-t border-indigo-400/20 pt-2.5 text-xs leading-relaxed text-slate-200">
+            ${detailHtml}
           </div>
         </div>
       `;
     }
 
-    function bindExpandableCards(container) {
+    function bindHoverRevealCards(container, onRevealCallback) {
       if (!container) return;
-      container.querySelectorAll(".expandable-card").forEach((card) => {
-        const trigger = card.querySelector(".expandable-trigger");
-        const body = card.querySelector(".expandable-body");
-        const chevron = card.querySelector(".expand-chevron");
-        trigger?.addEventListener("click", () => {
-          const willOpen = body.classList.contains("hidden");
-          body.classList.toggle("hidden", !willOpen);
-          chevron?.classList.toggle("rotate-180", willOpen);
+      container.querySelectorAll(".hover-reveal-card").forEach((card) => {
+        card.addEventListener("pointerenter", () => {
+          if (onRevealCallback) onRevealCallback(card);
+        });
+        card.addEventListener("click", () => {
+          const isNowRevealed = !card.classList.contains("is-revealed");
+          container.querySelectorAll(".hover-reveal-card.is-revealed").forEach((other) => {
+            if (other !== card) other.classList.remove("is-revealed");
+          });
+          card.classList.toggle("is-revealed", isNowRevealed);
+          if (isNowRevealed && onRevealCallback) onRevealCallback(card);
         });
       });
       lucide.createIcons();
     }
 
-    // Helper to classify TopUp status from Admin action
     function classifyTopupStatus(statusStr) {
       const s = String(statusStr || "pending").trim().toLowerCase();
       if (s.includes("approv") || s.includes("done") || s.includes("confirm") || s.includes("အတည်ပြု") || s.includes("ဖြည့်ပြီး")) {
@@ -2407,7 +2515,6 @@
       return "pending";
     }
 
-    // Styled like reference 12797.jpg: Green check circle + +Amount Ks + short date + status badge + chevron-down to expand details
     function renderWalletTopupHistoryPage() {
       const box = $("fullWalletHistoryBox");
       if (!box) return;
@@ -2443,7 +2550,7 @@
       });
 
       if ($("topupHistoryCountSub")) {
-        $("topupHistoryCountSub").textContent = `နောက်ဆုံး ${list.length} ခု`;
+        $("topupHistoryCountSub").textContent = `${t("recentCountPrefix")} ${list.length} ${t("countUnit")}`;
       }
 
       if (!list.length) {
@@ -2459,17 +2566,18 @@
         .map((item) => {
           const bucket = classifyTopupStatus(item.status);
           const isApproved = bucket === "approved";
-          const statusLabel = isApproved ? "ဖြည့်ပြီး" : "စစ်ဆေးဆဲ";
+          const statusLabel = isApproved ? t("statusDoneTopup") : t("statusPendingTopup");
           const amountText = `+${fmtKs(item.amount)}`;
           const shortDate = fmtShortDate(item.createdAt);
           const imgUrl = item.imageUrl || item.slipUrl || "";
           const detailHtml =
-            item.description ||
-            `ပမာဏ: <strong class="text-emerald-300">${amountText}</strong><br/>အခြေအနေ: <span class="font-bold ${isApproved ? "text-emerald-300" : "text-amber-300"}">${item.status || statusLabel}</span><br/>ရက်စွဲ: ${new Date(item.createdAt || 0).toLocaleString()}${item.adminNote ? `<br/>Admin Note: ${item.adminNote}` : ""}${imgUrl ? `<div class="mt-2"><img src="${imgUrl}" alt="Slip" class="max-h-44 rounded-xl border border-indigo-400/25 object-contain" /></div>` : ""}`;
+            state.lang === "en"
+              ? `Amount: <strong class="text-emerald-300">${amountText}</strong><br/>Status: <span class="font-bold ${isApproved ? "text-emerald-300" : "text-amber-300"}">${item.status || statusLabel}</span><br/>Date: ${new Date(item.createdAt || 0).toLocaleString()}${item.adminNote ? `<br/>Note: ${item.adminNote}` : ""}${imgUrl ? `<div class="mt-2"><img src="${imgUrl}" alt="Slip" class="max-h-44 rounded-xl border border-indigo-400/25 object-contain" /></div>` : ""}`
+              : `ပမာဏ: <strong class="text-emerald-300">${amountText}</strong><br/>အခြေအနေ: <span class="font-bold ${isApproved ? "text-emerald-300" : "text-amber-300"}">${item.status || statusLabel}</span><br/>ရက်စွဲ: ${new Date(item.createdAt || 0).toLocaleString()}${item.adminNote ? `<br/>Admin Note: ${item.adminNote}` : ""}${imgUrl ? `<div class="mt-2"><img src="${imgUrl}" alt="Slip" class="max-h-44 rounded-xl border border-indigo-400/25 object-contain" /></div>` : ""}`;
 
           return `
-            <div class="expandable-card overflow-hidden rounded-2xl border ${isApproved ? "border-emerald-500/35 bg-[#070b1e]/85" : "border-amber-400/35 bg-[#070b1e]/85"}">
-              <button type="button" class="expandable-trigger flex w-full items-center justify-between gap-3 px-3.5 py-3 text-left">
+            <div class="hover-reveal-card overflow-hidden rounded-2xl border ${isApproved ? "border-emerald-500/35 bg-[#070b1e]/85" : "border-amber-400/35 bg-[#070b1e]/85"} px-3.5 py-3">
+              <div class="flex items-center justify-between gap-3">
                 <div class="flex min-w-0 items-center gap-3">
                   <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${isApproved ? "bg-emerald-600/30 text-emerald-400 border border-emerald-500/40" : "bg-amber-500/20 text-amber-300 border border-amber-400/40"}">
                     <i data-lucide="${isApproved ? "check" : "clock"}" class="h-5 w-5"></i>
@@ -2479,14 +2587,11 @@
                     <p class="mt-0.5 text-[11px] font-semibold text-slate-400">Ks • ${shortDate}</p>
                   </div>
                 </div>
-                <div class="flex shrink-0 items-center gap-2">
-                  <span class="rounded-lg border px-2.5 py-1 text-[11px] font-extrabold ${isApproved ? "border-emerald-500/45 bg-emerald-500/15 text-emerald-300" : "border-amber-400/45 bg-amber-500/15 text-amber-300"}">
-                    ${statusLabel}
-                  </span>
-                  <i data-lucide="chevron-down" class="expand-chevron h-4 w-4 text-slate-300 transition-transform duration-200"></i>
-                </div>
-              </button>
-              <div class="expandable-body hidden space-y-2 border-t border-indigo-400/20 bg-[#050816]/90 px-4 py-3 text-xs leading-relaxed text-slate-200">
+                <span class="shrink-0 rounded-lg border px-2.5 py-1 text-[11px] font-extrabold ${isApproved ? "border-emerald-500/45 bg-emerald-500/15 text-emerald-300" : "border-amber-400/45 bg-amber-500/15 text-amber-300"}">
+                  ${statusLabel}
+                </span>
+              </div>
+              <div class="hover-reveal-detail mt-2.5 border-t border-indigo-400/20 pt-2.5 text-xs leading-relaxed text-slate-200">
                 ${detailHtml}
               </div>
             </div>
@@ -2494,10 +2599,9 @@
         })
         .join("");
 
-      bindExpandableCards(box);
+      bindHoverRevealCards(box);
     }
 
-    // Classify Package Order status from Admin action into exact 4 buckets: pending, done, failed, refunded
     function classifyOrderStatus(statusStr) {
       const s = String(statusStr || "pending").trim().toLowerCase();
       if (s.includes("refund") || s.includes("ပြန်အမ်း")) return "refunded";
@@ -2506,6 +2610,7 @@
       return "pending";
     }
 
+    // Order details reveal when hovered or tapped (no down arrow)
     function renderTrackOrdersPage() {
       const listBox = $("ordersDynamicList");
       if (!listBox) return;
@@ -2533,15 +2638,15 @@
       });
 
       if ($("ordersTotalBadge")) {
-        $("ordersTotalBadge").textContent = `Order ${filtered.length} ခု`;
+        $("ordersTotalBadge").textContent = `${t("orderCountPrefix")} ${filtered.length} ${t("countUnit")}`;
       }
 
       if (!filtered.length) {
         listBox.innerHTML = `
           <div class="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-slate-400/35 bg-[#070b1e]/45 px-4 py-10 text-center">
             <p class="text-sm font-bold text-slate-300">${t("emptyOrders")}</p>
-            <button id="emptyGoGameBtn" type="button" class="rounded-xl border border-slate-400/40 bg-white/95 px-5 py-2 text-xs font-black text-slate-900 shadow-sm hover:bg-white">
-              ဂိမ်းငွေ ဖြည့်မည်
+            <button id="emptyGoGameBtn" type="button" class="rounded-xl border border-slate-400/40 bg-white/95 px-5 py-2 text-xs font-black text-slate-900 shadow-sm">
+              ${t("goGameBtn")}
             </button>
           </div>
         `;
@@ -2553,36 +2658,39 @@
       }
 
       const statusBadgeMap = {
-        pending: { label: "စောင့်ဆိုင်း", cls: "bg-amber-400/20 text-amber-300 border-amber-300/30" },
-        done: { label: "ထည့်ပြီး", cls: "bg-emerald-400/20 text-emerald-300 border-emerald-300/30" },
-        failed: { label: "မအောင်မြင်", cls: "bg-rose-500/20 text-rose-300 border-rose-400/30" },
-        refunded: { label: "ပြန်အမ်းပြီး", cls: "bg-sky-400/20 text-sky-300 border-sky-300/30" }
+        pending: { label: t("orderFilterPending"), cls: "bg-amber-400/20 text-amber-300 border-amber-300/30" },
+        done: { label: t("orderFilterDone"), cls: "bg-emerald-400/20 text-emerald-300 border-emerald-300/30" },
+        failed: { label: t("orderFilterFailed"), cls: "bg-rose-500/20 text-rose-300 border-rose-400/30" },
+        refunded: { label: t("orderFilterRefunded"), cls: "bg-sky-400/20 text-sky-300 border-sky-300/30" }
       };
 
       listBox.innerHTML = filtered
         .map((o) => {
           const bucket = classifyOrderStatus(o.status);
           const st = statusBadgeMap[bucket] || statusBadgeMap.pending;
+          const timeText = o.createdAt ? new Date(o.createdAt).toLocaleString() : "";
           return `
-            <div class="rounded-2xl border border-indigo-400/25 bg-[#070b1e]/85 p-3.5">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <p class="truncate text-xs font-black text-white">${o.game || ""} • ${o.packageName || ""}</p>
-                  <p class="mt-0.5 text-[11px] text-slate-300">ID: <span class="font-mono font-bold text-sky-300">${o.playerId || ""}</span>${o.serverId ? ` (${o.serverId})` : ""}</p>
-                  ${o.orderId ? `<p class="mt-0.5 font-mono text-[10px] text-slate-400">Order: ${o.orderId}</p>` : ""}
-                  ${o.reason ? `<p class="mt-1 text-[11px] text-rose-300">Note: ${o.reason}</p>` : ""}
-                </div>
-                <div class="shrink-0 text-right">
-                  <p class="text-xs font-black text-amber-300">${fmtKs(o.price)}</p>
-                  <span class="mt-1 inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold ${st.cls}">
-                    ${st.label}
-                  </span>
-                </div>
+            <div class="hover-reveal-card rounded-2xl border border-indigo-400/25 bg-[#070b1e]/85 p-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <p class="truncate text-xs font-black text-white">${o.game || ""} • ${o.packageName || ""}</p>
+                <span class="shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold ${st.cls}">
+                  ${st.label}
+                </span>
+              </div>
+              <div class="hover-reveal-detail mt-2 border-t border-indigo-400/20 pt-2 text-[11px] text-slate-300">
+                <p>ID: <span class="font-mono font-bold text-sky-300">${o.playerId || ""}</span>${o.serverId ? ` (${o.serverId})` : ""}</p>
+                <p class="mt-0.5 font-bold text-amber-300">${fmtKs(o.price)}</p>
+                ${o.orderId ? `<p class="mt-0.5 font-mono text-[10px] text-slate-400">Order: ${o.orderId}</p>` : ""}
+                ${o.server ? `<p class="mt-0.5 text-[10px] text-slate-400">Server: ${o.server}</p>` : ""}
+                ${timeText ? `<p class="mt-0.5 text-[10px] text-slate-400">${timeText}</p>` : ""}
+                ${o.reason ? `<p class="mt-1 text-[11px] text-rose-300">Note: ${o.reason}</p>` : ""}
               </div>
             </div>
           `;
         })
         .join("");
+
+      bindHoverRevealCards(listBox);
     }
 
     function renderGiveawayPage() {
@@ -2591,22 +2699,22 @@
       if (!box || !histBox) return;
 
       if (!state.giveaway || !state.giveaway.enabled) {
-        box.innerHTML = buildExpandableMediaCard({
+        box.innerHTML = buildHoverRevealCard({
           imgUrl: state.giveaway?.imageUrl || "",
           title: t("giveawayEmptyTitle"),
-          description: `<p>${t("giveawayEmptyDesc")}</p>`,
+          detailHtml: `<p>${t("giveawayEmptyDesc")}</p>`,
           icon: "gift"
         });
       } else {
-        const descHtml = `${state.giveaway.prize ? `<p class="font-bold text-emerald-300">Prize: ${state.giveaway.prize}</p>` : ""}<p>${state.giveaway.details || state.giveaway.description || ""}</p>`;
-        box.innerHTML = buildExpandableMediaCard({
+        const detailHtml = `${state.giveaway.prize ? `<p class="font-bold text-emerald-300">Prize: ${state.giveaway.prize}</p>` : ""}<p>${state.giveaway.details || state.giveaway.description || ""}</p>`;
+        box.innerHTML = buildHoverRevealCard({
           imgUrl: state.giveaway.imageUrl || "",
           title: state.giveaway.title || "Giveaway Event",
-          description: descHtml,
+          detailHtml,
           icon: "gift"
         });
       }
-      bindExpandableCards(box);
+      bindHoverRevealCards(box);
 
       const pastList = Array.isArray(state.giveaway?.history) ? state.giveaway.history : [];
       if (!pastList.length) {
@@ -2616,34 +2724,35 @@
           `<h3 class="px-1 font-bold text-sky-300">${t("pastGiveaways")}</h3>` +
           pastList
             .map((g) => {
-              const descHtml = `${g.winner ? `<p class="text-amber-300 font-bold">Winner: ${g.winner}</p>` : ""}${g.prize ? `<p class="text-emerald-300">Prize: ${g.prize}</p>` : ""}${g.description ? `<p>${g.description}</p>` : ""}`;
-              return buildExpandableMediaCard({
+              const detailHtml = `${g.winner ? `<p class="text-amber-300 font-bold">Winner: ${g.winner}</p>` : ""}${g.prize ? `<p class="text-emerald-300">Prize: ${g.prize}</p>` : ""}${g.description ? `<p>${g.description}</p>` : ""}`;
+              return buildHoverRevealCard({
                 imgUrl: g.imageUrl || "",
                 title: g.title || "Giveaway",
-                description: descHtml,
+                detailHtml,
                 icon: "trophy"
               });
             })
             .join("");
-        bindExpandableCards(histBox);
+        bindHoverRevealCards(histBox);
       }
     }
 
     function renderRulesPage() {
       const box = $("rulesContentBox");
       if (!box) return;
-      const list = Array.isArray(state.rules) && state.rules.length ? state.rules : DEFAULT_RULES_ITEMS;
+      const fallbackByLang = DEFAULT_RULES_ITEMS[state.lang] || DEFAULT_RULES_ITEMS.my;
+      const list = Array.isArray(state.rules) && state.rules.length ? state.rules : fallbackByLang;
       box.innerHTML = list
         .map((r) =>
-          buildExpandableMediaCard({
+          buildHoverRevealCard({
             imgUrl: r.imageUrl || "",
             title: r.title || "Rule",
-            description: `<p>${r.description || r.body || ""}</p>`,
+            detailHtml: `<p>${r.description || r.body || ""}</p>`,
             icon: "file-text"
           })
         )
         .join("");
-      bindExpandableCards(box);
+      bindHoverRevealCards(box);
     }
 
     function renderNotiPage() {
@@ -2675,17 +2784,14 @@
 
       listEl.innerHTML = filtered
         .map((a) => {
-          const expanded = state.expandedAlertId === a._aid;
+          const revealed = state.revealedAlertId === a._aid;
           return `
-            <div class="vivid-card overflow-hidden rounded-2xl ${isNewTab ? "border-sky-400/45" : "border-indigo-400/20 opacity-90"}">
-              <button type="button" data-alert-id="${a._aid}" class="noti-item-btn flex w-full items-center justify-between gap-3 p-3.5 text-left">
-                <div class="flex min-w-0 items-center gap-2.5">
-                  <span class="h-2.5 w-2.5 shrink-0 rounded-full ${isNewTab ? "bg-rose-500 shadow-[0_0_8px_#f43f5e]" : "bg-slate-500"}"></span>
-                  <p class="truncate text-xs font-extrabold text-white">${a.title || "Service Alert"}</p>
-                </div>
-                <i data-lucide="chevron-down" class="h-4 w-4 shrink-0 text-sky-300 transition-transform duration-200 ${expanded ? "rotate-180" : ""}"></i>
-              </button>
-              <div class="${expanded ? "" : "hidden"} border-t border-indigo-400/20 bg-[#070b1e]/85 px-4 py-3 text-xs leading-relaxed text-slate-200">
+            <div data-alert-id="${a._aid}" class="vivid-card hover-reveal-card overflow-hidden rounded-2xl p-3.5 ${revealed ? "is-revealed" : ""} ${isNewTab ? "border-sky-400/45" : "border-indigo-400/20 opacity-90"}">
+              <div class="flex items-center gap-2.5">
+                <span class="h-2.5 w-2.5 shrink-0 rounded-full ${isNewTab ? "bg-rose-500 shadow-[0_0_8px_#f43f5e]" : "bg-slate-500"}"></span>
+                <p class="truncate text-xs font-extrabold text-white">${a.title || "Service Alert"}</p>
+              </div>
+              <div class="hover-reveal-detail mt-2.5 border-t border-indigo-400/20 pt-2.5 text-xs leading-relaxed text-slate-200">
                 <p>${a.body || a.description || ""}</p>
                 ${a.createdAt ? `<p class="mt-2 text-[10px] text-slate-400">${new Date(a.createdAt).toLocaleString()}</p>` : ""}
               </div>
@@ -2694,20 +2800,13 @@
         })
         .join("");
 
-      listEl.querySelectorAll(".noti-item-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const aid = btn.dataset.alertId;
-          const willOpen = state.expandedAlertId !== aid;
-          state.expandedAlertId = willOpen ? aid : null;
-
-          if (willOpen && !state.readAlertIds.includes(aid) && !state.pendingReadIds.includes(aid)) {
-            state.pendingReadIds.push(aid);
-          }
-          renderNotiPage();
-        });
+      bindHoverRevealCards(listEl, (card) => {
+        const aid = card.dataset.alertId;
+        state.revealedAlertId = aid;
+        if (aid && !state.readAlertIds.includes(aid) && !state.pendingReadIds.includes(aid)) {
+          state.pendingReadIds.push(aid);
+        }
       });
-
-      lucide.createIcons();
     }
 
     function renderSupportAndAlerts() {
@@ -2723,7 +2822,7 @@
       $("supportLinksGrid").innerHTML = links
         .map((item) => {
           const linkHtml = item.href
-            ? `<a href="${item.href}" target="_blank" rel="noopener noreferrer" class="mt-0.5 block truncate font-semibold text-sky-300 hover:underline">${item.val}</a>`
+            ? `<a href="${item.href}" target="_blank" rel="noopener noreferrer" class="mt-0.5 block truncate font-semibold text-sky-300">${item.val}</a>`
             : `<p class="mt-0.5 font-semibold text-amber-200">${item.val}</p>`;
           return `
             <div class="rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3">
@@ -2736,8 +2835,9 @@
 
       const maint = state.maintenance || {};
       $("maintenanceStatusCard").innerHTML = maint.active
-        ? `<p class="font-black">⚠️ Server Maintenance Active</p><p class="mt-1">${maint.message || "Server maintenance in progress."}</p>`
-        : `<p class="font-black text-emerald-300">${t("serviceOkTitle")}</p><p class="mt-1 text-slate-200/85">${maint.message || t("serviceOkDesc")}</p>`;
+        ? `<p class="font-black">⚠️ Server Maintenance Active</p><p class="hover-reveal-detail mt-1.5 border-t border-amber-300/20 pt-1.5">${maint.message || "Server maintenance in progress."}</p>`
+        : `<p class="font-black text-emerald-300">${t("serviceOkTitle")}</p><p class="hover-reveal-detail mt-1.5 border-t border-amber-300/20 pt-1.5 text-slate-200/90">${maint.message || t("serviceOkDesc")}</p>`;
+      bindHoverRevealCards($("maintenanceStatusCard").parentElement);
 
       renderNotiPage();
       renderSupportChatBox();
@@ -2998,7 +3098,6 @@
           txId: "t-1",
           amount: 15000,
           title: "+15,000 Ks",
-          description: "ပမာဏ: 15,000 Ks • အခြေအနေ: Approved • ရက်စွဲ: " + new Date(Date.now() - 50000).toLocaleString(),
           imageUrl: "",
           status: "Approved",
           createdAt: Date.now() - 50000
@@ -3007,7 +3106,6 @@
           txId: "t-2",
           amount: 10000,
           title: "+10,000 Ks",
-          description: "ပမာဏ: 10,000 Ks • အခြေအနေ: Approved • ရက်စွဲ: " + new Date(Date.now() - 200000).toLocaleString(),
           imageUrl: "",
           status: "Approved",
           createdAt: Date.now() - 200000
@@ -3048,10 +3146,10 @@
       $("modeCreateBtn").textContent = t("modeCreate");
       $("modeLoginBtn").className = !isCreate
         ? "vivid-btn rounded-xl py-2 text-xs font-extrabold"
-        : "rounded-xl py-2 text-xs font-semibold text-slate-300 hover:text-white";
+        : "rounded-xl py-2 text-xs font-semibold text-slate-300";
       $("modeCreateBtn").className = isCreate
         ? "vivid-btn rounded-xl py-2 text-xs font-extrabold"
-        : "rounded-xl py-2 text-xs font-semibold text-slate-300 hover:text-white";
+        : "rounded-xl py-2 text-xs font-semibold text-slate-300";
     }
 
     $("modeLoginBtn").addEventListener("click", () => applyAuthModeUI("login"));
@@ -3121,7 +3219,7 @@
       renderTrackOrdersPage();
     });
     document.querySelectorAll(".order-filter-pill").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
+      btn.addEventListener("click", () => {
         state.orderFilter = btn.dataset.orderFilter || "all";
         renderTrackOrdersPage();
         btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
@@ -3181,13 +3279,13 @@
 
     $("notiTabNewBtn").addEventListener("click", () => {
       state.notiTab = "new";
-      state.expandedAlertId = null;
+      state.revealedAlertId = null;
       renderNotiPage();
     });
     $("notiTabReadBtn").addEventListener("click", () => {
       commitPendingReadAlerts();
       state.notiTab = "read";
-      state.expandedAlertId = null;
+      state.revealedAlertId = null;
       renderNotiPage();
     });
 
@@ -3317,7 +3415,7 @@
 
     $("openNotiPageBtn").addEventListener("click", () => {
       state.notiTab = "new";
-      state.expandedAlertId = null;
+      state.revealedAlertId = null;
       renderNotiPage();
       navigateTo("view-noti");
     });
