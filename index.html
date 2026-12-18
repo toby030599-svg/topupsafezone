@@ -8,34 +8,36 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
-      --bg-deep: #050f16;
-      --bg-top: #0b2938;
-      --bg-card-top: rgba(11, 31, 43, 0.96);
-      --bg-card-bot: rgba(6, 18, 26, 0.98);
-      --border-card: rgba(34, 211, 238, 0.24);
-      --text-main: #ecfeff;
-      --text-muted: #8fb3bf;
-      --surface-dark: #041018;
-      --header-bg: rgba(6, 18, 26, 0.95);
-      --marquee-bg: #081c26;
-      --accent-primary: #14b8a6;
-      --accent-bright: #22d3ee;
-      --accent-ink: #04161c;
+      --bg-deep: #090713;
+      --bg-top: #1c1338;
+      --bg-card-top: rgba(24, 17, 46, 0.96);
+      --bg-card-bot: rgba(14, 10, 29, 0.98);
+      --border-card: rgba(129, 140, 248, 0.28);
+      --text-main: #f5f3ff;
+      --text-muted: #a5a0c4;
+      --surface-dark: #120d24;
+      --header-bg: rgba(12, 9, 24, 0.95);
+      --marquee-bg: #15102b;
+      --accent-primary: #6366f1;
+      --accent-bright: #818cf8;
+      --accent-soft: #a5b4fc;
+      --accent-ink: #ffffff;
     }
 
     html.light-theme {
-      --bg-deep: #e6f2f0;
-      --bg-top: #f4fbf9;
-      --bg-card-top: rgba(255, 255, 255, 0.97);
-      --bg-card-bot: rgba(242, 250, 248, 0.99);
-      --border-card: rgba(13, 148, 136, 0.24);
-      --text-main: #0f292e;
-      --text-muted: #43666d;
-      --surface-dark: #f0f9f7;
-      --header-bg: rgba(248, 253, 252, 0.96);
-      --marquee-bg: #e0f2ef;
-      --accent-primary: #0d9488;
-      --accent-bright: #0891b2;
+      --bg-deep: #efedfc;
+      --bg-top: #faf9ff;
+      --bg-card-top: rgba(255, 255, 255, 0.98);
+      --bg-card-bot: rgba(245, 243, 255, 0.99);
+      --border-card: rgba(79, 70, 229, 0.22);
+      --text-main: #17122b;
+      --text-muted: #524b75;
+      --surface-dark: #f3f1ff;
+      --header-bg: rgba(250, 249, 255, 0.96);
+      --marquee-bg: #e7e4fb;
+      --accent-primary: #4f46e5;
+      --accent-bright: #6366f1;
+      --accent-soft: #4338ca;
       --accent-ink: #ffffff;
     }
 
@@ -100,7 +102,7 @@
     .tactile-btn.is-tapped {
       transform: scale(0.96);
       filter: brightness(1.08);
-      box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.35);
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.35);
     }
 
     .order-filter-scroll {
@@ -127,21 +129,21 @@
     }
 
     .vivid-card {
-      background: linear-gradient(150deg, var(--bg-card-top), var(--bg-card-bot));
+      background: linear-gradient(155deg, var(--bg-card-top), var(--bg-card-bot));
       border: 1px solid var(--border-card);
-      box-shadow: 0 10px 24px -14px rgba(13, 148, 136, 0.25);
+      box-shadow: 0 12px 26px -14px rgba(79, 70, 229, 0.35);
       transition: transform 0.14s ease, border-color 0.14s ease, background 0.25s ease;
     }
 
     .banner-vivid {
-      box-shadow: 0 12px 28px -12px rgba(13, 148, 136, 0.35);
-      background: linear-gradient(130deg, #0b2d3b 0%, #09212c 55%, #0c3540 100%);
-      border: 1px solid rgba(34, 211, 238, 0.32);
+      box-shadow: 0 14px 30px -12px rgba(79, 70, 229, 0.42);
+      background: linear-gradient(135deg, #281b5c 0%, #161030 58%, #341f6e 100%);
+      border: 1px solid rgba(129, 140, 248, 0.35);
     }
 
     html.light-theme .banner-vivid {
-      background: linear-gradient(130deg, #d7f3ef 0%, #eaf8f6 55%, #cceee9 100%);
-      border-color: rgba(13, 148, 136, 0.3);
+      background: linear-gradient(135deg, #e5e1ff 0%, #f5f3ff 58%, #dcd6ff 100%);
+      border-color: rgba(79, 70, 229, 0.28);
     }
 
     ::selection {
@@ -153,9 +155,8 @@
       color: inherit !important;
     }
 
-    /* Light Mode readability across all elements */
     html.light-theme .text-white {
-      color: #0f292e !important;
+      color: #17122b !important;
     }
     html.light-theme .text-slate-200,
     html.light-theme .text-slate-300,
@@ -163,46 +164,31 @@
     html.light-theme .text-slate-300\/75,
     html.light-theme .text-slate-200\/85,
     html.light-theme .text-slate-200\/90 {
-      color: #274850 !important;
+      color: #362e59 !important;
     }
     html.light-theme .text-slate-400 {
-      color: #52747c !important;
+      color: #635a8a !important;
     }
-    html.light-theme .text-sky-100,
-    html.light-theme .text-sky-200,
-    html.light-theme .text-sky-200\/90 {
-      color: #0e7490 !important;
-    }
-    html.light-theme .text-sky-300 {
-      color: #0f766e !important;
-    }
-    html.light-theme .text-purple-200,
-    html.light-theme .text-purple-300 {
-      color: #0f766e !important;
-    }
-    html.light-theme .text-amber-200,
-    html.light-theme .text-amber-300 {
-      color: #0f766e !important;
-    }
-    html.light-theme .text-cyan-200,
-    html.light-theme .text-cyan-300 {
-      color: #0e7490 !important;
+    html.light-theme .text-indigo-200,
+    html.light-theme .text-indigo-300,
+    html.light-theme .text-violet-200,
+    html.light-theme .text-violet-300 {
+      color: #4338ca !important;
     }
     html.light-theme .text-emerald-300 {
       color: #047857 !important;
     }
     html.light-theme .bg-\[\#070b1e\],
     html.light-theme .bg-\[\#0c132e\],
-    html.light-theme .bg-\[\#0c132e\]\/95,
     html.light-theme .bg-\[\#101836\],
     html.light-theme .bg-\[\#111b44\],
     html.light-theme .bg-\[\#1e293b\] {
       background-color: #ffffff !important;
-      color: #0f292e !important;
-      border-color: rgba(13, 148, 136, 0.24) !important;
+      color: #17122b !important;
+      border-color: rgba(79, 70, 229, 0.22) !important;
     }
     html.light-theme .bg-black\/30 {
-      background-color: rgba(13, 148, 136, 0.12) !important;
+      background-color: rgba(79, 70, 229, 0.12) !important;
     }
 
     input,
@@ -218,7 +204,7 @@
     }
     input::selection,
     textarea::selection {
-      background: rgba(20, 184, 166, 0.25);
+      background: rgba(99, 102, 241, 0.25);
     }
     input:-webkit-autofill,
     input:-webkit-autofill:hover,
@@ -231,20 +217,20 @@
     }
 
     .vivid-title {
-      color: #22d3ee;
-      -webkit-text-fill-color: #22d3ee;
+      color: #a5b4fc;
+      -webkit-text-fill-color: #a5b4fc;
     }
     html.light-theme .vivid-title {
-      color: #0f766e;
-      -webkit-text-fill-color: #0f766e;
+      color: #4338ca;
+      -webkit-text-fill-color: #4338ca;
     }
 
     .vivid-btn {
-      background: #14b8a6;
-      color: #04161c !important;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #ffffff !important;
     }
     html.light-theme .vivid-btn {
-      background: #0d9488;
+      background: linear-gradient(135deg, #4f46e5, #4338ca);
       color: #ffffff !important;
     }
 
@@ -267,14 +253,14 @@
       width: 58px;
       height: 30px;
       border-radius: 9999px;
-      background: #0d2b38;
-      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: #1f1742;
+      border: 1px solid rgba(129, 140, 248, 0.35);
       transition: background-color 0.25s ease, border-color 0.25s ease;
       cursor: pointer;
     }
     .theme-switch-track.is-light {
-      background: #99f6e4;
-      border-color: #0d9488;
+      background: #c7d2fe;
+      border-color: #4f46e5;
     }
     .theme-switch-thumb {
       position: absolute;
@@ -283,8 +269,8 @@
       width: 24px;
       height: 24px;
       border-radius: 9999px;
-      background: #ecfeff;
-      color: #06202a;
+      background: #f5f3ff;
+      color: #161030;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -293,18 +279,18 @@
     }
     .theme-switch-track.is-light .theme-switch-thumb {
       transform: translateX(28px);
-      background: #0f766e;
+      background: #4338ca;
       color: #ffffff;
     }
 
     .logo-shield {
       clip-path: polygon(50% 0%, 93% 22%, 93% 76%, 50% 100%, 7% 76%, 7% 22%);
-      background: #14b8a6;
+      background: #6366f1;
       padding: 2px;
     }
     .logo-shield-inner {
       clip-path: polygon(50% 0%, 93% 22%, 93% 76%, 50% 100%, 7% 76%, 7% 22%);
-      background: #061822;
+      background: #110d24;
       width: 100%;
       height: 100%;
       display: flex;
@@ -313,10 +299,10 @@
       overflow: hidden;
     }
     html.light-theme .logo-shield {
-      background: #0d9488;
+      background: #4f46e5;
     }
     html.light-theme .logo-shield-inner {
-      background: #f0fdfa;
+      background: #f5f3ff;
     }
 
     .marquee-track {
@@ -340,16 +326,16 @@
     }
 
     .slip-upload-zone {
-      border: 2px dashed rgba(20, 184, 166, 0.45);
+      border: 2px dashed rgba(99, 102, 241, 0.5);
       background: var(--surface-dark);
       transition: border-color 0.2s ease;
     }
 
     .filter-pill-active {
-      background: #0d9488 !important;
+      background: #4f46e5 !important;
       color: #ffffff !important;
-      border-color: #14b8a6 !important;
-      box-shadow: 0 4px 12px -2px rgba(13, 148, 136, 0.45) !important;
+      border-color: #818cf8 !important;
+      box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.45) !important;
     }
     .filter-pill-idle {
       background: var(--surface-dark);
@@ -379,14 +365,14 @@
     }
 
     .step-pkg-card.is-picked {
-      border-color: #22d3ee !important;
-      background: rgba(20, 184, 166, 0.18) !important;
-      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.55);
+      border-color: #a5b4fc !important;
+      background: rgba(99, 102, 241, 0.2) !important;
+      box-shadow: 0 0 0 1px rgba(165, 180, 252, 0.65);
     }
     html.light-theme .step-pkg-card.is-picked {
-      border-color: #0d9488 !important;
-      background: rgba(13, 148, 136, 0.14) !important;
-      box-shadow: 0 0 0 1px rgba(13, 148, 136, 0.5);
+      border-color: #4f46e5 !important;
+      background: rgba(79, 70, 229, 0.14) !important;
+      box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.55);
     }
   </style>
 </head>
@@ -397,7 +383,7 @@
     <div class="vivid-card w-full max-w-md rounded-3xl p-6 shadow-2xl backdrop-blur-xl">
 
       <div class="mb-4 flex items-center justify-between gap-2">
-        <button id="authLangToggleBtn" type="button" class="tactile-btn inline-flex items-center gap-1.5 rounded-xl border border-teal-400/30 bg-[#070b1e] px-3 py-1.5 text-xs font-bold text-teal-200">
+        <button id="authLangToggleBtn" type="button" class="tactile-btn inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#070b1e] px-3 py-1.5 text-xs font-bold text-indigo-200">
           <i data-lucide="languages" class="h-3.5 w-3.5"></i>
           <span id="authLangLabel">EN</span>
         </button>
@@ -413,15 +399,15 @@
       </div>
 
       <div class="mb-5 flex flex-col items-center text-center">
-        <div class="logo-shield h-24 w-24 shadow-lg shadow-teal-500/20">
+        <div class="logo-shield h-24 w-24 shadow-lg shadow-indigo-500/20">
           <div class="logo-shield-inner">
             <img id="authLogoImg" src="" alt="SafeZone Logo" class="hidden h-full w-full object-contain p-1.5" />
             <span id="authLogoFallback" class="vivid-title text-3xl font-black tracking-wider">SZ</span>
           </div>
         </div>
 
-        <div class="mt-3.5 w-full rounded-2xl border border-teal-400/25 bg-[#070b1e] px-3 py-2.5">
-          <p id="authPortalTag" class="text-[10px] font-bold uppercase tracking-[0.22em] text-teal-300">GAMING TOP-UP PORTAL</p>
+        <div class="mt-3.5 w-full rounded-2xl border border-indigo-400/25 bg-[#070b1e] px-3 py-2.5">
+          <p id="authPortalTag" class="text-[10px] font-bold uppercase tracking-[0.22em] text-indigo-300">GAMING TOP-UP PORTAL</p>
           <h1 class="vivid-title mt-0.5 whitespace-nowrap text-base font-black tracking-tight sm:text-lg">
             SafeZone Gaming Store Top-up
           </h1>
@@ -429,7 +415,7 @@
         <p id="authSubtitle" class="mt-2 text-xs text-slate-300/80">အကောင့် ဝင်/ဖွင့်ပြီးမှ Store ထဲသို့ ဝင်ရောက်ပါမည်</p>
       </div>
 
-      <div class="mb-4 grid grid-cols-2 gap-2 rounded-2xl border border-teal-400/20 bg-[#070b1e] p-1">
+      <div class="mb-4 grid grid-cols-2 gap-2 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-1">
         <button id="modeLoginBtn" type="button" class="vivid-btn rounded-xl py-2 text-xs font-extrabold">Login</button>
         <button id="modeCreateBtn" type="button" class="rounded-xl py-2 text-xs font-semibold text-slate-300">Create Account</button>
       </div>
@@ -437,27 +423,27 @@
       <form id="gateAuthForm" class="space-y-3">
         <div id="gateNameWrap" class="hidden">
           <label id="lblDisplayName" class="mb-1 block text-xs font-medium text-slate-300">Name</label>
-          <input id="gateNameInput" type="text" placeholder="Your Gamer Name" class="w-full rounded-xl border border-teal-400/30 px-3.5 py-2.5 text-sm focus:border-teal-300 focus:outline-none" />
+          <input id="gateNameInput" type="text" placeholder="Your Gamer Name" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-indigo-300 focus:outline-none" />
         </div>
         <div>
           <label id="lblEmail" class="mb-1 block text-xs font-medium text-slate-300">Gmail</label>
-          <input id="gateEmailInput" type="email" required placeholder="name@gmail.com" class="w-full rounded-xl border border-teal-400/30 px-3.5 py-2.5 text-sm focus:border-teal-300 focus:outline-none" />
+          <input id="gateEmailInput" type="email" required placeholder="name@gmail.com" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-indigo-300 focus:outline-none" />
         </div>
         <div>
           <label id="lblPassword" class="mb-1 block text-xs font-medium text-slate-300">Password</label>
-          <input id="gatePasswordInput" type="password" required minlength="6" placeholder="••••••••" class="w-full rounded-xl border border-teal-400/30 px-3.5 py-2.5 text-sm focus:border-teal-300 focus:outline-none" />
+          <input id="gatePasswordInput" type="password" required minlength="6" placeholder="••••••••" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-indigo-300 focus:outline-none" />
         </div>
-        <button id="gateAuthSubmitBtn" type="submit" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black shadow-lg shadow-teal-500/20">
+        <button id="gateAuthSubmitBtn" type="submit" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black shadow-lg shadow-indigo-500/20">
           Login & Enter Store
         </button>
       </form>
 
-      <button id="gateResetBtn" type="button" class="mt-3 w-full text-center text-xs font-semibold text-teal-300">
+      <button id="gateResetBtn" type="button" class="mt-3 w-full text-center text-xs font-semibold text-indigo-300">
         Forgot password
       </button>
 
-      <div class="mt-4 border-t border-teal-400/20 pt-3.5">
-        <button id="enterDemoModeBtn" type="button" class="w-full rounded-xl border border-teal-300/35 bg-teal-400/15 py-2 text-xs font-extrabold text-teal-200">
+      <div class="mt-4 border-t border-indigo-400/20 pt-3.5">
+        <button id="enterDemoModeBtn" type="button" class="w-full rounded-xl border border-indigo-300/35 bg-indigo-400/15 py-2 text-xs font-extrabold text-indigo-200">
           ⚡ Enter Demo Mode
         </button>
       </div>
@@ -469,7 +455,7 @@
 
     <!-- HOME-ONLY HEADER + MARQUEE -->
     <div id="homeChromeWrap">
-      <header class="sticky top-0 z-30 border-b border-teal-400/20 backdrop-blur-md" style="background: var(--header-bg);">
+      <header class="sticky top-0 z-30 border-b border-indigo-400/20 backdrop-blur-md" style="background: var(--header-bg);">
         <div class="mx-auto flex max-w-md items-center justify-between gap-2 px-3 py-2.5 sm:max-w-3xl">
 
           <div class="flex min-w-0 items-center gap-2.5">
@@ -483,7 +469,7 @@
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <span id="connLightDot" title="Online" class="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]"></span>
-                <span id="demoPill" class="hidden rounded border border-teal-300/40 bg-teal-400/15 px-1 py-0 text-[8px] font-bold text-teal-200">DEMO</span>
+                <span id="demoPill" class="hidden rounded border border-indigo-300/40 bg-indigo-400/15 px-1 py-0 text-[8px] font-bold text-indigo-200">DEMO</span>
               </div>
               <p id="topUserName" class="vivid-title truncate whitespace-nowrap text-sm font-black tracking-wide leading-tight">
                 Gamer
@@ -492,28 +478,28 @@
           </div>
 
           <div class="flex shrink-0 items-center gap-1.5">
-            <div aria-disabled="true" class="pointer-events-none flex select-none items-center rounded-full border border-teal-300/35 bg-[#111b44] px-2.5 py-1 text-xs font-extrabold text-teal-200">
+            <div aria-disabled="true" class="pointer-events-none flex select-none items-center rounded-full border border-indigo-300/35 bg-[#111b44] px-2.5 py-1 text-xs font-extrabold text-indigo-200">
               <span id="topWalletAmount" class="whitespace-nowrap">0 Ks +</span>
             </div>
 
-            <button id="homeLangToggleBtn" type="button" title="Switch Language" class="flex h-8 items-center justify-center rounded-full border border-teal-400/30 bg-[#111b44] px-2 text-[10px] font-extrabold text-teal-200">
+            <button id="homeLangToggleBtn" type="button" title="Switch Language" class="flex h-8 items-center justify-center rounded-full border border-indigo-400/30 bg-[#111b44] px-2 text-[10px] font-extrabold text-indigo-200">
               <span id="homeLangLabel">EN</span>
             </button>
 
-            <button id="openNotiPageBtn" type="button" title="Service & Maintenance Alerts" class="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#111b44] text-teal-300">
+            <button id="openNotiPageBtn" type="button" title="Service & Maintenance Alerts" class="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#111b44] text-indigo-300">
               <i data-lucide="bell" class="h-4 w-4"></i>
               <span id="notiBadgeCount" class="hidden absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-black text-white">0</span>
             </button>
 
-            <button id="openMenuPageBtn" type="button" title="Menu" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#111b44] text-teal-200">
+            <button id="openMenuPageBtn" type="button" title="Menu" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#111b44] text-indigo-200">
               <i data-lucide="menu" class="h-4 w-4"></i>
             </button>
           </div>
         </div>
       </header>
 
-      <div class="flex w-full items-center gap-2 overflow-hidden border-b border-teal-400/15 px-3 py-1.5 text-[11px] text-teal-100" style="background: var(--marquee-bg);">
-        <span class="shrink-0 text-teal-300">
+      <div class="flex w-full items-center gap-2 overflow-hidden border-b border-indigo-400/15 px-3 py-1.5 text-[11px] text-indigo-100" style="background: var(--marquee-bg);">
+        <span class="shrink-0 text-indigo-300">
           <i data-lucide="megaphone" class="h-3.5 w-3.5"></i>
         </span>
         <div class="min-w-0 flex-1 overflow-hidden">
@@ -535,11 +521,11 @@
             <h2 id="bannerTitleText" class="text-lg font-black text-white sm:text-2xl">
               မြန်ဆန်စိတ်ချရသော Diamond & UC
             </h2>
-            <p id="bannerSubText" class="mt-1 text-xs font-semibold text-teal-200/90">
+            <p id="bannerSubText" class="mt-1 text-xs font-semibold text-indigo-200/90">
               24/7 INSTANT RECHARGE
             </p>
           </div>
-          <div id="bannerBonusBadge" class="mt-3 w-fit rounded-full border border-teal-300/35 bg-black/30 px-3 py-1 text-[10px] font-bold text-teal-200">
+          <div id="bannerBonusBadge" class="mt-3 w-fit rounded-full border border-indigo-300/35 bg-black/30 px-3 py-1 text-[10px] font-bold text-indigo-200">
             ⚡ INSTANT WALLET TOP-UP
           </div>
         </div>
@@ -548,69 +534,69 @@
       <section class="grid grid-cols-2 gap-2.5">
         <button id="cardWalletBtn" type="button" class="vivid-card flex min-w-0 items-center justify-between gap-1.5 rounded-2xl p-2.5 text-left">
           <div class="flex min-w-0 flex-1 items-center gap-2">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-400/20 text-teal-300">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
               <i data-lucide="wallet" class="h-4 w-4"></i>
             </span>
             <div class="min-w-0 flex-1">
               <p id="cardWalletTitle" class="text-[10px] font-extrabold tracking-tight text-white">WALLET TOP-UP</p>
-              <p id="cardWalletBalanceText" class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-teal-200/90">
+              <p id="cardWalletBalanceText" class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-indigo-200/90">
                 0 Ks • ငွေဖြည့်
               </p>
             </div>
           </div>
-          <i data-lucide="chevron-right" class="h-3.5 w-3.5 shrink-0 text-teal-300/70"></i>
+          <i data-lucide="chevron-right" class="h-3.5 w-3.5 shrink-0 text-indigo-300/70"></i>
         </button>
 
         <button id="cardOrdersBtn" type="button" class="vivid-card flex min-w-0 items-center justify-between gap-1.5 rounded-2xl p-2.5 text-left">
           <div class="flex min-w-0 flex-1 items-center gap-2">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-400/20 text-teal-300">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
               <i data-lucide="package-check" class="h-4 w-4"></i>
             </span>
             <div class="min-w-0 flex-1">
               <p id="cardOrdersTitle" class="text-[10px] font-extrabold tracking-tight text-white">TRACK ORDER</p>
-              <p id="cardOrdersSubText" class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-teal-200/90">
+              <p id="cardOrdersSubText" class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-indigo-200/90">
                 အော်ဒါ စစ်ဆေး
               </p>
             </div>
           </div>
-          <i data-lucide="chevron-right" class="h-3.5 w-3.5 shrink-0 text-teal-300/70"></i>
+          <i data-lucide="chevron-right" class="h-3.5 w-3.5 shrink-0 text-indigo-300/70"></i>
         </button>
 
         <button id="cardGiveawayBtn" type="button" class="vivid-card flex min-w-0 items-center justify-between gap-1.5 rounded-2xl p-2.5 text-left">
           <div class="flex min-w-0 flex-1 items-center gap-2">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-400/20 text-teal-300">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
               <i data-lucide="gift" class="h-4 w-4"></i>
             </span>
             <div class="min-w-0 flex-1">
               <p id="cardGiveawayTitle" class="text-[10px] font-extrabold tracking-tight text-white">GIVEAWAY AREA</p>
-              <p id="cardGiveawaySub" class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-teal-200/90">
+              <p id="cardGiveawaySub" class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-indigo-200/90">
                 ကံစမ်းရန် • View
               </p>
             </div>
           </div>
-          <i data-lucide="chevron-right" class="h-3.5 w-3.5 shrink-0 text-teal-300/70"></i>
+          <i data-lucide="chevron-right" class="h-3.5 w-3.5 shrink-0 text-indigo-300/70"></i>
         </button>
 
         <button id="cardSupportBtn" type="button" class="vivid-card flex min-w-0 items-center justify-between gap-1.5 rounded-2xl p-2.5 text-left">
           <div class="flex min-w-0 flex-1 items-center gap-2">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-400/20 text-teal-300">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
               <i data-lucide="headphones" class="h-4 w-4"></i>
             </span>
             <div class="min-w-0 flex-1">
               <p id="cardSupportTitle" class="text-[10px] font-extrabold tracking-tight text-white">SUPPORT</p>
-              <p id="cardSupportSub" class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-teal-200/90">
+              <p id="cardSupportSub" class="mt-0.5 whitespace-nowrap text-[10px] leading-snug text-indigo-200/90">
                 ဆက်သွယ်ရန် • 24/7
               </p>
             </div>
           </div>
-          <i data-lucide="chevron-right" class="h-3.5 w-3.5 shrink-0 text-teal-300/70"></i>
+          <i data-lucide="chevron-right" class="h-3.5 w-3.5 shrink-0 text-indigo-300/70"></i>
         </button>
       </section>
 
       <section class="space-y-3 pt-1">
         <div class="flex items-center justify-between">
           <h2 id="homeGamesHeading" class="text-sm font-black tracking-wide text-white sm:text-base">TOP UP GAMES</h2>
-          <button id="viewAllGamesBtn" type="button" class="inline-flex items-center gap-1 rounded-xl border border-teal-300/35 bg-[#111b44] px-3 py-1 text-[11px] font-bold text-teal-200">
+          <button id="viewAllGamesBtn" type="button" class="inline-flex items-center gap-1 rounded-xl border border-indigo-300/35 bg-[#111b44] px-3 py-1 text-[11px] font-bold text-indigo-200">
             <span id="viewAllBtnText">View All</span>
             <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
           </button>
@@ -632,13 +618,13 @@
 
       <div class="vivid-card rounded-2xl p-3">
         <div class="relative flex items-center">
-          <i data-lucide="search" class="pointer-events-none absolute left-3 h-4 w-4 text-teal-300"></i>
+          <i data-lucide="search" class="pointer-events-none absolute left-3 h-4 w-4 text-indigo-300"></i>
           <input
             id="gameSearchInput"
             type="text"
             autocomplete="off"
             placeholder="Game name အစ စာလုံးဖြင့် ရှာရန် (e.g. M, P, F)..."
-            class="w-full rounded-xl border border-teal-400/30 py-2 pl-9 pr-8 text-xs focus:border-teal-300 focus:outline-none"
+            class="w-full rounded-xl border border-indigo-400/30 py-2 pl-9 pr-8 text-xs focus:border-indigo-300 focus:outline-none"
           />
           <button id="clearGameSearchBtn" type="button" title="Clear" class="hidden absolute right-2.5 text-slate-400">
             <i data-lucide="x" class="h-4 w-4"></i>
@@ -660,52 +646,54 @@
       </div>
 
       <div class="vivid-card space-y-2 rounded-2xl p-4 text-xs leading-relaxed text-slate-200">
-        <p id="lblAboutCategory" class="font-extrabold text-teal-300">About Category</p>
+        <p id="lblAboutCategory" class="font-extrabold text-indigo-300">About Category</p>
         <p id="stepCategoryDesc"></p>
       </div>
 
       <div id="stepServerCardsGrid" class="grid grid-cols-3 gap-2.5"></div>
     </section>
 
-    <!-- STEP 2 OF GAME FLOW: SELECT PACKAGE (3 COLUMNS + GAME IMAGE SLOT AT TOP) -->
-    <section id="view-game-packages" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-24">
-      <div class="flex items-center justify-between">
-        <button type="button" class="step-back-btn nav-pill-btn">
-          <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
-          <span class="lbl-back">Back</span>
-        </button>
-        <span id="stepPkgGameBadge" class="rounded-full border border-teal-300/35 bg-[#111b44] px-3 py-1 text-xs font-extrabold text-teal-200"></span>
-      </div>
+    <!-- STEP 2 OF GAME FLOW: FULL-BLEED TOP IMAGE + 3-COLUMN PACKAGE GRID -->
+    <section id="view-game-packages" class="hidden w-full flex-1 pb-24">
+      <!-- Edge-to-edge full-bleed top image flush to top of screen -->
+      <div id="stepPkgGameImageSlot" class="relative h-60 w-full overflow-hidden bg-gradient-to-br from-indigo-900 via-[#1a1238] to-[#0b0816] sm:h-72">
+        <img id="stepPkgGameBannerImg" src="" alt="Game Artwork" class="hidden h-full w-full object-cover" />
+        <div id="stepPkgGameBannerPlaceholder" class="flex h-full w-full flex-col items-center justify-center gap-1.5 px-4 text-center">
+          <i data-lucide="image" class="h-7 w-7 text-indigo-300"></i>
+          <span id="stepPkgGameBannerTitle" class="text-base font-black text-white">GAME IMAGE</span>
+          <span id="stepPkgGameBannerHint" class="text-xs font-semibold text-indigo-200/85">သက်ဆိုင်ရာ ဂိမ်းပုံ ထည့်ရန်နေရာ</span>
+        </div>
 
-      <!-- Reserved Game Image Slot at Top of Step 2 -->
-      <div id="stepPkgGameImageSlot" class="vivid-card overflow-hidden rounded-2xl">
-        <div class="relative flex h-36 w-full items-center justify-center bg-gradient-to-br from-teal-900/60 via-[#08202b] to-[#051218] sm:h-44">
-          <img id="stepPkgGameBannerImg" src="" alt="Game Artwork" class="hidden h-full w-full object-cover" />
-          <div id="stepPkgGameBannerPlaceholder" class="flex flex-col items-center justify-center gap-1.5 px-4 text-center">
-            <i data-lucide="image" class="h-6 w-6 text-teal-300"></i>
-            <span id="stepPkgGameBannerTitle" class="text-sm font-black text-white">GAME IMAGE</span>
-            <span id="stepPkgGameBannerHint" class="text-[11px] font-semibold text-teal-200/80">သက်ဆိုင်ရာ ဂိမ်းပုံ ထည့်ရန်နေရာ</span>
-          </div>
+        <!-- Overlay back button & game badge -->
+        <div class="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-black/65 via-black/25 to-transparent p-3.5">
+          <button type="button" class="step-back-btn pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm">
+            <i data-lucide="arrow-left" class="h-4 w-4"></i>
+          </button>
+          <span id="stepPkgGameBadge" class="rounded-full border border-white/20 bg-black/50 px-3 py-1 text-xs font-extrabold text-white backdrop-blur-sm"></span>
         </div>
       </div>
 
-      <div class="vivid-card rounded-2xl p-3.5">
-        <p id="stepSelectedServerLabel" class="text-sm font-black text-white">Server / Category</p>
-        <p id="stepSelectedServerSub" class="mt-0.5 text-xs text-slate-400">SafeZone Wallet</p>
+      <div class="mx-auto w-full max-w-3xl space-y-4 px-3.5 pt-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p id="stepSelectedServerLabel" class="text-lg font-black text-white">Server / Category</p>
+            <p id="stepSelectedServerSub" class="text-xs text-slate-400">SafeZone Wallet</p>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 id="lblSelectPackageStep" class="text-sm font-black text-white">Select Package(s)</h3>
+          <div id="stepPackageGrid" class="grid grid-cols-3 gap-2.5"></div>
+        </div>
       </div>
 
-      <div class="space-y-2.5">
-        <h3 id="lblSelectPackageStep" class="px-1 text-sm font-black text-white">Select Package(s)</h3>
-        <div id="stepPackageGrid" class="grid grid-cols-3 gap-2.5"></div>
-      </div>
-
-      <div class="fixed inset-x-0 bottom-0 z-30 border-t border-teal-400/25 px-3.5 py-3 backdrop-blur-md" style="background: var(--header-bg);">
+      <div class="fixed inset-x-0 bottom-0 z-30 border-t border-indigo-400/25 px-3.5 py-3 backdrop-blur-md" style="background: var(--header-bg);">
         <div class="mx-auto flex max-w-3xl items-center justify-between gap-3">
           <div class="min-w-0">
             <p id="stepPickedPkgSummary" class="truncate text-xs font-bold text-slate-300">No package selected</p>
-            <p id="stepPickedPkgPrice" class="text-sm font-black text-teal-300">0 Ks</p>
+            <p id="stepPickedPkgPrice" class="text-sm font-black text-indigo-300">0 Ks</p>
           </div>
-          <button id="stepProceedSummaryBtn" type="button" class="vivid-btn shrink-0 rounded-xl px-5 py-2.5 text-xs font-black shadow-lg">
+          <button id="stepProceedSummaryBtn" type="button" class="vivid-btn shrink-0 rounded-full px-6 py-2.5 text-xs font-black shadow-lg">
             <span id="lblStepBuyNow">Buy Now</span>
           </button>
         </div>
@@ -723,49 +711,49 @@
       </div>
 
       <div class="vivid-card space-y-4 rounded-2xl p-4">
-        <div class="flex items-center justify-between gap-3 rounded-2xl border border-teal-400/20 bg-[#070b1e] p-3.5">
+        <div class="flex items-center justify-between gap-3 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-3.5">
           <div class="min-w-0">
             <p id="summaryPkgName" class="truncate text-sm font-black text-white"></p>
-            <p id="summaryPkgUnitPrice" class="mt-0.5 text-xs font-bold text-teal-300"></p>
+            <p id="summaryPkgUnitPrice" class="mt-0.5 text-xs font-bold text-indigo-300"></p>
           </div>
-          <div class="flex shrink-0 items-center gap-2 rounded-xl border border-teal-400/30 bg-[#111b44] px-2 py-1">
+          <div class="flex shrink-0 items-center gap-2 rounded-xl border border-indigo-400/30 bg-[#111b44] px-2 py-1">
             <button id="qtyMinusBtn" type="button" class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#070b1e] text-sm font-black text-white">-</button>
             <span id="summaryQtyVal" class="min-w-[20px] text-center text-xs font-black text-white">1</span>
             <button id="qtyPlusBtn" type="button" class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#070b1e] text-sm font-black text-white">+</button>
           </div>
         </div>
 
-        <div class="flex items-center justify-between border-t border-teal-400/20 pt-3">
+        <div class="flex items-center justify-between border-t border-indigo-400/20 pt-3">
           <span id="lblSummaryTotal" class="text-sm font-bold text-slate-300">Total</span>
-          <span id="summaryTotalPrice" class="text-lg font-black text-teal-300">0 Ks</span>
+          <span id="summaryTotalPrice" class="text-lg font-black text-indigo-300">0 Ks</span>
         </div>
 
-        <div class="space-y-3 border-t border-teal-400/20 pt-4">
+        <div class="space-y-3 border-t border-indigo-400/20 pt-4">
           <div class="flex items-center justify-between">
-            <p id="lblPlayerInfoStep" class="text-xs font-black uppercase tracking-wide text-teal-300">Player Information</p>
-            <button id="howToFindIdBtn" type="button" class="text-xs font-bold text-teal-200">How to find ID?</button>
+            <p id="lblPlayerInfoStep" class="text-xs font-black uppercase tracking-wide text-indigo-300">Player Information</p>
+            <button id="howToFindIdBtn" type="button" class="text-xs font-bold text-indigo-200">How to find ID?</button>
           </div>
 
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <label id="lblPlayerIdStep" class="mb-1 block text-xs font-semibold text-slate-300">Player ID</label>
-              <input id="stepPlayerIdInput" type="text" placeholder="e.g. 123456789" class="w-full rounded-xl border border-teal-400/30 px-3.5 py-2.5 text-xs" />
+              <input id="stepPlayerIdInput" type="text" placeholder="e.g. 123456789" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-xs" />
             </div>
             <div id="stepZoneIdWrap">
               <label id="lblZoneIdStep" class="mb-1 block text-xs font-semibold text-slate-300">Zone / Server ID</label>
-              <input id="stepZoneIdInput" type="text" placeholder="e.g. 1234" class="w-full rounded-xl border border-teal-400/30 px-3.5 py-2.5 text-xs" />
+              <input id="stepZoneIdInput" type="text" placeholder="e.g. 1234" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-xs" />
             </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div class="flex items-center gap-2">
-              <button id="stepCheckIgnBtn" type="button" class="rounded-lg border border-teal-300/40 bg-teal-400/15 px-3 py-1.5 text-xs font-bold text-teal-200">
+              <button id="stepCheckIgnBtn" type="button" class="rounded-lg border border-indigo-300/40 bg-indigo-400/15 px-3 py-1.5 text-xs font-bold text-indigo-200">
                 Check IGN
               </button>
               <span id="stepIgnLabel" class="text-xs font-semibold text-emerald-300">IGN not checked</span>
             </div>
             <label class="flex items-center gap-1.5 text-xs text-slate-300">
-              <input id="stepRiskCheckbox" type="checkbox" class="rounded border-teal-400/40" />
+              <input id="stepRiskCheckbox" type="checkbox" class="rounded border-indigo-400/40" />
               <span id="lblRiskIdStep">Risk ID</span>
             </label>
           </div>
@@ -789,22 +777,22 @@
 
       <div class="vivid-card space-y-4 rounded-2xl p-4">
         <div>
-          <p id="lblCheckoutOrderSummary" class="mb-2 text-xs font-black uppercase tracking-wide text-teal-300">Order Summary</p>
-          <div class="space-y-2 rounded-2xl border border-teal-400/20 bg-[#070b1e] p-3.5 text-xs">
+          <p id="lblCheckoutOrderSummary" class="mb-2 text-xs font-black uppercase tracking-wide text-indigo-300">Order Summary</p>
+          <div class="space-y-2 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-3.5 text-xs">
             <div class="flex items-center justify-between">
               <span id="checkoutItemLabel" class="font-bold text-white"></span>
               <span id="checkoutSubtotalText" class="font-bold text-slate-200"></span>
             </div>
-            <div class="flex items-center justify-between border-t border-teal-400/15 pt-2">
+            <div class="flex items-center justify-between border-t border-indigo-400/15 pt-2">
               <span id="lblCheckoutTotal" class="font-bold text-slate-300">Total</span>
-              <span id="checkoutTotalText" class="text-base font-black text-teal-300"></span>
+              <span id="checkoutTotalText" class="text-base font-black text-indigo-300"></span>
             </div>
           </div>
         </div>
 
         <div>
-          <p id="lblCheckoutPlayerInfo" class="mb-2 text-xs font-black uppercase tracking-wide text-teal-300">Player Information</p>
-          <div class="space-y-1.5 rounded-2xl border border-teal-400/20 bg-[#070b1e] p-3.5 text-xs">
+          <p id="lblCheckoutPlayerInfo" class="mb-2 text-xs font-black uppercase tracking-wide text-indigo-300">Player Information</p>
+          <div class="space-y-1.5 rounded-2xl border border-indigo-400/20 bg-[#070b1e] p-3.5 text-xs">
             <div class="flex items-center justify-between">
               <span class="text-slate-400">IGN / Name</span>
               <span id="checkoutIgnText" class="font-bold text-emerald-300"></span>
@@ -821,14 +809,14 @@
         </div>
 
         <div>
-          <p id="lblPaymentMethodStep" class="mb-2 text-xs font-black uppercase tracking-wide text-teal-300">Payment Method</p>
-          <div class="space-y-2.5 rounded-2xl border border-teal-300/35 bg-[#070b1e] p-3.5 text-xs">
+          <p id="lblPaymentMethodStep" class="mb-2 text-xs font-black uppercase tracking-wide text-indigo-300">Payment Method</p>
+          <div class="space-y-2.5 rounded-2xl border border-indigo-300/35 bg-[#070b1e] p-3.5 text-xs">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <p class="text-sm font-black text-white">SafeZone Wallet</p>
-                <p id="checkoutWalletBalText" class="mt-0.5 text-xs font-bold text-teal-300">Balance: 0 Ks</p>
+                <p id="checkoutWalletBalText" class="mt-0.5 text-xs font-bold text-indigo-300">Balance: 0 Ks</p>
               </div>
-              <button id="checkoutTopupShortcutBtn" type="button" class="rounded-xl border border-teal-300/40 bg-teal-400/15 px-3 py-1.5 text-xs font-extrabold text-teal-200">
+              <button id="checkoutTopupShortcutBtn" type="button" class="rounded-xl border border-indigo-300/40 bg-indigo-400/15 px-3 py-1.5 text-xs font-extrabold text-indigo-200">
                 + Top up
               </button>
             </div>
@@ -860,7 +848,7 @@
         <div class="vivid-card space-y-3 rounded-2xl p-4">
           <div>
             <p id="lblTransferType" class="mb-1.5 text-xs font-bold text-slate-300">ငွေလွှဲအမျိုးအစား</p>
-            <div class="flex items-center justify-between rounded-xl border border-teal-300/30 bg-[#070b1e] px-3.5 py-2.5 text-sm font-black text-white">
+            <div class="flex items-center justify-between rounded-xl border border-indigo-300/30 bg-[#070b1e] px-3.5 py-2.5 text-sm font-black text-white">
               <span>မြန်မာကျပ် (MMK) 🇲🇲</span>
               <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i>
             </div>
@@ -868,31 +856,31 @@
 
           <div>
             <label id="lblTopupAmount" class="mb-1 block text-xs font-bold text-slate-300">ငွေပမာဏ ထည့်ရန် (အနည်းဆုံး 5,000 ကျပ်)</label>
-            <input id="fullTopupAmount" type="number" min="5000" step="100" required placeholder="5000" class="w-full rounded-xl border border-teal-400/30 px-3.5 py-2.5 text-sm font-bold focus:border-teal-300 focus:outline-none" />
+            <input id="fullTopupAmount" type="number" min="5000" step="100" required placeholder="5000" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm font-bold focus:border-indigo-300 focus:outline-none" />
           </div>
         </div>
 
         <div class="space-y-3">
-          <p id="lblTransferNumbers" class="px-1 text-xs font-black tracking-wide text-teal-300">ငွေလွှဲနံပါတ်</p>
+          <p id="lblTransferNumbers" class="px-1 text-xs font-black tracking-wide text-indigo-300">ငွေလွှဲနံပါတ်</p>
 
           <div class="vivid-card rounded-2xl p-3.5">
             <div class="flex items-center gap-3">
-              <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-teal-300/35 bg-[#070b1e]">
+              <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-300/35 bg-[#070b1e]">
                 <img id="waveLogoImg" src="" alt="WavePay Logo" class="hidden h-full w-full object-cover" />
-                <span id="waveLogoPlaceholder" class="px-1 text-center text-[10px] font-black text-teal-300">Wave<br/>Pay</span>
+                <span id="waveLogoPlaceholder" class="px-1 text-center text-[10px] font-black text-indigo-300">Wave<br/>Pay</span>
               </div>
               <div class="min-w-0 flex-1 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <div class="min-w-0">
                     <p id="wavePhoneText" class="font-mono text-sm font-black text-white">09779877940</p>
-                    <p id="waveNameText" class="truncate text-xs font-semibold text-teal-300">Thet Tun Zaw</p>
+                    <p id="waveNameText" class="truncate text-xs font-semibold text-indigo-300">Thet Tun Zaw</p>
                   </div>
                   <button type="button" data-copy-phone="09779877940" class="vivid-btn shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-black">
                     Copy
                   </button>
                 </div>
-                <button type="button" data-open-qr="wave" class="flex w-full items-center justify-center gap-1.5 rounded-xl border border-teal-400/30 bg-[#070b1e] py-1.5 text-xs font-bold text-slate-200">
-                  <i data-lucide="qr-code" class="h-3.5 w-3.5 text-teal-300"></i>
+                <button type="button" data-open-qr="wave" class="flex w-full items-center justify-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#070b1e] py-1.5 text-xs font-bold text-slate-200">
+                  <i data-lucide="qr-code" class="h-3.5 w-3.5 text-indigo-300"></i>
                   <span class="lbl-qr-view">QR ကြည့်ရန်</span>
                 </button>
               </div>
@@ -901,22 +889,22 @@
 
           <div class="vivid-card rounded-2xl p-3.5">
             <div class="flex items-center gap-3">
-              <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-teal-400/35 bg-[#070b1e]">
+              <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-400/35 bg-[#070b1e]">
                 <img id="kpayLogoImg" src="" alt="KBZPay Logo" class="hidden h-full w-full object-cover" />
-                <span id="kpayLogoPlaceholder" class="px-1 text-center text-[10px] font-black text-teal-300">KBZ<br/>Pay</span>
+                <span id="kpayLogoPlaceholder" class="px-1 text-center text-[10px] font-black text-indigo-300">KBZ<br/>Pay</span>
               </div>
               <div class="min-w-0 flex-1 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <div class="min-w-0">
                     <p id="kpayPhoneText" class="font-mono text-sm font-black text-white">09779877940</p>
-                    <p id="kpayNameText" class="truncate text-xs font-semibold text-teal-300">Thet Tun Zaw</p>
+                    <p id="kpayNameText" class="truncate text-xs font-semibold text-indigo-300">Thet Tun Zaw</p>
                   </div>
                   <button type="button" data-copy-phone="09779877940" class="vivid-btn shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-black">
                     Copy
                   </button>
                 </div>
-                <button type="button" data-open-qr="kpay" class="flex w-full items-center justify-center gap-1.5 rounded-xl border border-teal-400/30 bg-[#070b1e] py-1.5 text-xs font-bold text-slate-200">
-                  <i data-lucide="qr-code" class="h-3.5 w-3.5 text-teal-300"></i>
+                <button type="button" data-open-qr="kpay" class="flex w-full items-center justify-center gap-1.5 rounded-xl border border-indigo-400/30 bg-[#070b1e] py-1.5 text-xs font-bold text-slate-200">
+                  <i data-lucide="qr-code" class="h-3.5 w-3.5 text-indigo-300"></i>
                   <span class="lbl-qr-view">QR ကြည့်ရန်</span>
                 </button>
               </div>
@@ -929,16 +917,16 @@
           <label for="fullTopupSlipFile" class="slip-upload-zone flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl p-6 text-center">
             <img id="slipPreviewImg" src="" alt="Slip Preview" class="hidden max-h-48 rounded-xl object-contain" />
             <div id="slipUploadPrompt" class="flex flex-col items-center gap-2">
-              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-teal-400/20 text-teal-300">
+              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-400/20 text-indigo-300">
                 <i data-lucide="upload-cloud" class="h-6 w-6"></i>
               </span>
-              <span id="lblUploadTap" class="text-sm font-extrabold text-teal-300">ငွေလွှဲပုံထည့်ရန်နှိပ်ပါ</span>
+              <span id="lblUploadTap" class="text-sm font-extrabold text-indigo-300">ငွေလွှဲပုံထည့်ရန်နှိပ်ပါ</span>
             </div>
             <input id="fullTopupSlipFile" type="file" accept="image/*" class="hidden" />
           </label>
         </div>
 
-        <button id="submitTopupBtn" type="submit" class="vivid-btn w-full rounded-xl py-3 text-sm font-black shadow-lg shadow-teal-500/20">
+        <button id="submitTopupBtn" type="submit" class="vivid-btn w-full rounded-xl py-3 text-sm font-black shadow-lg shadow-indigo-500/20">
           ငွေဖြည့်လွှာ တင်မည်
         </button>
       </form>
@@ -947,19 +935,19 @@
     <!-- FULL SCREEN PAGE: WALLET TOP-UP HISTORY -->
     <section id="view-topup-history" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="vivid-card overflow-hidden rounded-3xl">
-        <div class="space-y-3 bg-teal-700 p-4 text-white">
+        <div class="space-y-3 bg-indigo-700 p-4 text-white">
           <div class="flex items-start gap-3">
             <button type="button" class="step-back-btn flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-black/20 text-white">
               <i data-lucide="arrow-left" class="h-4 w-4"></i>
             </button>
             <div>
               <h2 id="topupHistoryPageTitle" class="text-lg font-black leading-tight text-white">TopUp Order History</h2>
-              <p id="topupHistoryCountSub" class="mt-0.5 text-xs font-semibold text-teal-100">နောက်ဆုံး 0 ခု</p>
+              <p id="topupHistoryCountSub" class="mt-0.5 text-xs font-semibold text-indigo-100">နောက်ဆုံး 0 ခု</p>
             </div>
           </div>
 
           <div class="relative">
-            <i data-lucide="calendar" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-teal-800"></i>
+            <i data-lucide="calendar" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-indigo-800"></i>
             <select id="topupDateFilter" class="w-full appearance-none rounded-xl border-0 bg-white py-2.5 pl-10 pr-9 text-xs font-bold text-slate-900 shadow-sm">
               <option id="optDateAll" value="all">ရက်စွဲ အားလုံး</option>
               <option id="optDateToday" value="today">ယနေ့ (Today)</option>
@@ -1000,7 +988,7 @@
     <!-- FULL SCREEN PAGE: TRACK ORDER -->
     <section id="view-orders" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="vivid-card overflow-hidden rounded-3xl">
-        <div class="flex items-center justify-between gap-2 bg-teal-700 px-4 py-3.5 text-white">
+        <div class="flex items-center justify-between gap-2 bg-indigo-700 px-4 py-3.5 text-white">
           <div class="flex items-center gap-3">
             <button type="button" class="step-back-btn flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black/20 text-white">
               <i data-lucide="arrow-left" class="h-4 w-4"></i>
@@ -1018,7 +1006,7 @@
               id="orderSearchInput"
               type="text"
               placeholder="Game ID သို့ Order နံပါတ်"
-              class="flex-1 rounded-xl border border-teal-400/30 bg-[#1e293b] px-3.5 py-2.5 text-xs font-semibold focus:border-teal-400 focus:outline-none"
+              class="flex-1 rounded-xl border border-indigo-400/30 bg-[#1e293b] px-3.5 py-2.5 text-xs font-semibold focus:border-indigo-400 focus:outline-none"
             />
             <button id="orderSearchBtn" type="button" class="vivid-btn shrink-0 rounded-xl px-4 py-2.5 text-xs font-black">
               ရှာမည်
@@ -1076,12 +1064,12 @@
       </div>
 
       <div class="vivid-card space-y-2.5 rounded-2xl p-4 text-xs">
-        <h3 id="lblOfficialChannels" class="font-black text-teal-300">Official Channels & Admin Links</h3>
+        <h3 id="lblOfficialChannels" class="font-black text-indigo-300">Official Channels & Admin Links</h3>
         <div id="supportLinksGrid" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
       </div>
 
-      <div id="supportDescBox" class="vivid-card space-y-2 rounded-2xl border-teal-400/25 p-4 text-xs leading-relaxed text-slate-300">
-        <p class="font-bold text-teal-300" id="supportDescTitle">Support ဆိုင်ရာ အချက်အလက်များ</p>
+      <div id="supportDescBox" class="vivid-card space-y-2 rounded-2xl border-indigo-400/25 p-4 text-xs leading-relaxed text-slate-300">
+        <p class="font-bold text-indigo-300" id="supportDescTitle">Support ဆိုင်ရာ အချက်အလက်များ</p>
         <p id="supportDescBody1">• ငွေဖြည့်မှု ကြန့်ကြာခြင်း၊ Order ID မှားယွင်းခြင်း သို့မဟုတ် အကောင့်ဆိုင်ရာ အခက်အခဲများ ရှိပါက အထက်ပါ Official Telegram / Viber / Facebook Link များမှတစ်ဆင့် Admin ထံ ဆက်သွယ်နိုင်ပါသည်။</p>
         <p id="supportDescBody2">• အမြန်ဆုံး စစ်ဆေးပေးနိုင်ရန် ဆက်သွယ်သည့်အခါ သင်၏ Gmail၊ Player ID နှင့် ငွေလွှဲပြေစာ (Screenshot) ကို တစ်ပါတည်း ပေးပို့ပေးပါ။</p>
         <p id="supportDescBody3">• SafeZone Support Team မှ နေ့စဉ် ၂၄ နာရီ စစ်ဆေးဖြေရှင်းပေးနေပါသည်။</p>
@@ -1099,17 +1087,17 @@
       </div>
 
       <div class="vivid-card flex min-h-0 flex-1 flex-col gap-3 rounded-2xl p-3.5 text-xs">
-        <div class="flex shrink-0 items-center justify-between border-b border-teal-400/20 pb-2">
-          <h3 id="lblDirectChat" class="font-black text-teal-300">Direct Chat with Admin</h3>
+        <div class="flex shrink-0 items-center justify-between border-b border-indigo-400/20 pb-2">
+          <h3 id="lblDirectChat" class="font-black text-indigo-300">Direct Chat with Admin</h3>
           <span class="inline-flex items-center gap-1 rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
             <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Online
           </span>
         </div>
 
-        <div id="supportChatBox" class="min-h-0 flex-1 space-y-2.5 overflow-y-auto rounded-xl border border-teal-400/20 bg-[#070b1e] p-3" style="-webkit-overflow-scrolling: touch;"></div>
+        <div id="supportChatBox" class="min-h-0 flex-1 space-y-2.5 overflow-y-auto rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3" style="-webkit-overflow-scrolling: touch;"></div>
 
         <form id="supportChatForm" class="flex shrink-0 gap-2 pt-1">
-          <input id="supportChatInput" type="text" placeholder="Admin ထံ စာပို့ရန်..." class="flex-1 rounded-xl border border-teal-400/30 px-3.5 py-2.5 text-xs" />
+          <input id="supportChatInput" type="text" placeholder="Admin ထံ စာပို့ရန်..." class="flex-1 rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-xs" />
           <button id="btnChatSend" type="submit" class="vivid-btn shrink-0 rounded-xl px-4 py-2.5 font-extrabold">Send</button>
         </form>
       </div>
@@ -1125,10 +1113,10 @@
         <h2 id="notiPageTitle" class="text-base font-extrabold text-white">Inbox & Alerts</h2>
       </div>
 
-      <div id="maintenanceStatusCard" class="tap-info-card rounded-2xl border border-teal-300/30 bg-teal-400/10 p-4 text-xs text-teal-200"></div>
+      <div id="maintenanceStatusCard" class="tap-info-card rounded-2xl border border-indigo-300/30 bg-indigo-400/10 p-4 text-xs text-indigo-200"></div>
 
-      <div class="grid grid-cols-2 gap-2 rounded-2xl border border-teal-400/25 bg-[#070b1e] p-1.5">
-        <button id="notiTabNewBtn" type="button" class="flex items-center justify-center gap-2 rounded-xl bg-teal-600 py-2 text-xs font-black text-white shadow">
+      <div class="grid grid-cols-2 gap-2 rounded-2xl border border-indigo-400/25 bg-[#070b1e] p-1.5">
+        <button id="notiTabNewBtn" type="button" class="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 py-2 text-xs font-black text-white shadow">
           <span id="lblNotiTabNew">New</span>
           <span id="notiTabNewCount" class="rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] font-black text-white">0</span>
         </button>
@@ -1152,76 +1140,76 @@
       </div>
 
       <div class="vivid-card space-y-3 rounded-2xl p-4 text-xs">
-        <div class="rounded-xl border border-teal-400/15 bg-[#070b1e] p-3.5">
+        <div class="rounded-xl border border-indigo-400/15 bg-[#070b1e] p-3.5">
           <div class="flex items-center justify-between gap-2">
             <div>
               <p id="lblAccountName" class="text-[11px] font-semibold text-slate-400">Name</p>
               <p id="accountDetailName" class="mt-0.5 text-sm font-bold text-white"></p>
             </div>
-            <button id="editNameToggleBtn" type="button" class="rounded-lg border border-teal-300/40 bg-teal-400/15 px-3 py-1 text-[11px] font-bold text-teal-200">
+            <button id="editNameToggleBtn" type="button" class="rounded-lg border border-indigo-300/40 bg-indigo-400/15 px-3 py-1 text-[11px] font-bold text-indigo-200">
               Edit
             </button>
           </div>
           <div id="editNameRow" class="mt-3 hidden flex gap-2">
-            <input id="editNameInput" type="text" class="flex-1 rounded-xl border border-teal-400/30 px-3 py-1.5 text-xs" />
+            <input id="editNameInput" type="text" class="flex-1 rounded-xl border border-indigo-400/30 px-3 py-1.5 text-xs" />
             <button id="saveNameBtn" type="button" class="vivid-btn rounded-xl px-3.5 py-1.5 text-xs font-extrabold">Save</button>
           </div>
         </div>
 
-        <div class="rounded-xl border border-teal-400/15 bg-[#070b1e] p-3.5">
+        <div class="rounded-xl border border-indigo-400/15 bg-[#070b1e] p-3.5">
           <div class="flex items-center justify-between gap-2">
             <div>
               <p id="lblAccountEmail" class="text-[11px] font-semibold text-slate-400">Gmail</p>
               <p id="accountDetailEmail" class="mt-0.5 text-sm font-semibold text-slate-200"></p>
             </div>
-            <button id="editEmailToggleBtn" type="button" class="rounded-lg border border-teal-300/40 bg-teal-400/15 px-3 py-1 text-[11px] font-bold text-teal-200">
+            <button id="editEmailToggleBtn" type="button" class="rounded-lg border border-indigo-300/40 bg-indigo-400/15 px-3 py-1 text-[11px] font-bold text-indigo-200">
               Edit
             </button>
           </div>
           <div id="editEmailRow" class="mt-3 hidden flex gap-2">
-            <input id="editEmailInput" type="email" placeholder="new@gmail.com" class="flex-1 rounded-xl border border-teal-400/30 px-3 py-1.5 text-xs" />
+            <input id="editEmailInput" type="email" placeholder="new@gmail.com" class="flex-1 rounded-xl border border-indigo-400/30 px-3 py-1.5 text-xs" />
             <button id="saveEmailBtn" type="button" class="vivid-btn rounded-xl px-3.5 py-1.5 text-xs font-extrabold">Save</button>
           </div>
         </div>
 
-        <div class="rounded-xl border border-teal-400/15 bg-[#070b1e] p-3.5">
+        <div class="rounded-xl border border-indigo-400/15 bg-[#070b1e] p-3.5">
           <div class="flex items-center justify-between gap-2">
             <div>
               <p id="lblAccountPassword" class="text-[11px] font-semibold text-slate-400">Password</p>
               <p class="mt-0.5 text-sm font-semibold tracking-widest text-slate-200">••••••••</p>
             </div>
-            <button id="editPasswordToggleBtn" type="button" class="rounded-lg border border-teal-300/40 bg-teal-400/15 px-3 py-1 text-[11px] font-bold text-teal-200">
+            <button id="editPasswordToggleBtn" type="button" class="rounded-lg border border-indigo-300/40 bg-indigo-400/15 px-3 py-1 text-[11px] font-bold text-indigo-200">
               Edit
             </button>
           </div>
           <div id="editPasswordRow" class="mt-3 hidden flex gap-2">
-            <input id="editPasswordInput" type="password" minlength="6" placeholder="New password (min 6 chars)" class="flex-1 rounded-xl border border-teal-400/30 px-3 py-1.5 text-xs" />
+            <input id="editPasswordInput" type="password" minlength="6" placeholder="New password (min 6 chars)" class="flex-1 rounded-xl border border-indigo-400/30 px-3 py-1.5 text-xs" />
             <button id="savePasswordBtn" type="button" class="vivid-btn rounded-xl px-3.5 py-1.5 text-xs font-extrabold">Save</button>
           </div>
         </div>
 
-        <div class="rounded-xl border border-teal-400/15 bg-[#070b1e] p-3.5">
+        <div class="rounded-xl border border-indigo-400/15 bg-[#070b1e] p-3.5">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
               <p id="lblAccountUid" class="text-[11px] font-semibold text-slate-400">UID</p>
-              <p id="accountDetailUid" class="mt-0.5 truncate font-mono text-xs font-bold text-teal-300"></p>
+              <p id="accountDetailUid" class="mt-0.5 truncate font-mono text-xs font-bold text-indigo-300"></p>
             </div>
-            <button id="copyUidBtn" type="button" class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-teal-300/40 bg-teal-400/15 px-3 py-1 text-[11px] font-bold text-teal-200">
+            <button id="copyUidBtn" type="button" class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-indigo-300/40 bg-indigo-400/15 px-3 py-1 text-[11px] font-bold text-indigo-200">
               <i data-lucide="copy" class="h-3 w-3"></i>
               <span id="lblCopyUid">Copy</span>
             </button>
           </div>
         </div>
 
-        <div class="rounded-2xl border border-teal-300/35 bg-teal-400/10 p-4">
+        <div class="rounded-2xl border border-indigo-300/35 bg-indigo-400/10 p-4">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-400/20 text-teal-300">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
                 <i data-lucide="key-round" class="h-4 w-4"></i>
               </span>
               <div>
-                <p id="lblAccountForgot" class="text-xs font-black text-teal-200">Forgot password</p>
-                <p id="descAccountForgot" class="mt-0.5 text-[11px] text-teal-100/80">Password reset link ကို ဤအကောင့်၏ Gmail သို့ ပို့ရန်</p>
+                <p id="lblAccountForgot" class="text-xs font-black text-indigo-200">Forgot password</p>
+                <p id="descAccountForgot" class="mt-0.5 text-[11px] text-indigo-100/80">Password reset link ကို ဤအကောင့်၏ Gmail သို့ ပို့ရန်</p>
               </div>
             </div>
             <button id="accountSendResetBtn" type="button" class="vivid-btn shrink-0 rounded-xl px-3 py-1.5 text-[11px] font-black">
@@ -1258,7 +1246,7 @@
       <div class="space-y-2.5 text-xs">
         <button id="menuItemAccountBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
           <div class="flex items-center gap-3">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-400/20 text-teal-300">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
               <i data-lucide="user-check" class="h-4 w-4"></i>
             </span>
             <div>
@@ -1271,7 +1259,7 @@
 
         <button id="menuItemWalletBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
           <div class="flex items-center gap-3">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-400/20 text-teal-300">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
               <i data-lucide="wallet" class="h-4 w-4"></i>
             </span>
             <div>
@@ -1297,7 +1285,7 @@
 
         <button id="menuItemOrdersBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
           <div class="flex items-center gap-3">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-400/20 text-teal-300">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
               <i data-lucide="package-check" class="h-4 w-4"></i>
             </span>
             <div>
@@ -1310,7 +1298,7 @@
 
         <div class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5">
           <div class="flex items-center gap-3">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-400/20 text-teal-300">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
               <i data-lucide="sun-moon" class="h-4 w-4"></i>
             </span>
             <div>
@@ -1328,7 +1316,7 @@
 
         <button id="menuLangToggleBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
           <div class="flex items-center gap-3">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-400/20 text-teal-300">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
               <i data-lucide="languages" class="h-4 w-4"></i>
             </span>
             <div>
@@ -1336,14 +1324,14 @@
               <p id="menuLangDesc" class="text-[11px] text-slate-400">မြန်မာ / English</p>
             </div>
           </div>
-          <span id="menuLangBtnText" class="rounded-xl border border-teal-300/35 bg-[#070b1e] px-3 py-1.5 text-xs font-extrabold text-teal-200">
+          <span id="menuLangBtnText" class="rounded-xl border border-indigo-300/35 bg-[#070b1e] px-3 py-1.5 text-xs font-extrabold text-indigo-200">
             English
           </span>
         </button>
 
         <button id="menuItemSupportBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
           <div class="flex items-center gap-3">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-400/20 text-teal-300">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
               <i data-lucide="headphones" class="h-4 w-4"></i>
             </span>
             <div>
@@ -1356,7 +1344,7 @@
 
         <button id="menuItemAdminChatBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
           <div class="flex min-w-0 flex-1 items-center gap-3">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-400/20 text-teal-300">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
               <i data-lucide="message-square" class="h-4 w-4"></i>
             </span>
             <div class="min-w-0 flex-1">
@@ -1369,7 +1357,7 @@
 
         <button id="menuItemRulesBtn" type="button" class="vivid-card flex w-full items-center justify-between rounded-2xl p-3.5 text-left">
           <div class="flex items-center gap-3">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-400/20 text-teal-300">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
               <i data-lucide="file-text" class="h-4 w-4"></i>
             </span>
             <div>
@@ -1387,7 +1375,7 @@
       </div>
     </section>
 
-    <footer id="homeFooterWrap" class="mt-auto border-t border-teal-400/15 py-4 text-center text-xs text-slate-400" style="background: var(--header-bg);">
+    <footer id="homeFooterWrap" class="mt-auto border-t border-indigo-400/15 py-4 text-center text-xs text-slate-400" style="background: var(--header-bg);">
       © <span id="copyrightYear">2026</span> SafeZone Gaming Store Top-up. <span id="footerRightsText">All rights reserved.</span>
     </footer>
   </div>
@@ -1401,7 +1389,7 @@
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
-      <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border border-teal-300/30 bg-[#070b1e] p-3">
+      <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border border-indigo-300/30 bg-[#070b1e] p-3">
         <img id="qrModalImg" src="" alt="Payment QR" class="hidden h-full w-full object-contain" />
         <p id="qrModalFallback" class="text-xs text-slate-400">Admin မှ QR ပုံထည့်သွင်းထားခြင်း မရှိသေးပါ။<br/>09779877940 (Thet Tun Zaw)</p>
       </div>
@@ -1410,14 +1398,14 @@
 
   <!-- Tap-to-Open Detail Pop-up Modal -->
   <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <div id="detailModalCard" class="vivid-card detail-popup-card w-full max-w-sm space-y-3.5 rounded-3xl border border-teal-300/40 p-5">
-      <div class="flex items-start justify-between gap-3 border-b border-teal-400/20 pb-3">
+    <div id="detailModalCard" class="vivid-card detail-popup-card w-full max-w-sm space-y-3.5 rounded-3xl border border-indigo-300/40 p-5">
+      <div class="flex items-start justify-between gap-3 border-b border-indigo-400/20 pb-3">
         <div class="flex min-w-0 items-center gap-2.5">
-          <span id="detailModalIconWrap" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-400/20 text-teal-300">
+          <span id="detailModalIconWrap" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-400/20 text-indigo-300">
             <i id="detailModalIcon" data-lucide="info" class="h-4 w-4"></i>
           </span>
           <div class="min-w-0">
-            <p id="detailModalCategory" class="text-[10px] font-extrabold uppercase tracking-wider text-teal-300"></p>
+            <p id="detailModalCategory" class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-300"></p>
             <h3 id="detailModalTitle" class="text-sm font-black text-white"></h3>
           </div>
         </div>
@@ -1429,7 +1417,7 @@
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden rounded-xl border border-teal-300/40 bg-[#0c132e] px-4 py-2 text-xs font-semibold text-teal-100 shadow-xl"></div>
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden rounded-xl border border-indigo-300/40 bg-[#0c132e] px-4 py-2 text-xs font-semibold text-indigo-100 shadow-xl"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1513,22 +1501,22 @@
 
     const FALLBACK_PACKAGES = {
       MLBB: [
-        { id: "ml-86", name: "86 Diamonds", price: 5200, cost: 4800 },
-        { id: "ml-172", name: "172 Diamonds", price: 10300, cost: 9600 },
-        { id: "ml-257", name: "257 Diamonds", price: 15400, cost: 14300 },
-        { id: "ml-706", name: "706 Diamonds", price: 41500, cost: 38800 },
-        { id: "ml-wp", name: "Weekly Diamond Pass", price: 6200, cost: 5700 }
+        { id: "ml-wp", name: "Weekly Pass", badge: "PASS", price: 6200, cost: 5700, imageUrl: "" },
+        { id: "ml-86", name: "86 Diamonds", badge: "50+50", price: 5200, cost: 4800, imageUrl: "" },
+        { id: "ml-172", name: "172 Diamonds", badge: "150+150", price: 10300, cost: 9600, imageUrl: "" },
+        { id: "ml-257", name: "257 Diamonds", badge: "250+250", price: 15400, cost: 14300, imageUrl: "" },
+        { id: "ml-706", name: "706 Diamonds", badge: "HOT", price: 41500, cost: 38800, imageUrl: "" }
       ],
       PUBG: [
-        { id: "pubg-60", name: "60 UC", price: 4200, cost: 3800 },
-        { id: "pubg-325", name: "325 UC", price: 20500, cost: 18900 },
-        { id: "pubg-660", name: "660 UC", price: 40500, cost: 37500 },
-        { id: "pubg-1800", name: "1800 UC", price: 106000, cost: 98500 }
+        { id: "pubg-60", name: "UC 60", badge: "UC", price: 4200, cost: 3800, imageUrl: "" },
+        { id: "pubg-325", name: "UC 325", badge: "UC", price: 20500, cost: 18900, imageUrl: "" },
+        { id: "pubg-660", name: "UC 660", badge: "UC", price: 40500, cost: 37500, imageUrl: "" },
+        { id: "pubg-1800", name: "UC 1800", badge: "UC", price: 106000, cost: 98500, imageUrl: "" }
       ],
       FF: [
-        { id: "ff-100", name: "100 Diamonds", price: 3800, cost: 3400 },
-        { id: "ff-210", name: "210 Diamonds", price: 7600, cost: 6900 },
-        { id: "ff-530", name: "530 Diamonds", price: 18500, cost: 17000 }
+        { id: "ff-100", name: "100 Diamonds", badge: "DM", price: 3800, cost: 3400, imageUrl: "" },
+        { id: "ff-210", name: "210 Diamonds", badge: "DM", price: 7600, cost: 6900, imageUrl: "" },
+        { id: "ff-530", name: "530 Diamonds", badge: "DM", price: 18500, cost: 17000, imageUrl: "" }
       ]
     };
 
@@ -1941,7 +1929,7 @@
       $("detailModalIcon").setAttribute("data-lucide", icon);
 
       const mediaHtml = imgUrl
-        ? `<div class="mb-2.5 overflow-hidden rounded-2xl border border-teal-400/25 bg-[#070b1e]"><img src="${imgUrl}" alt="${title}" class="max-h-56 w-full object-contain" /></div>`
+        ? `<div class="mb-2.5 overflow-hidden rounded-2xl border border-indigo-400/25 bg-[#070b1e]"><img src="${imgUrl}" alt="${title}" class="max-h-56 w-full object-contain" /></div>`
         : "";
 
       $("detailModalBody").innerHTML = `${mediaHtml}${bodyHtml}`;
@@ -2007,7 +1995,7 @@
       const el = $("toast");
       el.textContent = msg;
       el.className = `fixed bottom-4 right-4 z-50 rounded-xl border px-4 py-2 text-xs font-semibold shadow-xl ${
-        isErr ? "border-rose-500/50 bg-rose-950 text-rose-200" : "border-teal-300/40 bg-[#071c26] text-teal-100"
+        isErr ? "border-rose-500/50 bg-rose-950 text-rose-200" : "border-indigo-300/40 bg-[#140f2c] text-indigo-100"
       }`;
       el.classList.remove("hidden");
       clearTimeout(showToast._t);
@@ -2443,7 +2431,7 @@
           return `
             <button type="button" data-home-game="${g.key}" class="vivid-card flex flex-col justify-between overflow-hidden rounded-2xl p-2 text-left">
               <div>
-                <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl border border-teal-400/20 bg-[#071e29]">
+                <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl border border-indigo-400/20 bg-[#140e2e]">
                   ${
                     imgSrc
                       ? `<img src="${imgSrc}" alt="${g.title}" class="h-full w-full object-cover" />`
@@ -2497,7 +2485,7 @@
           return `
             <button type="button" data-catalog-game="${g.key}" class="vivid-card flex flex-col justify-between overflow-hidden rounded-2xl p-2 text-left">
               <div>
-                <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl border border-teal-400/20 bg-[#071e29]">
+                <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl border border-indigo-400/20 bg-[#140e2e]">
                   ${
                     imgSrc
                       ? `<img src="${imgSrc}" alt="${g.title}" class="h-full w-full object-cover" />`
@@ -2546,7 +2534,7 @@
       state.orderQty = 1;
       if (!state.packages[meta.key]) {
         state.packages[meta.key] = [
-          { id: `${meta.key}-1`, name: "Starter Pack", price: 5000, cost: 4500 }
+          { id: `${meta.key}-1`, name: "Starter Pack", badge: "PACK", price: 5000, cost: 4500, imageUrl: "" }
         ];
       }
 
@@ -2561,7 +2549,7 @@
         .map(
           (srv, idx) => `
           <button type="button" data-srv-idx="${idx}" class="vivid-card flex flex-col overflow-hidden rounded-2xl p-2 text-left">
-            <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl border border-teal-400/20 bg-[#071e29]">
+            <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl border border-indigo-400/20 bg-[#140e2e]">
               ${
                 imgSrc
                   ? `<img src="${imgSrc}" alt="${srv.label}" class="h-full w-full object-cover" />`
@@ -2614,23 +2602,33 @@
       const grid = $("stepPackageGrid");
       if (!grid) return;
       const list = state.packages[state.game] || [];
+      const gameMeta = state.games.find((g) => g.key === state.game);
+      const fallbackArt = gameMeta ? getGameImgUrl(gameMeta) : "";
 
       grid.innerHTML = list
         .map((pkg) => {
           const picked = state.selectedPkg && String(state.selectedPkg.id) === String(pkg.id);
+          const pkgArt = pkg.imageUrl || fallbackArt;
           return `
-            <button type="button" data-pkg-id="${pkg.id}" class="step-pkg-card vivid-card flex flex-col justify-between rounded-xl p-2.5 text-left ${
+            <button type="button" data-pkg-id="${pkg.id}" class="step-pkg-card vivid-card relative flex flex-col overflow-hidden rounded-2xl text-left ${
               picked ? "is-picked" : ""
             }">
-              <div class="flex items-start justify-between gap-1">
-                <p class="line-clamp-2 text-[11px] font-black leading-tight text-white">${pkg.name}</p>
+              <div class="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-indigo-950 via-[#1c133d] to-[#110c24]">
+                ${
+                  pkgArt
+                    ? `<img src="${pkgArt}" alt="${pkg.name}" class="h-full w-full object-cover" />`
+                    : `<span class="rounded-lg border border-indigo-300/35 bg-indigo-500/20 px-2 py-1 text-[10px] font-black text-indigo-200">${pkg.badge || state.game}</span>`
+                }
                 ${
                   picked
-                    ? `<span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-teal-400 text-slate-950"><i data-lucide="check" class="h-2.5 w-2.5"></i></span>`
+                    ? `<span class="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-indigo-500 text-white shadow"><i data-lucide="check" class="h-3 w-3"></i></span>`
                     : ""
                 }
               </div>
-              <p class="mt-2.5 text-xs font-black text-teal-300">${fmtKs(pkg.price)}</p>
+              <div class="flex flex-1 flex-col justify-between p-2">
+                <p class="line-clamp-2 text-[11px] font-black leading-tight text-white">${pkg.name}</p>
+                <p class="mt-1.5 text-[11px] font-black text-indigo-300">${fmtKs(pkg.price)}</p>
+              </div>
             </button>
           `;
         })
@@ -2819,7 +2817,7 @@
           const cost = Number(c[3] || price);
           if (g && name && price > 0) {
             if (!grouped[g]) grouped[g] = [];
-            grouped[g].push({ id: `${g}-${i}`, name, price, cost });
+            grouped[g].push({ id: `${g}-${i}`, name, price, cost, imageUrl: "" });
           }
         }
         Object.keys(grouped).forEach((gKey) => {
@@ -2937,7 +2935,7 @@
 
       if (!list.length) {
         box.innerHTML = `
-          <div class="rounded-2xl border border-dashed border-teal-400/35 bg-[#070b1e]/45 py-8 text-center">
+          <div class="rounded-2xl border border-dashed border-indigo-400/35 bg-[#070b1e]/45 py-8 text-center">
             <p class="text-sm font-bold text-slate-300">${t("noTopupHistory")}</p>
           </div>
         `;
@@ -2978,8 +2976,8 @@
           const statusLabel = isApproved ? t("statusDoneTopup") : t("statusPendingTopup");
           const bodyHtml =
             state.lang === "en"
-              ? `<p>Amount: <strong class="text-emerald-300">+${fmtKs(item.amount)}</strong></p><p>Status: <span class="font-bold ${isApproved ? "text-emerald-300" : "text-amber-300"}">${item.status || statusLabel}</span></p><p>Date: ${new Date(item.createdAt || 0).toLocaleString()}</p>${item.txId ? `<p class="font-mono text-[11px] text-slate-400">Ref: ${item.txId}</p>` : ""}${item.adminNote ? `<p class="text-teal-300">Note: ${item.adminNote}</p>` : ""}`
-              : `<p>ပမာဏ: <strong class="text-emerald-300">+${fmtKs(item.amount)}</strong></p><p>အခြေအနေ: <span class="font-bold ${isApproved ? "text-emerald-300" : "text-amber-300"}">${item.status || statusLabel}</span></p><p>ရက်စွဲ: ${new Date(item.createdAt || 0).toLocaleString()}</p>${item.txId ? `<p class="font-mono text-[11px] text-slate-400">Ref: ${item.txId}</p>` : ""}${item.adminNote ? `<p class="text-teal-300">Admin Note: ${item.adminNote}</p>` : ""}`;
+              ? `<p>Amount: <strong class="text-emerald-300">+${fmtKs(item.amount)}</strong></p><p>Status: <span class="font-bold ${isApproved ? "text-emerald-300" : "text-amber-300"}">${item.status || statusLabel}</span></p><p>Date: ${new Date(item.createdAt || 0).toLocaleString()}</p>${item.txId ? `<p class="font-mono text-[11px] text-slate-400">Ref: ${item.txId}</p>` : ""}${item.adminNote ? `<p class="text-indigo-300">Note: ${item.adminNote}</p>` : ""}`
+              : `<p>ပမာဏ: <strong class="text-emerald-300">+${fmtKs(item.amount)}</strong></p><p>အခြေအနေ: <span class="font-bold ${isApproved ? "text-emerald-300" : "text-amber-300"}">${item.status || statusLabel}</span></p><p>ရက်စွဲ: ${new Date(item.createdAt || 0).toLocaleString()}</p>${item.txId ? `<p class="font-mono text-[11px] text-slate-400">Ref: ${item.txId}</p>` : ""}${item.adminNote ? `<p class="text-indigo-300">Admin Note: ${item.adminNote}</p>` : ""}`;
           openDetailModal({
             category: t("topupHistoryTitle"),
             title: `+${fmtKs(item.amount)}`,
@@ -3033,7 +3031,7 @@
 
       if (!filtered.length) {
         listBox.innerHTML = `
-          <div class="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-teal-400/35 bg-[#070b1e]/45 px-4 py-10 text-center">
+          <div class="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-indigo-400/35 bg-[#070b1e]/45 px-4 py-10 text-center">
             <p class="text-sm font-bold text-slate-300">${t("emptyOrders")}</p>
             <button id="emptyGoGameBtn" type="button" class="vivid-btn rounded-xl px-5 py-2 text-xs font-black shadow-sm">
               ${t("goGameBtn")}
@@ -3051,7 +3049,7 @@
         pending: { label: t("orderFilterPending"), cls: "bg-amber-400/20 text-amber-300 border-amber-300/30" },
         done: { label: t("orderFilterDone"), cls: "bg-emerald-400/20 text-emerald-300 border-emerald-300/30" },
         failed: { label: t("orderFilterFailed"), cls: "bg-rose-500/20 text-rose-300 border-rose-400/30" },
-        refunded: { label: t("orderFilterRefunded"), cls: "bg-teal-400/20 text-teal-300 border-teal-300/30" }
+        refunded: { label: t("orderFilterRefunded"), cls: "bg-indigo-400/20 text-indigo-300 border-indigo-300/30" }
       };
 
       listBox.innerHTML = filtered
@@ -3059,7 +3057,7 @@
           const bucket = classifyOrderStatus(o.status);
           const st = statusBadgeMap[bucket] || statusBadgeMap.pending;
           return `
-            <div data-order-idx="${idx}" class="order-pop-item tap-info-card flex items-center justify-between gap-2 rounded-2xl border border-teal-400/25 bg-[#070b1e]/85 p-3.5">
+            <div data-order-idx="${idx}" class="order-pop-item tap-info-card flex items-center justify-between gap-2 rounded-2xl border border-indigo-400/25 bg-[#070b1e]/85 p-3.5">
               <p class="truncate text-xs font-black text-white">${o.game || ""} • ${o.packageName || ""}</p>
               <span class="shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold ${st.cls}">
                 ${st.label}
@@ -3077,9 +3075,9 @@
           const st = statusBadgeMap[bucket] || statusBadgeMap.pending;
           const timeText = o.createdAt ? new Date(o.createdAt).toLocaleString() : "";
           const bodyHtml = `
-            <p>Game: <strong class="text-white">${o.game || "-"}</strong> • <strong class="text-teal-300">${o.packageName || "-"}</strong></p>
-            <p>Player ID: <span class="font-mono font-bold text-teal-300">${o.playerId || ""}</span>${o.serverId ? ` (${o.serverId})` : ""}</p>
-            <p>Price: <strong class="text-teal-300">${fmtKs(o.price)}</strong></p>
+            <p>Game: <strong class="text-white">${o.game || "-"}</strong> • <strong class="text-indigo-300">${o.packageName || "-"}</strong></p>
+            <p>Player ID: <span class="font-mono font-bold text-indigo-300">${o.playerId || ""}</span>${o.serverId ? ` (${o.serverId})` : ""}</p>
+            <p>Price: <strong class="text-indigo-300">${fmtKs(o.price)}</strong></p>
             <p>Status: <span class="font-bold text-white">${st.label}</span></p>
             ${o.orderId ? `<p class="font-mono text-[11px] text-slate-400">Order ID: ${o.orderId}</p>` : ""}
             ${o.server ? `<p class="text-[11px] text-slate-400">Server: ${o.server}</p>` : ""}
@@ -3119,11 +3117,11 @@
 
       box.innerHTML = `
         <div id="activeGiveawayCard" class="vivid-card tap-info-card flex items-center gap-3 rounded-2xl p-3.5">
-          <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-teal-300/30 bg-[#070b1e]">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-300/30 bg-[#070b1e]">
             ${
               activeItem.imgUrl
                 ? `<img src="${activeItem.imgUrl}" alt="${activeItem.title}" class="h-full w-full object-cover" />`
-                : `<i data-lucide="gift" class="h-5 w-5 text-teal-300"></i>`
+                : `<i data-lucide="gift" class="h-5 w-5 text-indigo-300"></i>`
             }
           </div>
           <p class="min-w-0 flex-1 truncate text-xs font-extrabold text-white">${activeItem.title}</p>
@@ -3142,19 +3140,19 @@
 
       const pastList = Array.isArray(state.giveaway?.history) ? state.giveaway.history : [];
       if (!pastList.length) {
-        histBox.innerHTML = `<div class="vivid-card rounded-2xl p-4"><h3 class="font-bold text-teal-300">${t("pastGiveaways")}</h3><p class="mt-1 text-slate-400">${t("noPastGiveaways")}</p></div>`;
+        histBox.innerHTML = `<div class="vivid-card rounded-2xl p-4"><h3 class="font-bold text-indigo-300">${t("pastGiveaways")}</h3><p class="mt-1 text-slate-400">${t("noPastGiveaways")}</p></div>`;
       } else {
         histBox.innerHTML =
-          `<h3 class="px-1 font-bold text-teal-300">${t("pastGiveaways")}</h3>` +
+          `<h3 class="px-1 font-bold text-indigo-300">${t("pastGiveaways")}</h3>` +
           pastList
             .map(
               (g, idx) => `
               <div data-gw-idx="${idx}" class="gw-hist-card vivid-card tap-info-card flex items-center gap-3 rounded-2xl p-3">
-                <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-teal-400/25 bg-[#070b1e]">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-400/25 bg-[#070b1e]">
                   ${
                     g.imageUrl
                       ? `<img src="${g.imageUrl}" alt="${g.title || "Giveaway"}" class="h-full w-full object-cover" />`
-                      : `<i data-lucide="trophy" class="h-5 w-5 text-teal-300"></i>`
+                      : `<i data-lucide="trophy" class="h-5 w-5 text-indigo-300"></i>`
                   }
                 </div>
                 <p class="min-w-0 flex-1 truncate text-xs font-extrabold text-white">${g.title || "Giveaway"}</p>
@@ -3167,7 +3165,7 @@
           el.addEventListener("click", () => {
             const g = pastList[Number(el.dataset.gwIdx)];
             if (!g) return;
-            const bodyHtml = `${g.winner ? `<p class="font-bold text-teal-300">Winner: ${g.winner}</p>` : ""}${g.prize ? `<p class="text-emerald-300">Prize: ${g.prize}</p>` : ""}${g.description ? `<p>${g.description}</p>` : ""}`;
+            const bodyHtml = `${g.winner ? `<p class="font-bold text-indigo-300">Winner: ${g.winner}</p>` : ""}${g.prize ? `<p class="text-emerald-300">Prize: ${g.prize}</p>` : ""}${g.description ? `<p>${g.description}</p>` : ""}`;
             openDetailModal({
               category: t("pastGiveaways"),
               title: g.title || "Giveaway",
@@ -3191,11 +3189,11 @@
         .map(
           (r, idx) => `
           <div data-rule-idx="${idx}" class="rule-pop-card vivid-card tap-info-card flex items-center gap-3 rounded-2xl p-3.5">
-            <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-teal-400/25 bg-[#070b1e]">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-400/25 bg-[#070b1e]">
               ${
                 r.imageUrl
                   ? `<img src="${r.imageUrl}" alt="${r.title || "Rule"}" class="h-full w-full object-cover" />`
-                  : `<i data-lucide="file-text" class="h-5 w-5 text-teal-300"></i>`
+                  : `<i data-lucide="file-text" class="h-5 w-5 text-indigo-300"></i>`
               }
             </div>
             <p class="min-w-0 flex-1 truncate text-xs font-extrabold text-white">${r.title || "Rule"}</p>
@@ -3227,10 +3225,10 @@
       const isNewTab = state.notiTab === "new";
 
       newBtn.className = isNewTab
-        ? "flex items-center justify-center gap-2 rounded-xl bg-teal-600 py-2 text-xs font-black text-white shadow"
+        ? "flex items-center justify-center gap-2 rounded-xl bg-indigo-600 py-2 text-xs font-black text-white shadow"
         : "flex items-center justify-center gap-2 rounded-xl py-2 text-xs font-bold text-slate-300";
       readBtn.className = !isNewTab
-        ? "flex items-center justify-center gap-2 rounded-xl bg-teal-800 py-2 text-xs font-black text-white shadow"
+        ? "flex items-center justify-center gap-2 rounded-xl bg-indigo-800 py-2 text-xs font-black text-white shadow"
         : "flex items-center justify-center gap-2 rounded-xl py-2 text-xs font-bold text-slate-300";
 
       updateAlertBadge();
@@ -3251,7 +3249,7 @@
       listEl.innerHTML = filtered
         .map(
           (a) => `
-          <div data-alert-id="${a._aid}" class="alert-pop-card vivid-card tap-info-card flex items-center gap-2.5 rounded-2xl p-3.5 ${isNewTab ? "border-teal-400/45" : "border-teal-400/20 opacity-90"}">
+          <div data-alert-id="${a._aid}" class="alert-pop-card vivid-card tap-info-card flex items-center gap-2.5 rounded-2xl p-3.5 ${isNewTab ? "border-indigo-400/45" : "border-indigo-400/20 opacity-90"}">
             <span class="h-2.5 w-2.5 shrink-0 rounded-full ${isNewTab ? "bg-rose-500 shadow-[0_0_8px_#f43f5e]" : "bg-slate-500"}"></span>
             <p class="min-w-0 flex-1 truncate text-xs font-extrabold text-white">${a.title || "Service Alert"}</p>
           </div>
@@ -3293,10 +3291,10 @@
       $("supportLinksGrid").innerHTML = links
         .map((item) => {
           const linkHtml = item.href
-            ? `<a href="${item.href}" target="_blank" rel="noopener noreferrer" class="mt-0.5 block truncate font-semibold text-teal-300">${item.val}</a>`
-            : `<p class="mt-0.5 font-semibold text-teal-200">${item.val}</p>`;
+            ? `<a href="${item.href}" target="_blank" rel="noopener noreferrer" class="mt-0.5 block truncate font-semibold text-indigo-300">${item.val}</a>`
+            : `<p class="mt-0.5 font-semibold text-indigo-200">${item.val}</p>`;
           return `
-            <div class="rounded-xl border border-teal-400/20 bg-[#070b1e] p-3">
+            <div class="rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3">
               <p class="text-[11px] font-bold text-slate-400">${item.label}</p>
               ${linkHtml}
             </div>
@@ -3338,7 +3336,7 @@
           const mine = m.sender === "user";
           return `
             <div class="flex ${mine ? "justify-end" : "justify-start"}">
-              <div class="max-w-[82%] rounded-2xl px-3.5 py-2 ${mine ? "bg-teal-600 text-white" : "bg-teal-950/80 text-teal-100"}">
+              <div class="max-w-[82%] rounded-2xl px-3.5 py-2 ${mine ? "bg-indigo-600 text-white" : "bg-indigo-950/80 text-indigo-100"}">
                 <p class="leading-relaxed">${m.text}</p>
               </div>
             </div>
@@ -3426,6 +3424,7 @@
         if (currentMeta) {
           applyImgSlot($("stepPkgGameBannerImg"), $("stepPkgGameBannerPlaceholder"), getGameImgUrl(currentMeta));
         }
+        renderStepPackages();
 
         if (cfg.maintenance) {
           state.maintenance = cfg.maintenance;
@@ -3578,27 +3577,13 @@
       };
       state.orders = [
         { orderId: "SZ-1001", game: "MLBB", packageName: "86 Diamonds", playerId: "12345678", serverId: "2045", price: 5200, paymentMethod: "WALLET", status: "Pending", createdAt: Date.now() - 100000 },
-        { orderId: "SZ-1002", game: "MLBB", packageName: "Weekly Diamond Pass", playerId: "12345678", serverId: "2045", price: 6200, paymentMethod: "WALLET", status: "Done", createdAt: Date.now() - 200000 },
-        { orderId: "SZ-1003", game: "PUBG", packageName: "60 UC", playerId: "55112233", serverId: "", price: 4200, paymentMethod: "WALLET", status: "Failed", reason: "Invalid ID", createdAt: Date.now() - 300000 },
+        { orderId: "SZ-1002", game: "MLBB", packageName: "Weekly Pass", playerId: "12345678", serverId: "2045", price: 6200, paymentMethod: "WALLET", status: "Done", createdAt: Date.now() - 200000 },
+        { orderId: "SZ-1003", game: "PUBG", packageName: "UC 60", playerId: "55112233", serverId: "", price: 4200, paymentMethod: "WALLET", status: "Failed", reason: "Invalid ID", createdAt: Date.now() - 300000 },
         { orderId: "SZ-1004", game: "MLBB", packageName: "172 Diamonds", playerId: "99887766", serverId: "3012", price: 10300, paymentMethod: "WALLET", status: "Refunded", reason: "Server maintenance refund", createdAt: Date.now() - 400000 }
       ];
       state.topups = [
-        {
-          txId: "t-1",
-          amount: 15000,
-          title: "+15,000 Ks",
-          imageUrl: "",
-          status: "Approved",
-          createdAt: Date.now() - 50000
-        },
-        {
-          txId: "t-2",
-          amount: 10000,
-          title: "+10,000 Ks",
-          imageUrl: "",
-          status: "Approved",
-          createdAt: Date.now() - 200000
-        }
+        { txId: "t-1", amount: 15000, title: "+15,000 Ks", imageUrl: "", status: "Approved", createdAt: Date.now() - 50000 },
+        { txId: "t-2", amount: 10000, title: "+10,000 Ks", imageUrl: "", status: "Approved", createdAt: Date.now() - 200000 }
       ];
       state.alerts = [
         {
@@ -3950,7 +3935,6 @@
       navigateTo("view-all-games");
     });
 
-    // Step-by-step game flow events
     $("stepProceedSummaryBtn").addEventListener("click", openGameStep3Summary);
     $("qtyMinusBtn").addEventListener("click", () => {
       state.orderQty = Math.max(1, Number(state.orderQty || 1) - 1);
@@ -4071,7 +4055,6 @@
     }
     setInterval(updateConnectionLight, 5000);
 
-    // Init
     lucide.createIcons();
     applyImgSlot($("authLogoImg"), $("authLogoFallback"), DEFAULT_IMAGES.logoUrl);
     applyImgSlot($("topLogoImg"), $("topLogoFallback"), DEFAULT_IMAGES.logoUrl);
