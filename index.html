@@ -3547,18 +3547,103 @@ async function attachUserSubs(uid) {
     $("modeLoginBtn").addEventListener("click", () => applyAuthModeUI("login"));
     $("modeCreateBtn").addEventListener("click", () => applyAuthModeUI("create"));
 
-    $("gateAuthForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if(!sb) return showToast("Supabase URL နှင့် Anon Key မထည့်ရသေးပါ။",true);
-      const email=$("gateEmailInput").value.trim(), password=$("gatePasswordInput").value, name=$("gateNameInput").value.trim();
-      try {
-        if(state.authMode==="create"){
-          const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:name||email.split("@")[0]}}});
-          if(error) throw error;
-          if(!data.session) showToast("အကောင့်ဖွင့်ပြီးပါပြီ။ Email အတည်ပြုပြီး Login ဝင်ပါ။");
-        } else { const {error}=await sb.auth.signInWithPassword({email,password}); if(error) throw error; showToast("Login ဝင်ပြီးပါပြီ။"); }
-      } catch(err){showToast(err.message||"Auth error",true);}
-    });
+ 
+$("gateAuthForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  if (!sb) {
+    return showToast("Supabase URL နှင့် Anon Key မထည့်ရသေးပါ။", true);
+  }
+
+  const email = $("gateEmailInput").value.trim();
+  const password = $("gatePasswordInput").value;
+  const name = $("gateNameInput").value.trim();
+
+  try {
+    if (state.authMode === "create") {
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            display_name: name || email.split("@")[0]
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      if (!data.session) {
+        showToast("အကောင့်ဖွင့်ပြီးပါပြီ။ Email အတည်ပြုရန် လိုအပ်ပါက အရင်အတည်ပြုပေးပါ။ ပြီးရင် Admin 2 Approval ကို စောင့်ပါ။");
+        return;
+      }
+
+      const { data: profile, error: profileError } = await sb
+        .from("profiles")
+        .select("status")
+        .eq("id", data.user.id)
+        .single();
+
+      if (profileError || !profile) {
+        await sb.auth.signOut();
+        throw new Error("Account Profile မတွေ့ပါ။ Admin ကို ဆက်သွယ်ပါ။");
+      }
+
+      await sb.auth.signOut();
+
+      if (profile.status === "pending") {
+        return showToast("အကောင့်ဖွင့်ပြီးပါပြီ။ Admin 2 မှ အတည်ပြုရန် စောင့်ဆိုင်းပေးပါ။");
+      }
+
+      showToast("အကောင့်ဖွင့်ပြီးပါပြီ။ Admin 2 Approval ကို စောင့်ဆိုင်းပေးပါ။");
+
+    } else {
+      const { data, error } = await sb.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      const { data: profile, error: profileError } = await sb
+        .from("profiles")
+        .select("status")
+        .eq("id", data.user.id)
+        .single();
+
+      if (profileError || !profile) {
+        await sb.auth.signOut();
+        throw new Error("Account Profile မတွေ့ပါ။ Admin ကို ဆက်သွယ်ပါ။");
+      }
+
+      const status = String(profile.status || "").toLowerCase();
+
+      if (status !== "active") {
+        await sb.auth.signOut();
+
+        if (status === "pending") {
+          throw new Error("သင့်အကောင့်ကို Admin 2 မှ အတည်ပြုရန် စောင့်ဆိုင်းနေပါသည်။");
+        }
+
+        if (status === "rejected") {
+          throw new Error("သင့်အကောင့်ကို Admin 2 မှ ပယ်ချထားပါသည်။");
+        }
+
+        if (status === "banned") {
+          throw new Error("သင့်အကောင့်ကို ပိတ်ပင်ထားပါသည်။");
+        }
+
+        throw new Error("အကောင့်အခြေအနေကို စစ်ဆေး၍မရပါ။");
+      }
+
+      showToast("Login ဝင်ပြီးပါပြီ။");
+    }
+
+  } catch (err) {
+    showToast(err.message || "Auth error", true);
+  }
+});
+
 
     $("gateResetBtn").addEventListener("click", async () => {
       if(!sb) return showToast("Supabase configuration မထည့်ရသေးပါ။",true);
