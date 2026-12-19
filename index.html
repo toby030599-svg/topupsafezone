@@ -3382,26 +3382,114 @@
 
     function detachUserSubs() { state.userUnsubs.forEach(ch=>sb?.removeChannel(ch)); state.userUnsubs=[]; }
 
-    async function attachUserSubs(uid) {
-      if (!sb || !uid) return;
-      detachUserSubs();
-      const [p,w,o,d,c,ar] = await Promise.all([
-        sb.from("profiles").select("id,display_name,status").eq("id",uid).single(),
-        sb.from("wallets").select("balance").eq("user_id",uid).single(),
-        sb.from("orders").select("id,user_id,game,package_name,quantity,player_id,server_id,server_key,ign,is_risk_id,price,status,admin_note,created_at,updated_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(100),
-        sb.from("deposits").select("*").eq("user_id",uid).order("created_at",{ascending:false}).limit(100),
-        sb.from("chat_messages").select("id,user_id,sender,sender_id,message,created_at").eq("user_id",uid).order("created_at",{ascending:true}).limit(300),
-        sb.from("account_requests").select("id,user_id,user_name,type,detail,status,admin_note,updated_at,created_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(50)
-      ]);
-      for (const x of [p,w,o,d,c,ar]) if(x.error) throw x.error;
-      state.profile={uid,displayName:p.data.display_name||state.user.email?.split("@")[0]||"Gamer",email:state.user.email||"",walletBalance:Number(w.data?.balance||0),status:p.data.status||"active"};
-      await loadAlerts();
-      if(state.profile.status==="banned"){await sb.auth.signOut();throw new Error("Account is restricted.");}
-      state.orders=o.data||[]; state.topups=d.data||[]; state.accountRequests=ar.data||[]; state.chats=(c.data||[]).map(m=>({...m,text:m.message,createdAt:new Date(m.created_at).getTime()}));
-      renderBalancesAndProfile();renderAccountRequests();renderTrackOrdersPage();renderWalletTopupHistoryPage();renderSupportChatBox();
-      const reload=()=>attachUserSubs(uid).catch(e=>console.error(e));
-      for(const table of ["profiles","wallets","orders","deposits","chat_messages","account_requests","customer_notifications"]){const ch=sb.channel(`customer-${uid}-${table}`).on("postgres_changes",{event:"*",schema:"public",table,filter:table==="profiles"?`id=eq.${uid}`:table==="wallets"?`user_id=eq.${uid}`:`user_id=eq.${uid}`},table==="account_requests"?()=>loadAccountRequests(uid).catch(e=>console.error(e)):reload).subscribe();state.userUnsubs.push(ch);}
+    
+async function attachUserSubs(uid) {
+  if (!sb || !uid) return;
+
+  detachUserSubs();
+
+  // Check customer approval first
+  const { data: profile, error: profileError } = await sb
+    .from("profiles")
+    .select("id,display_name,status")
+    .eq("id", uid)
+    .single();
+
+  if (profileError || !profile) {
+    await sb.auth.signOut();
+    throw new Error("Account profile မတွေ့ပါ။ Admin ကို ဆက်သွယ်ပါ။");
+  }
+
+  const status = String(profile.status || "").toLowerCase();
+
+  if (status !== "active") {
+    await sb.auth.signOut();
+
+    if (status === "pending") {
+      throw new Error("သင့်အကောင့်ကို Admin 2 မှ အတည်ပြုရန် စောင့်ဆိုင်းနေပါသည်။");
     }
+
+    if (status === "rejected") {
+      throw new Error("သင့်အကောင့်ကို Admin 2 မှ ပယ်ချထားပါသည်။");
+    }
+
+    if (status === "banned") {
+      throw new Error("သင့်အကောင့်ကို ပိတ်ပင်ထားပါသည်။");
+    }
+
+    throw new Error("အကောင့်အခြေအနေကို စစ်ဆေး၍မရပါ။ Admin ကို ဆက်သွယ်ပါ။");
+  }
+
+  // Load customer data only after approval
+  const [w,o,d,c,ar] = await Promise.all([
+    sb.from("wallets").select("balance").eq("user_id",uid).single(),
+    sb.from("orders").select("id,user_id,game,package_name,quantity,player_id,server_id,server_key,ign,is_risk_id,price,status,admin_note,created_at,updated_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(100),
+    sb.from("deposits").select("*").eq("user_id",uid).order("created_at",{ascending:false}).limit(100),
+    sb.from("chat_messages").select("id,user_id,sender,sender_id,message,created_at").eq("user_id",uid).order("created_at",{ascending:true}).limit(300),
+    sb.from("account_requests").select("id,user_id,user_name,type,detail,status,admin_note,updated_at,created_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(50)
+  ]);
+
+  for (const x of [w,o,d,c,ar]) {
+    if (x.error) throw x.error;
+  }
+
+  state.profile = {
+    uid,
+    displayName: profile.display_name || state.user.email?.split("@")[0] || "Gamer",
+    email: state.user.email || "",
+    walletBalance: Number(w.data?.balance || 0),
+    status
+  };
+
+  await loadAlerts();
+
+  state.orders = o.data || [];
+  state.topups = d.data || [];
+  state.accountRequests = ar.data || [];
+  state.chats = (c.data || []).map(m => ({
+    ...m,
+    text: m.message,
+    createdAt: new Date(m.created_at).getTime()
+  }));
+
+  renderBalancesAndProfile();
+  renderAccountRequests();
+  renderTrackOrdersPage();
+  renderWalletTopupHistoryPage();
+  renderSupportChatBox();
+
+  const reload = () => attachUserSubs(uid).catch(e => console.error(e));
+
+  for (const table of [
+    "profiles",
+    "wallets",
+    "orders",
+    "deposits",
+    "chat_messages",
+    "account_requests",
+    "customer_notifications"
+  ]) {
+    const ch = sb.channel(`customer-${uid}-${table}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table,
+          filter: table === "profiles"
+            ? `id=eq.${uid}`
+            : `user_id=eq.${uid}`
+        },
+        table === "account_requests"
+          ? () => loadAccountRequests(uid).catch(e => console.error(e))
+          : reload
+      )
+      .subscribe();
+
+    state.userUnsubs.push(ch);
+  }
+}
+
 
     function enterStoreShell() {
       $("authGateScreen").classList.add("hidden");
