@@ -481,9 +481,6 @@
       </button>
 
       <div class="mt-4 border-t border-indigo-400/20 pt-3.5">
-        <button id="enterDemoModeBtn" type="button" class="w-full rounded-xl border border-indigo-300/35 bg-indigo-400/15 py-2 text-xs font-extrabold text-indigo-200">
-          ⚡ Enter Demo Mode
-        </button>
       </div>
     </div>
   </section>
@@ -507,7 +504,6 @@
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <span id="connLightDot" title="Online" class="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]"></span>
-                <span id="demoPill" class="hidden rounded border border-indigo-300/40 bg-indigo-400/15 px-1 py-0 text-[8px] font-bold text-indigo-200">DEMO</span>
               </div>
               <p id="topUserName" class="vivid-title truncate whitespace-nowrap text-sm font-black tracking-wide leading-tight">
                 Gamer
@@ -903,15 +899,15 @@
             <div class="flex items-center gap-3">
               <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-300/35 bg-[#070b1e]">
                 <img id="waveLogoImg" src="" alt="WavePay Logo" class="hidden h-full w-full object-cover" />
-                <span id="waveLogoPlaceholder" class="px-1 text-center text-[10px] font-black text-indigo-300">Wave<br/>Pay</span>
+                <span id="waveLogoPlaceholder" class="flex h-full w-full items-center justify-center rounded-lg bg-[#ffdf00] px-1 text-center text-[10px] font-black italic text-[#14518a]">Wave<br/>Pay</span>
               </div>
               <div class="min-w-0 flex-1 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <div class="min-w-0">
-                    <p id="wavePhoneText" class="font-mono text-sm font-black text-white">09779877940</p>
-                    <p id="waveNameText" class="truncate text-xs font-semibold text-indigo-300">Thet Tun Zaw</p>
+                    <p id="wavePhoneText" class="font-mono text-sm font-black text-white">—</p>
+                    <p id="waveNameText" class="truncate text-xs font-semibold text-indigo-300">—</p>
                   </div>
-                  <button type="button" data-copy-phone="09779877940" class="vivid-btn shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-black">
+                  <button type="button" data-copy-phone="" class="vivid-btn shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-black">
                     Copy
                   </button>
                 </div>
@@ -927,15 +923,15 @@
             <div class="flex items-center gap-3">
               <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-400/35 bg-[#070b1e]">
                 <img id="kpayLogoImg" src="" alt="KBZPay Logo" class="hidden h-full w-full object-cover" />
-                <span id="kpayLogoPlaceholder" class="px-1 text-center text-[10px] font-black text-indigo-300">KBZ<br/>Pay</span>
+                <span id="kpayLogoPlaceholder" class="flex h-full w-full items-center justify-center rounded-lg bg-[#1f559e] px-1 text-center text-[10px] font-black text-white">KBZ<br/>Pay</span>
               </div>
               <div class="min-w-0 flex-1 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <div class="min-w-0">
-                    <p id="kpayPhoneText" class="font-mono text-sm font-black text-white">09779877940</p>
-                    <p id="kpayNameText" class="truncate text-xs font-semibold text-indigo-300">Thet Tun Zaw</p>
+                    <p id="kpayPhoneText" class="font-mono text-sm font-black text-white">—</p>
+                    <p id="kpayNameText" class="truncate text-xs font-semibold text-indigo-300">—</p>
                   </div>
-                  <button type="button" data-copy-phone="09779877940" class="vivid-btn shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-black">
+                  <button type="button" data-copy-phone="" class="vivid-btn shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-black">
                     Copy
                   </button>
                 </div>
@@ -948,6 +944,16 @@
           </div>
         </div>
 
+        <div class="vivid-card space-y-3 rounded-2xl p-4">
+          <label class="block text-xs font-bold text-white" for="fullTopupMethod">ငွေလွှဲနည်းလမ်း</label>
+          <select id="fullTopupMethod" required class="w-full rounded-xl border border-indigo-400/30 bg-[#070b1e] px-3 py-3 text-sm text-white">
+            <option value="">Payment Method ရွေးပါ</option>
+            <option value="KPAY">KPay</option>
+            <option value="WAVEPAY">WavePay</option>
+          </select>
+          <label class="block text-xs font-bold text-white" for="fullTopupTransactionId">Transaction ID / ငွေလွှဲအမှတ်</label>
+          <input id="fullTopupTransactionId" required maxlength="120" autocomplete="off" placeholder="Transaction ID ထည့်ပါ" class="w-full rounded-xl border border-indigo-400/30 bg-[#070b1e] px-3 py-3 text-sm text-white" />
+        </div>
         <div class="vivid-card space-y-2.5 rounded-2xl p-4">
           <p id="lblScreenshotTitle" class="text-xs font-bold text-white">Payment Screenshot ( ငွေလွှဲ Id ပါတဲ့ပုံ )</p>
           <label for="fullTopupSlipFile" class="slip-upload-zone flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl p-6 text-center">
@@ -991,9 +997,7 @@
               <option id="optDate30d" value="30d">နောက်ဆုံး ၃၀ ရက်</option>
             </select>
           </div>
-        </div>
-
-        <div class="space-y-4 p-4">
+        </div><div class="space-y-4 p-4">
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" data-topup-filter="all" id="topupFilterAll" class="topup-filter-pill filter-pill-active rounded-full px-4 py-1.5 text-xs font-extrabold">
               အားလုံး
@@ -1254,6 +1258,30 @@
           </div>
         </div>
       </div>
+
+      <div class="vivid-card space-y-3 rounded-2xl p-4 text-xs">
+        <div>
+          <h3 id="accountRequestTitle" class="text-sm font-black text-indigo-200">အကောင့်ဆိုင်ရာ တောင်းဆိုချက်</h3>
+          <p id="accountRequestDesc" class="mt-1 text-[11px] leading-relaxed text-slate-400">အကောင့်ပြဿနာ သို့မဟုတ် ပြင်ဆင်လိုသည့်အချက်များကို Admin 2 ထံ ပေးပို့နိုင်ပါသည်။</p>
+        </div>
+        <form id="accountRequestForm" class="space-y-2.5">
+          <label for="accountRequestType" id="accountRequestTypeLabel" class="block font-bold text-slate-300">တောင်းဆိုမှုအမျိုးအစား</label>
+          <select id="accountRequestType" required class="w-full rounded-xl border border-indigo-400/30 bg-[#070b1e] px-3 py-2.5 text-xs text-white">
+            <option value="Account Information Change">အကောင့်အချက်အလက် ပြင်ဆင်ရန်</option>
+            <option value="Account Recovery / Login">အကောင့်ဝင်မရခြင်း / ပြန်လည်ရယူရန်</option>
+            <option value="Other Account Issue">အခြားအကောင့်ဆိုင်ရာ ပြဿနာ</option>
+          </select>
+          <label for="accountRequestDetail" id="accountRequestDetailLabel" class="block font-bold text-slate-300">အသေးစိတ်</label>
+          <textarea id="accountRequestDetail" rows="3" maxlength="500" required placeholder="တောင်းဆိုလိုသည့်အကြောင်းအရာကို ရေးပါ..." class="w-full resize-y rounded-xl border border-indigo-400/30 bg-[#070b1e] px-3 py-2.5 text-xs text-white placeholder:text-slate-500"></textarea>
+          <button id="accountRequestSubmitBtn" type="submit" class="vivid-btn w-full rounded-xl py-2.5 text-xs font-black">တောင်းဆိုချက် ပေးပို့မည်</button>
+        </form>
+        <div class="border-t border-indigo-400/15 pt-3">
+          <h4 id="accountRequestHistoryTitle" class="mb-2 font-black text-slate-200">တောင်းဆိုချက် မှတ်တမ်း</h4>
+          <div id="accountRequestHistory" class="space-y-2">
+            <p class="text-[11px] text-slate-500">မှတ်တမ်း မရှိသေးပါ။</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- FULL SCREEN PAGE: STORE RULES & INFO -->
@@ -1427,7 +1455,7 @@
       </div>
       <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border border-indigo-300/30 bg-[#070b1e] p-3">
         <img id="qrModalImg" src="" alt="Payment QR" class="hidden h-full w-full object-contain" />
-        <p id="qrModalFallback" class="text-xs text-slate-400">Admin မှ QR ပုံထည့်သွင်းထားခြင်း မရှိသေးပါ။<br/>09779877940 (Thet Tun Zaw)</p>
+        <p id="qrModalFallback" class="text-xs text-slate-400">Admin မှ QR ပုံထည့်သွင်းထားခြင်း မရှိသေးပါ။</p>
       </div>
     </div>
   </div>
@@ -1456,40 +1484,16 @@
   <div id="toast" class="fixed bottom-4 right-4 z-50 hidden rounded-xl border border-indigo-300/40 bg-[#0c132e] px-4 py-2 text-xs font-semibold text-indigo-100 shadow-xl"></div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth,
-      onAuthStateChanged,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      signOut,
-      sendPasswordResetEmail,
-      updateProfile,
-      updateEmail,
-      updatePassword
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getDatabase,
-      ref,
-      set,
-      push,
-      update,
-      onValue,
-      off,
-      query,
-      orderByChild,
-      equalTo
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyBzO-AbGEX17sp75ttcQ-WNAiJ0FwYKOpE",
-      authDomain: "safezone-live-v1.firebaseapp.com",
-      databaseURL: "https://topup-safezone1-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "safezone-live-v1",
-      storageBucket: "safezone-live-v1.firebasestorage.app",
-      messagingSenderId: "669481236352",
-      appId: "1:669481236352:web:78d6815a011dcbd941f365"
-    };
+    // Same Supabase project credentials are used by Customer, Admin 1 and Admin 2.
+    const SUPABASE_URL = "https://czxrvgeqmrhtvusmqgmd.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_h-rq2DAAldgDvjOd4XHnuA_Lppmm6dg";
+    const sb = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY"
+      ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
+      : null;
+    const auth = sb?.auth || null;
+    let publicChannels = [];
 
     const DEFAULT_IMAGES = {
       logoUrl: "",
@@ -1502,102 +1506,32 @@
       kpayQrUrl: ""
     };
 
-    const DEFAULT_CONTACTS = {
-      tgChannel: "https://t.me/safezone_channel",
-      tgAccount: "https://t.me/safezone_admin",
-      viberNumber: "09-770000000",
-      fbPage: "https://facebook.com/safezonegaming",
-      tiktokLink: "https://tiktok.com/@safezonegaming"
-    };
-
-    const CSV_PRICE_URL = "";
-    const IGN_ENDPOINT = "";
+    // Customer app reads only public selling prices from Supabase game_packages.
+    // The private Google Sheet (Cost + Profit) is synchronized server-side.
+    const IGN_ENDPOINT = ""; // No official IGN provider configured; ID check is manual.
     const MIN_TOPUP = 5000;
-
-    const DEFAULT_GAMES = [
-      { key: "MLBB", title: "MOBILE LEGENDS", ctaMy: "Top Up", ctaEn: "Top Up", needsZone: true, imageUrl: "" },
-      { key: "PUBG", title: "PUBG MOBILE", ctaMy: "Top Up", ctaEn: "Top Up", needsZone: false, imageUrl: "" },
-      { key: "FF", title: "FREE FIRE", ctaMy: "Top Up", ctaEn: "Top Up", needsZone: false, imageUrl: "" }
-    ];
 
     const GAME_SERVERS_MAP = {
       MLBB: [
-        { id: "myanmar-global", label: "Myanmar / Global", badge: "MM • GLB", needsZone: true },
-        { id: "malaysia", label: "Malaysia Server", badge: "MY", needsZone: true },
-        { id: "singapore", label: "Singapore Server", badge: "SG", needsZone: true },
-        { id: "philippines", label: "Philippines Server", badge: "PH", needsZone: true },
-        { id: "indonesia", label: "Indonesia Server", badge: "ID", needsZone: true },
-        { id: "russia", label: "Russia Server", badge: "RU", needsZone: true }
+        { id: "global-server", label: "Global Server", badge: "GLOBAL", needsZone: true },
+        { id: "myanmar-server", label: "Myanmar Server", badge: "MM", needsZone: true },
+        { id: "malaysia-server", label: "Malaysia Server", badge: "MY", needsZone: true },
+        { id: "philippines-server", label: "Philippines Server", badge: "PH", needsZone: true },
+        { id: "singapore-server", label: "Singapore Server", badge: "SG", needsZone: true },
+        { id: "indonesia-server", label: "Indonesia Server", badge: "ID", needsZone: true },
+        { id: "russia-server", label: "Russia Server", badge: "RU", needsZone: true },
+        { id: "turkey-server", label: "Turkey Server", badge: "TR", needsZone: true }
       ],
       PUBG: [
-        { id: "pubg-uc", label: "PUBG UC (Top-Up)", badge: "UC", needsZone: false },
-        { id: "pubg-packs", label: "PUBG PACKS", badge: "PACKS", needsZone: false }
+        { id: "global-server", label: "Global Server", badge: "UC", needsZone: false },
+        { id: "wow-coin", label: "WOW Coin", badge: "WOW", needsZone: false },
+        { id: "pass", label: "Pass & Packs", badge: "PASS", needsZone: false },
+        { id: "risk-id", label: "Risk ID", badge: "RISK", needsZone: false },
+        { id: "taiwan-server", label: "Taiwan Server", badge: "TW", needsZone: false }
       ]
     };
 
-    const FALLBACK_PACKAGES = {
-      MLBB: [
-        { id: "ml-wp", name: "Weekly Pass", badge: "PASS", price: 6200, cost: 5700, imageUrl: "" },
-        { id: "ml-86", name: "86 Diamonds", badge: "50+50", price: 5200, cost: 4800, imageUrl: "" },
-        { id: "ml-172", name: "172 Diamonds", badge: "150+150", price: 10300, cost: 9600, imageUrl: "" },
-        { id: "ml-257", name: "257 Diamonds", badge: "250+250", price: 15400, cost: 14300, imageUrl: "" },
-        { id: "ml-706", name: "706 Diamonds", badge: "HOT", price: 41500, cost: 38800, imageUrl: "" }
-      ],
-      PUBG: [
-        { id: "pubg-60", name: "UC 60", badge: "UC", price: 4200, cost: 3800, imageUrl: "" },
-        { id: "pubg-325", name: "UC 325", badge: "UC", price: 20500, cost: 18900, imageUrl: "" },
-        { id: "pubg-660", name: "UC 660", badge: "UC", price: 40500, cost: 37500, imageUrl: "" },
-        { id: "pubg-1800", name: "UC 1800", badge: "UC", price: 106000, cost: 98500, imageUrl: "" }
-      ],
-      FF: [
-        { id: "ff-100", name: "100 Diamonds", badge: "DM", price: 3800, cost: 3400, imageUrl: "" },
-        { id: "ff-210", name: "210 Diamonds", badge: "DM", price: 7600, cost: 6900, imageUrl: "" },
-        { id: "ff-530", name: "530 Diamonds", badge: "DM", price: 18500, cost: 17000, imageUrl: "" }
-      ]
-    };
-
-    const DEFAULT_RULES_ITEMS = {
-      my: [
-        {
-          id: "rule-1",
-          title: "Player ID နှင့် Server / Zone ID စစ်ဆေးမှု",
-          description: "Player ID နှင့် Server / Zone ID ကို မှန်ကန်စွာ စစ်ဆေးပြီးမှ ဝယ်ယူပါ။ မှားယွင်းထည့်သွင်းသော ID များအတွက် ပြန်အမ်းရန် ခက်ခဲနိုင်ပါသည်။",
-          imageUrl: ""
-        },
-        {
-          id: "rule-2",
-          title: "Wallet Top-Up စည်းမျဉ်း",
-          description: "Wallet Top-Up ပြုလုပ်ရာတွင် 09779877940 (Thet Tun Zaw) သို့ ငွေလွှဲပြီး ငွေလွှဲ ID ပါဝင်သော Screenshot အပြည့်အစုံကို တင်ပေးပါ။",
-          imageUrl: ""
-        },
-        {
-          id: "rule-3",
-          title: "အကူအညီ ရယူခြင်း",
-          description: "ကြန့်ကြာမှု သို့မဟုတ် အကူအညီ လိုအပ်ပါက Support သို့မဟုတ် Admin Chat မှ ၂၄ နာရီ ဆက်သွယ်နိုင်ပါသည်။",
-          imageUrl: ""
-        }
-      ],
-      en: [
-        {
-          id: "rule-1",
-          title: "Player ID & Server / Zone ID Verification",
-          description: "Double-check your Player ID and Server / Zone ID before purchasing. Refunds are difficult for incorrectly entered IDs.",
-          imageUrl: ""
-        },
-        {
-          id: "rule-2",
-          title: "Wallet Top-Up Guidelines",
-          description: "Transfer to 09779877940 (Thet Tun Zaw) and upload a clear screenshot showing the full transfer reference/ID.",
-          imageUrl: ""
-        },
-        {
-          id: "rule-3",
-          title: "Customer Support",
-          description: "For delays or assistance, contact our team 24/7 via Support or Admin Chat.",
-          imageUrl: ""
-        }
-      ]
-    };
+    const DEFAULT_RULES_ITEMS = { my: [], en: [] };
 
     const I18N = {
       my: {
@@ -1616,7 +1550,6 @@
         btnLoginEnter: "Login & Enter Store",
         btnCreateEnter: "Create Account & Enter",
         forgotPw: "Forgot password",
-        demoBtn: "⚡ Enter Demo Mode",
         marqueeDefault: "SafeZone Gaming Store • Wallet ဖြင့် Diamond နှင့် UC များကို ၂၄ နာရီ ချက်ချင်းဝယ်ယူနိုင်ပါပြီ။",
         bannerTitle: "မြန်ဆန်စိတ်ချရသော Diamond & UC",
         bannerSub: "24/7 INSTANT RECHARGE",
@@ -1712,6 +1645,19 @@
         noNewAlerts: "မဖတ်ရသေးသော Noti အသစ် မရှိသေးပါ။",
         noReadAlerts: "ဖတ်ပြီးသား Noti မရှိသေးပါ။",
         accountTitle: "Account",
+        accountRequestTitle: "အကောင့်ဆိုင်ရာ တောင်းဆိုချက်",
+        accountRequestDesc: "အကောင့်ပြဿနာ သို့မဟုတ် ပြင်ဆင်လိုသည့်အချက်များကို Admin 2 ထံ ပေးပို့နိုင်ပါသည်။",
+        accountRequestTypeLabel: "တောင်းဆိုမှုအမျိုးအစား",
+        accountRequestDetailLabel: "အသေးစိတ်",
+        accountRequestDetailPlaceholder: "တောင်းဆိုလိုသည့်အကြောင်းအရာကို ရေးပါ...",
+        accountRequestSubmit: "တောင်းဆိုချက် ပေးပို့မည်",
+        accountRequestHistoryTitle: "တောင်းဆိုချက် မှတ်တမ်း",
+        accountRequestEmpty: "မှတ်တမ်း မရှိသေးပါ။",
+        accountRequestPending: "စောင့်ဆိုင်းဆဲ",
+        accountRequestApproved: "အတည်ပြုပြီး",
+        accountRequestRejected: "ပယ်ချပြီး",
+        accountRequestSent: "တောင်းဆိုချက် ပေးပို့ပြီးပါပြီ။",
+        accountRequestAlreadyPending: "စစ်ဆေးဆဲ တောင်းဆိုချက်တစ်ခု ရှိပြီးသားဖြစ်ပါသည်။",
         lblAccountName: "Name",
         lblAccountEmail: "Gmail",
         lblAccountPassword: "Password",
@@ -1759,7 +1705,6 @@
         btnLoginEnter: "Login & Enter Store",
         btnCreateEnter: "Create Account & Enter",
         forgotPw: "Forgot password",
-        demoBtn: "⚡ Enter Demo Mode",
         marqueeDefault: "SafeZone Gaming Store • Instant 24/7 Diamond & UC top-up with Wallet.",
         bannerTitle: "Fast & Trusted Diamond & UC",
         bannerSub: "24/7 INSTANT RECHARGE",
@@ -1855,6 +1800,19 @@
         noNewAlerts: "No unread notifications.",
         noReadAlerts: "No read notifications yet.",
         accountTitle: "Account",
+        accountRequestTitle: "Account Request",
+        accountRequestDesc: "Send account-related issues or change requests to Admin 2.",
+        accountRequestTypeLabel: "Request type",
+        accountRequestDetailLabel: "Details",
+        accountRequestDetailPlaceholder: "Describe what you need help with...",
+        accountRequestSubmit: "Submit Request",
+        accountRequestHistoryTitle: "Request History",
+        accountRequestEmpty: "No requests yet.",
+        accountRequestPending: "Pending",
+        accountRequestApproved: "Approved",
+        accountRequestRejected: "Rejected",
+        accountRequestSent: "Your request has been submitted.",
+        accountRequestAlreadyPending: "You already have a request waiting for review.",
         lblAccountName: "Name",
         lblAccountEmail: "Gmail",
         lblAccountPassword: "Password",
@@ -1888,19 +1846,7 @@
       }
     };
 
-    const hasRealFirebase =
-      FIREBASE_CONFIG.apiKey &&
-      !FIREBASE_CONFIG.apiKey.startsWith("REPLACE_WITH_") &&
-      FIREBASE_CONFIG.projectId &&
-      !FIREBASE_CONFIG.projectId.startsWith("REPLACE_WITH_");
-
-    let auth = null;
-    let db = null;
-    if (hasRealFirebase) {
-      const app = initializeApp(FIREBASE_CONFIG);
-      auth = getAuth(app);
-      db = getDatabase(app);
-    }
+    const isSupabaseConfigured = Boolean(sb);
 
     const savedTheme = localStorage.getItem("sz_theme") === "light" ? "light" : "dark";
     const savedLang = localStorage.getItem("sz_lang") === "en" ? "en" : "my";
@@ -1921,34 +1867,31 @@
     const state = {
       theme: savedTheme,
       lang: savedLang,
-      demoMode: false,
       user: null,
-      profile: { uid: "demo-uid-001", displayName: "", email: "", walletBalance: 0, status: "active" },
-      games: [...DEFAULT_GAMES],
+      profile: { uid: "", displayName: "", email: "", walletBalance: 0, status: "active" },
+      games: [],
       game: "MLBB",
       selectedServer: { id: "myanmar-global", label: "Myanmar / Global", badge: "MM • GLB", needsZone: true },
       currentView: "view-home",
       navStack: ["view-home"],
       suppressPop: false,
-      packages: {
-        MLBB: [...FALLBACK_PACKAGES.MLBB],
-        PUBG: [...FALLBACK_PACKAGES.PUBG],
-        FF: [...FALLBACK_PACKAGES.FF]
-      },
+      packages: {},
       selectedPkg: null,
       orderQty: 1,
       slipDataUrl: "",
+      slipFile: null,
       orders: [],
       orderFilter: "all",
       orderSearchQuery: "",
       topups: [],
+      accountRequests: [],
       topupFilter: "all",
       topupDateFilter: "all",
       chats: [],
       alerts: [],
       readAlertIds: loadReadAlertIds(),
       notiTab: "new",
-      contacts: { ...DEFAULT_CONTACTS },
+      contacts: {},
       giveaway: { enabled: false, title: "", details: "", prize: "", imageUrl: "", history: [] },
       rules: [...DEFAULT_RULES_ITEMS.my],
       maintenance: { active: false, message: "" },
@@ -1957,6 +1900,7 @@
     };
 
     const $ = (id) => document.getElementById(id);
+    const escapeHtml = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
     const t = (key) => I18N[state.lang][key] ?? I18N.my[key] ?? "";
 
     function openDetailModal({ category = "", title = "", bodyHtml = "", icon = "info", imgUrl = "" }) {
@@ -1965,7 +1909,7 @@
       $("detailModalIcon").setAttribute("data-lucide", icon);
 
       const mediaHtml = imgUrl
-        ? `<div class="mb-2.5 overflow-hidden rounded-2xl border border-indigo-400/25 bg-[#070b1e]"><img src="${imgUrl}" alt="${title}" class="max-h-56 w-full object-contain" /></div>`
+        ? `<div class="mb-2.5 overflow-hidden rounded-2xl border border-indigo-400/25 bg-[#070b1e]"><img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(title)}" class="max-h-56 w-full object-contain" /></div>`
         : "";
 
       $("detailModalBody").innerHTML = `${mediaHtml}${bodyHtml}`;
@@ -2057,13 +2001,11 @@
 
     function getAlertId(a, idx) {
       return String(a.id || a.createdAt || `alert-${idx}`);
-    }
-
-    function markAlertReadImmediately(aid) {
+    }function markAlertReadImmediately(aid) {
       if (!aid) return;
       if (!state.readAlertIds.includes(aid)) {
         state.readAlertIds = [...state.readAlertIds, aid];
-        saveReadAlertIds(state.readAlertIds);
+        if(sb && state.user) sb.from("notification_reads").upsert({user_id:state.user.uid,notification_id:aid},{onConflict:"user_id,notification_id"}).then(({error})=>{if(error)console.error(error);});
       }
       updateAlertBadge();
       renderNotiPage();
@@ -2210,7 +2152,6 @@
       $("lblEmail").textContent = t("lblEmail");
       $("lblPassword").textContent = t("lblPassword");
       $("gateResetBtn").textContent = t("forgotPw");
-      $("enterDemoModeBtn").textContent = t("demoBtn");
       applyAuthModeUI(state.authMode);
 
       document.querySelectorAll(".marquee-item").forEach((el) => {
@@ -2305,6 +2246,18 @@
       $("lblNotiTabRead").textContent = t("notiTabRead");
 
       $("accountPageTitle").textContent = t("accountTitle");
+      $("accountRequestTitle").textContent = t("accountRequestTitle");
+      $("accountRequestDesc").textContent = t("accountRequestDesc");
+      $("accountRequestTypeLabel").textContent = t("accountRequestTypeLabel");
+      $("accountRequestDetailLabel").textContent = t("accountRequestDetailLabel");
+      $("accountRequestDetail").placeholder = t("accountRequestDetailPlaceholder");
+      $("accountRequestSubmitBtn").textContent = t("accountRequestSubmit");
+      $("accountRequestHistoryTitle").textContent = t("accountRequestHistoryTitle");
+      const requestTypeOptions = state.lang === "en"
+        ? [["Account Information Change", "Account information change"], ["Account Recovery / Login", "Account recovery / login issue"], ["Other Account Issue", "Other account issue"]]
+        : [["Account Information Change", "အကောင့်အချက်အလက် ပြင်ဆင်ရန်"], ["Account Recovery / Login", "အကောင့်ဝင်မရခြင်း / ပြန်လည်ရယူရန်"], ["Other Account Issue", "အခြားအကောင့်ဆိုင်ရာ ပြဿနာ"]];
+      $("accountRequestType").innerHTML = requestTypeOptions.map(([value,label]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`).join("");
+      renderAccountRequests();
       $("lblAccountName").textContent = t("lblAccountName");
       $("lblAccountEmail").textContent = t("lblAccountEmail");
       $("lblAccountPassword").textContent = t("lblAccountPassword");
@@ -2397,7 +2350,7 @@
     function renderHomeOrderSummary() {
       const pendingCount = state.orders.filter((o) => {
         const s = String(o.status || "pending").toLowerCase();
-        return s === "pending" || s === "processing" || s === "စောင့်ဆိုင်း";
+        return s === "pending" || s === "processing" || s === "approved" || s === "စောင့်ဆိုင်း";
       }).length;
       const doneCount = state.orders.filter((o) => {
         const s = String(o.status || "").toLowerCase();
@@ -2413,13 +2366,72 @@
       }
     }
 
+    function renderAccountRequests() {
+      const box = $("accountRequestHistory");
+      if (!box) return;
+      if (!state.accountRequests.length) {
+        box.innerHTML = `<p class="text-[11px] text-slate-500">${escapeHtml(t("accountRequestEmpty"))}</p>`;
+        return;
+      }
+      const statusLabels = { pending: t("accountRequestPending"), approved: t("accountRequestApproved"), rejected: t("accountRequestRejected") };
+      box.innerHTML = state.accountRequests.map((request) => {
+        const status = String(request.status || "pending").toLowerCase();
+        const statusClass = status === "approved" ? "text-emerald-300" : status === "rejected" ? "text-rose-300" : "text-amber-300";
+        return `<div class="rounded-xl border border-indigo-400/15 bg-[#070b1e] p-3">
+          <div class="flex items-start justify-between gap-2"><b class="text-slate-200">${escapeHtml(request.type)}</b><span class="shrink-0 text-[10px] font-bold ${statusClass}">${escapeHtml(statusLabels[status] || status)}</span></div>
+          <p class="mt-1 whitespace-pre-wrap text-[11px] leading-relaxed text-slate-400">${escapeHtml(request.detail)}</p>
+          ${request.admin_note ? `<p class="mt-2 border-t border-indigo-400/10 pt-2 text-[11px] text-indigo-200">Admin: ${escapeHtml(request.admin_note)}</p>` : ""}
+          <p class="mt-2 text-[10px] text-slate-500">${escapeHtml(request.created_at ? new Date(request.created_at).toLocaleString(state.lang === "en" ? "en-US" : "my-MM") : "")}</p>
+        </div>`;
+      }).join("");
+    }
+
+    async function loadAccountRequests(uid = state.user?.uid) {
+      if (!sb || !uid) return;
+      const { data, error } = await sb.from("account_requests")
+        .select("id,user_id,user_name,type,detail,status,admin_note,updated_at,created_at")
+        .eq("user_id", uid).order("created_at", { ascending: false }).limit(50);
+      if (error) throw error;
+      state.accountRequests = data || [];
+      renderAccountRequests();
+    }
+
+    async function handleAccountRequestSubmit(event) {
+      event.preventDefault();
+      if (!sb || !state.user) return showToast("အကောင့်ဝင်ပြီးမှ တောင်းဆိုချက်ပေးပို့နိုင်ပါသည်။", true);
+      const type = $("accountRequestType").value;
+      const detail = $("accountRequestDetail").value.trim();
+      if (!type || !detail) return showToast(state.lang === "en" ? "Please enter the request details." : "တောင်းဆိုချက် အသေးစိတ်ကို ဖြည့်ပါ။", true);
+      if (detail.length > 500) return showToast(state.lang === "en" ? "Details must be 500 characters or fewer." : "အသေးစိတ်စာသားသည် စာလုံး ၅၀၀ ထက် မကျော်ရပါ။", true);
+      if (state.accountRequests.some((request) => request.status === "pending")) return showToast(t("accountRequestAlreadyPending"), true);
+      const submit = $("accountRequestSubmitBtn");
+      submit.disabled = true;
+      try {
+        const { error } = await sb.from("account_requests").insert({
+          user_id: state.user.uid,
+          user_name: state.profile.displayName || state.user.displayName || state.user.email?.split("@")[0] || "Customer",
+          type,
+          detail,
+          status: "pending"
+        });
+        if (error) throw error;
+        $("accountRequestForm").reset();
+        await loadAccountRequests(state.user.uid);
+        showToast(t("accountRequestSent"));
+      } catch (error) {
+        showToast(error.message || "Account request failed", true);
+      } finally {
+        submit.disabled = false;
+      }
+    }
+
     function renderBalancesAndProfile() {
       const bal = Number(state.profile.walletBalance || 0);
-      const uid = state.demoMode ? (state.profile.uid || "demo-uid-001") : (state.user?.uid || state.profile.uid || "");
+      const uid = (state.user?.uid || state.profile.uid || "");
       const displayName =
         state.profile.displayName ||
-        (state.demoMode ? "TharGyi" : state.user?.displayName || state.user?.email?.split("@")[0] || "Gamer");
-      const email = state.profile.email || (state.demoMode ? "demo.gamer@gmail.com" : (state.user?.email || ""));
+        (state.user?.displayName || state.user?.email?.split("@")[0] || "Gamer");
+      const email = state.profile.email || (state.user?.email || "");
 
       $("topUserName").textContent = displayName;
       $("topWalletAmount").textContent = `${bal.toLocaleString()} Ks +`;
@@ -2467,19 +2479,19 @@
           const imgSrc = getGameImgUrl(g);
           const ctaText = state.lang === "en" ? (g.ctaEn || g.cta || "Top Up") : (g.ctaMy || g.cta || "Top Up");
           return `
-            <button type="button" data-home-game="${g.key}" class="vivid-card flex flex-col justify-between overflow-hidden rounded-2xl p-2 text-left">
+            <button type="button" data-home-game="${escapeHtml(g.key)}" class="vivid-card flex flex-col justify-between overflow-hidden rounded-2xl p-2 text-left">
               <div>
                 <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl border border-indigo-400/20 bg-[#140e2e]">
                   ${
                     imgSrc
-                      ? `<img src="${imgSrc}" alt="${g.title}" class="h-full w-full object-cover" />`
-                      : `<span class="vivid-title px-1 text-center text-xs font-black tracking-wider">${g.key}</span>`
+                      ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(g.title)}" class="h-full w-full object-cover" />`
+                      : `<span class="vivid-title px-1 text-center text-xs font-black tracking-wider">${escapeHtml(g.key)}</span>`
                   }
                 </div>
-                <p class="mt-1.5 line-clamp-2 text-center text-[10px] font-black leading-tight tracking-tight text-white">${g.title}</p>
+                <p class="mt-1.5 line-clamp-2 text-center text-[10px] font-black leading-tight tracking-tight text-white">${escapeHtml(g.title)}</p>
               </div>
               <div class="vivid-btn mt-2 rounded-lg py-1 text-center text-[10px] font-extrabold">
-                ${ctaText}
+                ${escapeHtml(ctaText)}
               </div>
             </button>
           `;
@@ -2489,6 +2501,7 @@
       grid.querySelectorAll("[data-home-game]").forEach((btn) => {
         btn.addEventListener("click", () => {
           btn.blur();
+          if (btn.dataset.homeGame === "FF") return showToast("Free Fire မကြာမီလာမည်။", false);
           openGameStep1Servers(btn.dataset.homeGame);
         });
       });
@@ -2521,19 +2534,19 @@
           const imgSrc = getGameImgUrl(g);
           const ctaText = state.lang === "en" ? (g.ctaEn || g.cta || "Top Up") : (g.ctaMy || g.cta || "Top Up");
           return `
-            <button type="button" data-catalog-game="${g.key}" class="vivid-card flex flex-col justify-between overflow-hidden rounded-2xl p-2 text-left">
+            <button type="button" data-catalog-game="${escapeHtml(g.key)}" class="vivid-card flex flex-col justify-between overflow-hidden rounded-2xl p-2 text-left">
               <div>
                 <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl border border-indigo-400/20 bg-[#140e2e]">
                   ${
                     imgSrc
-                      ? `<img src="${imgSrc}" alt="${g.title}" class="h-full w-full object-cover" />`
-                      : `<span class="vivid-title px-1 text-center text-xs font-black tracking-wider">${g.key}</span>`
+                      ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(g.title)}" class="h-full w-full object-cover" />`
+                      : `<span class="vivid-title px-1 text-center text-xs font-black tracking-wider">${escapeHtml(g.key)}</span>`
                   }
                 </div>
-                <p class="mt-1.5 line-clamp-2 text-center text-[10px] font-black leading-tight tracking-tight text-white">${g.title}</p>
+                <p class="mt-1.5 line-clamp-2 text-center text-[10px] font-black leading-tight tracking-tight text-white">${escapeHtml(g.title)}</p>
               </div>
               <div class="vivid-btn mt-2 rounded-lg py-1 text-center text-[10px] font-extrabold">
-                ${ctaText}
+                ${escapeHtml(ctaText)}
               </div>
             </button>
           `;
@@ -2543,6 +2556,7 @@
       grid.querySelectorAll("[data-catalog-game]").forEach((btn) => {
         btn.addEventListener("click", () => {
           btn.blur();
+          if (btn.dataset.catalogGame === "FF") return showToast("Free Fire မကြာမီလာမည်။", false);
           openGameStep1Servers(btn.dataset.catalogGame);
         });
       });
@@ -2570,11 +2584,6 @@
       state.game = meta.key;
       state.selectedPkg = null;
       state.orderQty = 1;
-      if (!state.packages[meta.key]) {
-        state.packages[meta.key] = [
-          { id: `${meta.key}-1`, name: "Starter Pack", badge: "PACK", price: 5000, cost: 4500, imageUrl: "" }
-        ];
-      }
 
       $("stepServerPageTitle").textContent = meta.title;
       $("stepCategoryDesc").textContent = t("defaultCategoryDesc");
@@ -2620,7 +2629,7 @@
         badge: srvObj.badge || meta.key,
         needsZone: srvObj.needsZone !== undefined ? srvObj.needsZone : meta.needsZone !== false
       };
-      const list = state.packages[state.game] || [];
+      const list = (state.packages[state.game] || []).filter(pkg => pkg.serverKey === state.selectedServer.id);
       state.selectedPkg = list[0] || null;
       state.orderQty = 1;
 
@@ -2639,23 +2648,24 @@
     function renderStepPackages() {
       const grid = $("stepPackageGrid");
       if (!grid) return;
-      const list = state.packages[state.game] || [];
-      const gameMeta = state.games.find((g) => g.key === state.game);
-      const fallbackArt = gameMeta ? getGameImgUrl(gameMeta) : "";
+      const list = (state.packages[state.game] || [])
+        .filter(pkg => pkg.serverKey === state.selectedServer?.id)
+        .sort((a,b) => Number(a.price||0)-Number(b.price||0));
 
-      grid.innerHTML = list
-        .map((pkg) => {
+      grid.innerHTML = list.length ? list
+        .map((pkg, index) => {
           const picked = state.selectedPkg && String(state.selectedPkg.id) === String(pkg.id);
-          const pkgArt = pkg.imageUrl || fallbackArt;
+          const scale = list.length <= 1 ? 82 : Math.round(48 + (index / (list.length - 1)) * 42);
+          const pkgArt = pkg.imageUrl;
           return `
-            <button type="button" data-pkg-id="${pkg.id}" class="step-pkg-card vivid-card relative flex flex-col overflow-hidden rounded-2xl text-left ${
+            <button type="button" data-pkg-id="${escapeHtml(pkg.id)}" class="step-pkg-card vivid-card relative flex flex-col overflow-hidden rounded-2xl text-left ${
               picked ? "is-picked" : ""
             }">
               <div class="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-indigo-950 via-[#1c133d] to-[#110c24]">
                 ${
                   pkgArt
-                    ? `<img src="${pkgArt}" alt="${pkg.name}" class="h-full w-full object-cover" />`
-                    : `<span class="rounded-lg border border-indigo-300/35 bg-indigo-500/20 px-2 py-1 text-[10px] font-black text-indigo-200">${pkg.badge || state.game}</span>`
+                    ? `<img src="${escapeHtml(pkgArt)}" alt="${escapeHtml(pkg.name)}" style="width:${scale}%;height:${scale}%;object-fit:contain" />`
+                    : `<span class="rounded-lg border border-indigo-300/35 bg-indigo-500/20 px-2 py-1 text-[10px] font-black text-indigo-200">${escapeHtml(pkg.badge || pkg.name)}</span>`
                 }
                 ${
                   picked
@@ -2664,13 +2674,13 @@
                 }
               </div>
               <div class="flex flex-1 flex-col justify-between p-2">
-                <p class="line-clamp-2 text-[11px] font-black leading-tight text-white">${pkg.name}</p>
+                <p class="line-clamp-2 text-[11px] font-black leading-tight text-white">${escapeHtml(pkg.name)}</p>
                 <p class="mt-1.5 text-[11px] font-black text-indigo-300">${fmtKs(pkg.price)}</p>
               </div>
             </button>
           `;
         })
-        .join("");
+        .join("") : `<div class="vivid-card col-span-full rounded-2xl p-5 text-center text-xs text-slate-400">ဒီ Server / Category အတွက် Package မရှိသေးပါ။</div>`;
 
       grid.querySelectorAll("[data-pkg-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -2717,6 +2727,7 @@
     }
 
     function openGameStep4Checkout() {
+      if (!state.selectedPkg) return showToast(state.lang === "en" ? "Choose an available package first." : "ဝယ်ယူနိုင်သော Package တစ်ခုကို အရင်ရွေးပါ။", true);
       const pid = $("stepPlayerIdInput").value.trim();
       const zid = state.selectedServer.needsZone !== false ? $("stepZoneIdInput").value.trim() : "";
 
@@ -2768,168 +2779,73 @@
     }
 
     async function handleCheckoutPayAction() {
-      if (!state.user && !state.demoMode) return;
+      if (!state.user || !sb) return showToast("အကောင့်ဝင်ပြီးမှ ဆက်လုပ်နိုင်ပါသည်။", true);
       if (state.profile.status === "banned") return showToast("Account is restricted.", true);
+      if (state.maintenance?.active) return showToast(state.maintenance.message || "Store is under maintenance.", true);
       if (!state.selectedPkg) return;
-
       const qty = Math.max(1, Number(state.orderQty || 1));
-      const unitPrice = Number(state.selectedPkg.price || 0);
-      const totalPrice = unitPrice * qty;
-      const bal = Number(state.profile.walletBalance || 0);
-
-      if (bal < totalPrice) {
-        navigateTo("view-topup");
-        return;
-      }
-
+      const totalPrice = Number(state.selectedPkg.price || 0) * qty;
+      if (Number(state.profile.walletBalance || 0) < totalPrice) return navigateTo("view-topup");
       const playerId = $("stepPlayerIdInput").value.trim();
       const serverId = state.selectedServer.needsZone !== false ? $("stepZoneIdInput").value.trim() : "";
-
+      if (!playerId || (state.selectedServer.needsZone !== false && !serverId)) return showToast("Player ID / Server ID စစ်ဆေးပါ။", true);
       try {
-        const now = Date.now();
-        const uid = state.user?.uid || state.profile.uid || "demo-uid-001";
-        const pkgLabel = qty > 1 ? `${state.selectedPkg.name} (×${qty})` : state.selectedPkg.name;
-        const orderObj = {
-          orderId: `ord-${now}`,
-          userUid: uid,
-          userEmail: state.profile.email || state.user?.email || "demo.gamer@gmail.com",
-          customerName: state.profile.displayName || "Gamer",
-          game: state.game,
-          server: state.selectedServer.label,
-          packageName: pkgLabel,
-          playerId,
-          serverId,
-          ign: $("stepIgnLabel").textContent || "",
-          isRiskId: $("stepRiskCheckbox").checked,
-          price: totalPrice,
-          cost: Number(state.selectedPkg.cost ?? unitPrice) * qty,
-          paymentMethod: "WALLET",
-          paidViaWallet: true,
-          status: "Pending",
-          createdAt: now,
-          updatedAt: now
-        };
-
-        if (state.demoMode || !db) {
-          state.orders.unshift(orderObj);
-          state.profile.walletBalance = bal - totalPrice;
-          renderBalancesAndProfile();
-          renderTrackOrdersPage();
-        } else {
-          const orderRef = push(ref(db, "orders"));
-          orderObj.orderId = orderRef.key;
-          await set(orderRef, orderObj);
-
-          await update(ref(db, `users/${uid}`), {
-            walletBalance: bal - totalPrice,
-            updatedAt: now
-          });
-        }
-
+        const { data, error } = await sb.rpc("create_order_with_wallet", {
+          p_game: state.game,
+          p_package_id: state.selectedPkg.id,
+          p_package_name: state.selectedPkg.name,
+          p_player_id: playerId,
+          p_server_id: serverId || null,
+          p_quantity: qty,
+          p_ign: $("stepIgnLabel").dataset.verifiedIgn || null,
+          p_is_risk_id: Boolean($("stepRiskCheckbox").checked),
+          p_idempotency_key: crypto.randomUUID()
+        });
+        if (error) throw error;
         $("stepPlayerIdInput").value = "";
         $("stepZoneIdInput").value = "";
         $("stepRiskCheckbox").checked = false;
         $("stepIgnLabel").dataset.checkedIgn = "";
+        $("stepIgnLabel").dataset.verifiedIgn = "";
         $("stepIgnLabel").textContent = t("ignNotChecked");
-
+        await attachUserSubs(state.user.uid);
         showToast(state.lang === "en" ? "Order placed via Wallet." : "Wallet ဖြင့် Order တင်ပြီးပါပြီ။");
         renderTrackOrdersPage();
         navigateTo("view-orders");
-      } catch (err) {
-        showToast(err.message || "Order error", true);
-      }
-    }
-
-    async function loadCsvPackagesIfConfigured() {
-      if (!CSV_PRICE_URL) return;
-      try {
-        const res = await fetch(CSV_PRICE_URL);
-        const text = await res.text();
-        const rows = text.split(/\r?\n/).map((r) => r.trim()).filter(Boolean);
-        const grouped = {};
-        for (let i = 1; i < rows.length; i++) {
-          const c = rows[i].split(",").map((x) => x.trim().replace(/^"|"$/g, ""));
-          const g = (c[0] || "").toUpperCase();
-          const name = c[1];
-          const price = Number(c[2] || 0);
-          const cost = Number(c[3] || price);
-          if (g && name && price > 0) {
-            if (!grouped[g]) grouped[g] = [];
-            grouped[g].push({ id: `${g}-${i}`, name, price, cost, imageUrl: "" });
-          }
-        }
-        Object.keys(grouped).forEach((gKey) => {
-          if (grouped[gKey].length) state.packages[gKey] = grouped[gKey];
-          if (!state.games.some((gm) => gm.key === gKey)) {
-            state.games.push({ key: gKey, title: gKey, ctaMy: "Top Up", ctaEn: "Top Up", needsZone: gKey !== "PUBG", imageUrl: "" });
-          }
-        });
-        renderHomeTopGames();
-        renderAllGamesCatalog();
-        renderStepPackages();
-      } catch {}
+      } catch (err) { showToast(err.message || "Order error", true); }
     }
 
     async function handleTopupSubmit(e) {
       e.preventDefault();
-      if (!state.user && !state.demoMode) return;
+      if (!state.user || !sb) return showToast("အကောင့်ဝင်ပြီးမှ ငွေဖြည့်နိုင်ပါသည်။", true);
       const amount = Number($("fullTopupAmount").value || 0);
-      if (amount < MIN_TOPUP) {
-        return showToast(state.lang === "en" ? `Minimum top-up is ${fmtKs(MIN_TOPUP)}.` : `အနည်းဆုံး ${fmtKs(MIN_TOPUP)} ဖြည့်ရပါမည်။`, true);
-      }
-      if (!state.slipDataUrl) {
-        return showToast(state.lang === "en" ? "Please upload payment screenshot." : "ငွေလွှဲ Screenshot ပုံ ထည့်ပေးပါ။", true);
-      }
-
+      const method = String($("fullTopupMethod")?.value || $("fullTopupPaymentMethod")?.value || "").trim().toUpperCase();
+      const transactionId = String($("fullTopupTransactionId")?.value || $("fullTopupTxId")?.value || "").trim();
+      if (amount < MIN_TOPUP) return showToast(state.lang === "en" ? `Minimum top-up is ${fmtKs(MIN_TOPUP)}.` : `အနည်းဆုံး ${fmtKs(MIN_TOPUP)} ဖြည့်ရပါမည်။`, true);
+      if (!state.slipFile) return showToast(state.lang === "en" ? "Please upload payment screenshot." : "ငွေလွှဲ Screenshot ပုံ ထည့်ပေးပါ။", true);
+      if (!method || !["KPAY", "WAVEPAY"].includes(method)) return showToast("KPay သို့မဟုတ် WavePay ရွေးချယ်ပါ။", true);
+      if (!transactionId) return showToast("Transaction ID ထည့်ပါ။", true);
       try {
-        const now = Date.now();
-        const uid = state.user?.uid || state.profile.uid || "demo-uid-001";
-        const topupObj = {
-          txId: `top-${now}`,
-          userUid: uid,
-          userEmail: state.profile.email || state.user?.email || "demo.gamer@gmail.com",
-          customerName: state.profile.displayName || "Gamer",
-          amount,
-          currency: "MMK",
-          title: `+${fmtKs(amount)}`,
-          description: `ပမာဏ: ${fmtKs(amount)} • အခြေအနေ: ${state.demoMode ? "Approved" : "Pending"} • ရက်စွဲ: ${new Date(now).toLocaleString()}`,
-          imageUrl: state.slipDataUrl,
-          slipUrl: state.slipDataUrl,
-          status: state.demoMode ? "Approved" : "Pending",
-          adminNote: state.demoMode ? "Demo instant credit" : "",
-          createdAt: now
-        };
-
-        if (state.demoMode || !db) {
-          state.topups.unshift(topupObj);
-          state.profile.walletBalance = Number(state.profile.walletBalance || 0) + amount;
-          renderBalancesAndProfile();
-          renderWalletTopupHistoryPage();
-        } else {
-          const txRef = push(ref(db, "walletTopups"));
-          topupObj.txId = txRef.key;
-          await set(txRef, topupObj);
-        }
-
-        $("fullTopupForm").reset();
-        state.slipDataUrl = "";
-        $("slipPreviewImg").src = "";
-        $("slipPreviewImg").classList.add("hidden");
-        $("slipUploadPrompt").classList.remove("hidden");
-
-        showToast(state.demoMode ? "Top-up added. Check TopUp Order History." : "ငွေဖြည့်လွှာ တင်ပြီးပါပြီ။");
-        renderWalletTopupHistoryPage();
-        navigateTo("view-topup-history");
-      } catch (err) {
-        showToast(err.message || "Top-up error", true);
-      }
+        const file = state.slipFile;
+        if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) throw new Error("ပုံဖိုင်သာတင်နိုင်ပြီး 5MB ထက်မကျော်ရပါ။");
+        const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+        const path = `${state.user.uid}/${crypto.randomUUID()}.${ext}`;
+        const upload = await sb.storage.from("payment-slips").upload(path, file, { contentType: file.type, upsert: false });
+        if (upload.error) throw upload.error;
+        const { error } = await sb.from("deposits").insert({ user_id: state.user.uid, amount, payment_method: method, transaction_id: transactionId, slip_path: path, status: "pending" });
+        if (error) { await sb.storage.from("payment-slips").remove([path]); throw error; }
+        $("fullTopupForm").reset(); state.slipFile = null; state.slipDataUrl = "";
+        $("slipPreviewImg").src = ""; $("slipPreviewImg").classList.add("hidden"); $("slipUploadPrompt").classList.remove("hidden");
+        await attachUserSubs(state.user.uid);
+        showToast("ငွေဖြည့်လွှာ တင်ပြီးပါပြီ။ Admin စစ်ဆေးပြီးမှ Wallet ထဲသို့ ထည့်ပေးပါမည်။");
+        renderWalletTopupHistoryPage(); navigateTo("view-topup-history");
+      } catch (err) { showToast(err.message || "Top-up error", true); }
     }
 
     function classifyTopupStatus(statusStr) {
       const s = String(statusStr || "pending").trim().toLowerCase();
-      if (s.includes("approv") || s.includes("done") || s.includes("confirm") || s.includes("အတည်ပြု") || s.includes("ဖြည့်ပြီး")) {
-        return "approved";
-      }
+      if (s.includes("approv") || s.includes("done") || s.includes("confirm") || s.includes("အတည်ပြု") || s.includes("ဖြည့်ပြီး")) return "approved";
+      if (s.includes("reject")) return "rejected";
       return "pending";
     }
 
@@ -2948,9 +2864,9 @@
       const dateFilter = state.topupDateFilter || "all";
 
       const dateFiltered = [...state.topups]
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+        .sort((a, b) => new Date(b.created_at || b.createdAt || 0) - new Date(a.created_at || a.createdAt || 0))
         .filter((item) => {
-          const ts = Number(item.createdAt || 0);
+          const ts = item.created_at ? new Date(item.created_at).getTime() : Number((item.created_at ? new Date(item.created_at).getTime() : item.createdAt) || 0);
           if (!ts) return true;
           if (dateFilter === "today") {
             const d = new Date(ts);
@@ -2984,11 +2900,12 @@
         .map((item, idx) => {
           const bucket = classifyTopupStatus(item.status);
           const isApproved = bucket === "approved";
-          const statusLabel = isApproved ? t("statusDoneTopup") : t("statusPendingTopup");
+          const isRejected = bucket === "rejected";
+          const statusLabel = isApproved ? t("statusDoneTopup") : isRejected ? (state.lang === "en" ? "Rejected" : "ပယ်ချထားသည်") : t("statusPendingTopup");
           const amountText = `+${fmtKs(item.amount)}`;
-          const shortDate = fmtShortDate(item.createdAt);
+          const shortDate = fmtShortDate(item.created_at ? new Date(item.created_at).getTime() : item.createdAt);
           return `
-            <div data-topup-idx="${idx}" class="topup-pop-item tap-info-card flex items-center justify-between gap-3 rounded-2xl border ${isApproved ? "border-emerald-500/35 bg-[#070b1e]/85" : "border-amber-400/35 bg-[#070b1e]/85"} px-3.5 py-3">
+            <div data-topup-idx="${idx}" class="topup-pop-item tap-info-card flex items-center justify-between gap-3 rounded-2xl border ${isApproved ? "border-emerald-500/35 bg-[#070b1e]/85" : isRejected ? "border-rose-500/35 bg-[#070b1e]/85" : "border-amber-400/35 bg-[#070b1e]/85"} px-3.5 py-3">
               <div class="flex min-w-0 items-center gap-3">
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${isApproved ? "bg-emerald-600/30 text-emerald-400 border border-emerald-500/40" : "bg-amber-500/20 text-amber-300 border border-amber-400/40"}">
                   <i data-lucide="${isApproved ? "check" : "clock"}" class="h-5 w-5"></i>
@@ -2998,7 +2915,7 @@
                   <p class="mt-0.5 text-[11px] font-semibold text-slate-400">Ks • ${shortDate}</p>
                 </div>
               </div>
-              <span class="shrink-0 rounded-lg border px-2.5 py-1 text-[11px] font-extrabold ${isApproved ? "border-emerald-500/45 bg-emerald-500/15 text-emerald-300" : "border-amber-400/45 bg-amber-500/15 text-amber-300"}">
+              <span class="shrink-0 rounded-lg border px-2.5 py-1 text-[11px] font-extrabold ${isApproved ? "border-emerald-500/45 bg-emerald-500/15 text-emerald-300" : isRejected ? "border-rose-500/45 bg-rose-500/15 text-rose-300" : "border-amber-400/45 bg-amber-500/15 text-amber-300"}">
                 ${statusLabel}
               </span>
             </div>
@@ -3007,21 +2924,24 @@
         .join("");
 
       box.querySelectorAll(".topup-pop-item").forEach((el) => {
-        el.addEventListener("click", () => {
+        el.addEventListener("click", async () => {
           const item = list[Number(el.dataset.topupIdx)];
           if (!item) return;
-          const isApproved = classifyTopupStatus(item.status) === "approved";
-          const statusLabel = isApproved ? t("statusDoneTopup") : t("statusPendingTopup");
+          const itemStatus = classifyTopupStatus(item.status);
+          const isApproved = itemStatus === "approved";
+          const statusLabel = isApproved ? t("statusDoneTopup") : itemStatus === "rejected" ? (state.lang === "en" ? "Rejected" : "ပယ်ချထားသည်") : t("statusPendingTopup");
           const bodyHtml =
             state.lang === "en"
-              ? `<p>Amount: <strong class="text-emerald-300">+${fmtKs(item.amount)}</strong></p><p>Status: <span class="font-bold ${isApproved ? "text-emerald-300" : "text-amber-300"}">${item.status || statusLabel}</span></p><p>Date: ${new Date(item.createdAt || 0).toLocaleString()}</p>${item.txId ? `<p class="font-mono text-[11px] text-slate-400">Ref: ${item.txId}</p>` : ""}${item.adminNote ? `<p class="text-indigo-300">Note: ${item.adminNote}</p>` : ""}`
-              : `<p>ပမာဏ: <strong class="text-emerald-300">+${fmtKs(item.amount)}</strong></p><p>အခြေအနေ: <span class="font-bold ${isApproved ? "text-emerald-300" : "text-amber-300"}">${item.status || statusLabel}</span></p><p>ရက်စွဲ: ${new Date(item.createdAt || 0).toLocaleString()}</p>${item.txId ? `<p class="font-mono text-[11px] text-slate-400">Ref: ${item.txId}</p>` : ""}${item.adminNote ? `<p class="text-indigo-300">Admin Note: ${item.adminNote}</p>` : ""}`;
+              ? `<p>Amount: <strong class="text-emerald-300">+${fmtKs(item.amount)}</strong></p><p>Status: <span class="font-bold ${isApproved ? "text-emerald-300" : "text-amber-300"}">${escapeHtml(item.status || statusLabel)}</span></p><p>Date: ${new Date((item.created_at ? new Date(item.created_at).getTime() : item.createdAt) || 0).toLocaleString()}</p>${(item.transaction_id || item.txId) ? `<p class="font-mono text-[11px] text-slate-400">Ref: ${escapeHtml(item.transaction_id || item.txId)}</p>` : ""}${(item.admin_note || item.adminNote) ? `<p class="text-indigo-300">Note: ${escapeHtml(item.admin_note || item.adminNote)}</p>` : ""}`
+              : `<p>ပမာဏ: <strong class="text-emerald-300">+${fmtKs(item.amount)}</strong></p><p>အခြေအနေ: <span class="font-bold ${isApproved ? "text-emerald-300" : "text-amber-300"}">${escapeHtml(item.status || statusLabel)}</span></p><p>ရက်စွဲ: ${new Date((item.created_at ? new Date(item.created_at).getTime() : item.createdAt) || 0).toLocaleString()}</p>${(item.transaction_id || item.txId) ? `<p class="font-mono text-[11px] text-slate-400">Ref: ${escapeHtml(item.transaction_id || item.txId)}</p>` : ""}${(item.admin_note || item.adminNote) ? `<p class="text-indigo-300">Admin Note: ${escapeHtml(item.admin_note || item.adminNote)}</p>` : ""}`;
+          let slipUrl=item.imageUrl || item.slipUrl || "";
+          if(item.slip_path && sb){const signed=await sb.storage.from("payment-slips").createSignedUrl(item.slip_path,300);if(!signed.error)slipUrl=signed.data.signedUrl;}
           openDetailModal({
             category: t("topupHistoryTitle"),
             title: `+${fmtKs(item.amount)}`,
             bodyHtml,
             icon: isApproved ? "check-circle-2" : "clock",
-            imgUrl: item.imageUrl || item.slipUrl || ""
+            imgUrl: /^https:\/\//i.test(slipUrl) ? slipUrl : ""
           });
         });
       });
@@ -3033,7 +2953,7 @@
       const s = String(statusStr || "pending").trim().toLowerCase();
       if (s.includes("refund") || s.includes("ပြန်အမ်း")) return "refunded";
       if (s.includes("reject") || s.includes("fail") || s.includes("cancel") || s.includes("မအောင်မြင်")) return "failed";
-      if (s.includes("done") || s.includes("complet") || s.includes("approv") || s.includes("ထည့်ပြီး")) return "done";
+      if (s.includes("done") || s.includes("complet") || s.includes("ထည့်ပြီး")) return "done";
       return "pending";
     }
 
@@ -3048,9 +2968,10 @@
         }`;
       });
 
-      const pkgOrders = [...state.orders]
+      const normalizedOrders = state.orders.map(o => ({ ...o, orderId:o.id || o.orderId, packageName:o.package_name || o.packageName, playerId:o.player_id || o.playerId, serverId:o.server_id || o.serverId, createdAt:o.created_at ? new Date(o.created_at).getTime() : o.createdAt, reason:o.admin_note || o.reason }));
+      const pkgOrders = [...normalizedOrders]
         .filter((o) => Boolean(o.packageName))
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        .sort((a, b) => new Date(b.created_at || b.createdAt || 0) - new Date(a.created_at || a.createdAt || 0));
 
       const q = (state.orderSearchQuery || "").trim().toLowerCase();
 
@@ -3059,7 +2980,7 @@
         const matchesFilter = state.orderFilter === "all" ? true : bucket === state.orderFilter;
         if (!matchesFilter) return false;
         if (!q) return true;
-        const hay = `${o.orderId || ""} ${o.playerId || ""} ${o.serverId || ""} ${o.packageName || ""} ${o.game || ""}`.toLowerCase();
+        const hay = `${o.orderId || ""} ${escapeHtml(o.playerId || "")} ${o.serverId || ""} ${o.packageName || ""} ${o.game || ""}`.toLowerCase();
         return hay.includes(q);
       });
 
@@ -3076,8 +2997,7 @@
             </button>
           </div>
         `;
-        $("emptyGoGameBtn")?.addEventListener("click", () => {
-          renderAllGamesCatalog();
+        $("emptyGoGameBtn")?.addEventListener("click", () => {renderAllGamesCatalog();
           navigateTo("view-all-games");
         });
         return;
@@ -3094,11 +3014,14 @@
         .map((o, idx) => {
           const bucket = classifyOrderStatus(o.status);
           const st = statusBadgeMap[bucket] || statusBadgeMap.pending;
+          const displayStatus = String(o.status||"").toLowerCase()==="approved"
+            ? (state.lang === "en" ? "Approved · Top-up pending" : "ငွေအတည်ပြုပြီး · ဖြည့်ရန်ကျန်")
+            : st.label;
           return `
             <div data-order-idx="${idx}" class="order-pop-item tap-info-card flex items-center justify-between gap-2 rounded-2xl border border-indigo-400/25 bg-[#070b1e]/85 p-3.5">
-              <p class="truncate text-xs font-black text-white">${o.game || ""} • ${o.packageName || ""}</p>
+              <p class="truncate text-xs font-black text-white">${escapeHtml(o.game || "")} • ${escapeHtml(o.packageName || "")}</p>
               <span class="shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold ${st.cls}">
-                ${st.label}
+                ${displayStatus}
               </span>
             </div>
           `;
@@ -3113,18 +3036,18 @@
           const st = statusBadgeMap[bucket] || statusBadgeMap.pending;
           const timeText = o.createdAt ? new Date(o.createdAt).toLocaleString() : "";
           const bodyHtml = `
-            <p>Game: <strong class="text-white">${o.game || "-"}</strong> • <strong class="text-indigo-300">${o.packageName || "-"}</strong></p>
-            <p>Player ID: <span class="font-mono font-bold text-indigo-300">${o.playerId || ""}</span>${o.serverId ? ` (${o.serverId})` : ""}</p>
+            <p>Game: <strong class="text-white">${escapeHtml(o.game || "-")}</strong> • <strong class="text-indigo-300">${escapeHtml(o.packageName || "-")}</strong></p>
+            <p>Player ID: <span class="font-mono font-bold text-indigo-300">${escapeHtml(o.playerId || "")}</span>${o.serverId ? ` (${escapeHtml(o.serverId)})` : ""}</p>
             <p>Price: <strong class="text-indigo-300">${fmtKs(o.price)}</strong></p>
-            <p>Status: <span class="font-bold text-white">${st.label}</span></p>
-            ${o.orderId ? `<p class="font-mono text-[11px] text-slate-400">Order ID: ${o.orderId}</p>` : ""}
-            ${o.server ? `<p class="text-[11px] text-slate-400">Server: ${o.server}</p>` : ""}
+            <p>Status: <span class="font-bold text-white">${String(o.status||"").toLowerCase()==="approved" ? (state.lang === "en" ? "Payment approved · waiting for manual top-up" : "ငွေချေမှုအတည်ပြုပြီး · Game ထဲဖြည့်ရန်ကျန်") : st.label}</span></p>
+            ${o.orderId ? `<p class="font-mono text-[11px] text-slate-400">Order ID: ${escapeHtml(o.orderId)}</p>` : ""}
+            ${o.server ? `<p class="text-[11px] text-slate-400">Server: ${escapeHtml(o.server)}</p>` : ""}
             ${timeText ? `<p class="text-[11px] text-slate-400">${timeText}</p>` : ""}
-            ${o.reason ? `<p class="text-rose-400">Note: ${o.reason}</p>` : ""}
+            ${o.reason ? `<p class="text-rose-400">Note: ${escapeHtml(o.reason)}</p>` : ""}
           `;
           openDetailModal({
             category: t("ordersTitle"),
-            title: `${o.game || ""} • ${o.packageName || ""}`,
+            title: `${escapeHtml(o.game || "")} • ${escapeHtml(o.packageName || "")}`,
             bodyHtml,
             icon: "package-check"
           });
@@ -3143,13 +3066,13 @@
         ? {
             title: t("giveawayEmptyTitle"),
             bodyHtml: `<p>${t("giveawayEmptyDesc")}</p>`,
-            imgUrl: state.giveaway?.imageUrl || "",
+            imgUrl: /^https:\/\//i.test(state.giveaway?.imageUrl||"") ? state.giveaway.imageUrl : "",
             icon: "gift"
           }
         : {
             title: state.giveaway.title || "Giveaway Event",
-            bodyHtml: `${state.giveaway.prize ? `<p class="font-bold text-emerald-300">Prize: ${state.giveaway.prize}</p>` : ""}<p>${state.giveaway.details || state.giveaway.description || ""}</p>`,
-            imgUrl: state.giveaway.imageUrl || "",
+            bodyHtml: `${state.giveaway.prize ? `<p class="font-bold text-emerald-300">Prize: ${escapeHtml(state.giveaway.prize)}</p>` : ""}<p>${escapeHtml(state.giveaway.details || state.giveaway.description || "")}</p>`,
+            imgUrl: /^https:\/\//i.test(state.giveaway.imageUrl||"") ? state.giveaway.imageUrl : "",
             icon: "gift"
           };
 
@@ -3158,11 +3081,11 @@
           <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-300/30 bg-[#070b1e]">
             ${
               activeItem.imgUrl
-                ? `<img src="${activeItem.imgUrl}" alt="${activeItem.title}" class="h-full w-full object-cover" />`
+                ? `<img src="${activeItem.imgUrl}" alt="${escapeHtml(activeItem.title)}" class="h-full w-full object-cover" />`
                 : `<i data-lucide="gift" class="h-5 w-5 text-indigo-300"></i>`
             }
           </div>
-          <p class="min-w-0 flex-1 truncate text-xs font-extrabold text-white">${activeItem.title}</p>
+          <p class="min-w-0 flex-1 truncate text-xs font-extrabold text-white">${escapeHtml(activeItem.title)}</p>
         </div>
       `;
 
@@ -3230,11 +3153,11 @@
             <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-400/25 bg-[#070b1e]">
               ${
                 r.imageUrl
-                  ? `<img src="${r.imageUrl}" alt="${r.title || "Rule"}" class="h-full w-full object-cover" />`
+                  ? `<img src="${escapeHtml(r.imageUrl)}" alt="${escapeHtml(r.title || "Rule")}" class="h-full w-full object-cover" />`
                   : `<i data-lucide="file-text" class="h-5 w-5 text-indigo-300"></i>`
               }
             </div>
-            <p class="min-w-0 flex-1 truncate text-xs font-extrabold text-white">${r.title || "Rule"}</p>
+            <p class="min-w-0 flex-1 truncate text-xs font-extrabold text-white">${escapeHtml(r.title || "Rule")}</p>
           </div>
         `
         )
@@ -3247,9 +3170,9 @@
           openDetailModal({
             category: t("rulesTitle"),
             title: r.title || "Rule",
-            bodyHtml: `<p>${r.description || r.body || ""}</p>`,
+            bodyHtml: `<p>${escapeHtml(r.description || r.body || "")}</p>`,
             icon: "file-text",
-            imgUrl: r.imageUrl || ""
+            imgUrl: /^https:\/\//i.test(r.imageUrl||"") ? r.imageUrl : ""
           });
         });
       });
@@ -3289,7 +3212,7 @@
           (a) => `
           <div data-alert-id="${a._aid}" class="alert-pop-card vivid-card tap-info-card flex items-center gap-2.5 rounded-2xl p-3.5 ${isNewTab ? "border-indigo-400/45" : "border-indigo-400/20 opacity-90"}">
             <span class="h-2.5 w-2.5 shrink-0 rounded-full ${isNewTab ? "bg-rose-500 shadow-[0_0_8px_#f43f5e]" : "bg-slate-500"}"></span>
-            <p class="min-w-0 flex-1 truncate text-xs font-extrabold text-white">${a.title || "Service Alert"}</p>
+            <p class="min-w-0 flex-1 truncate text-xs font-extrabold text-white">${escapeHtml(a.title || "Service Alert")}</p>
           </div>
         `
         )
@@ -3307,7 +3230,7 @@
           openDetailModal({
             category: t("notiTitle"),
             title: alertObj.title || "Service Alert",
-            bodyHtml: `<p>${alertObj.body || alertObj.description || ""}</p>${timeHtml}`,
+            bodyHtml: `<p>${escapeHtml(alertObj.body || alertObj.description || "")}</p>${timeHtml}`,
             icon: "bell"
           });
         });
@@ -3317,20 +3240,21 @@
     }
 
     function renderSupportAndAlerts() {
-      const c = state.contacts || DEFAULT_CONTACTS;
+      const c = state.contacts || {};
       const links = [
         { label: "Telegram Channel", val: c.tgChannel, href: c.tgChannel },
         { label: "Telegram Admin", val: c.tgAccount, href: c.tgAccount },
         { label: "Viber Number", val: c.viberNumber, href: "" },
         { label: "Facebook Page", val: c.fbPage, href: c.fbPage },
         { label: "TikTok Link", val: c.tiktokLink, href: c.tiktokLink }
-      ];
+      ].filter(item => Boolean(item.val));
 
       $("supportLinksGrid").innerHTML = links
         .map((item) => {
-          const linkHtml = item.href
-            ? `<a href="${item.href}" target="_blank" rel="noopener noreferrer" class="mt-0.5 block truncate font-semibold text-indigo-300">${item.val}</a>`
-            : `<p class="mt-0.5 font-semibold text-indigo-200">${item.val}</p>`;
+          const safeHref = /^https:\/\//i.test(String(item.href||"")) ? escapeHtml(item.href) : "";
+          const linkHtml = safeHref
+            ? `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="mt-0.5 block truncate font-semibold text-indigo-300">${escapeHtml(item.val)}</a>`
+            : `<p class="mt-0.5 font-semibold text-indigo-200">${escapeHtml(item.val)}</p>`;
           return `
             <div class="rounded-xl border border-indigo-400/20 bg-[#070b1e] p-3">
               <p class="text-[11px] font-bold text-slate-400">${item.label}</p>
@@ -3353,7 +3277,7 @@
         openDetailModal({
           category: t("notiTitle"),
           title: maintTitle,
-          bodyHtml: `<p>${maintMsg}</p>`,
+          bodyHtml: `<p>${escapeHtml(maintMsg)}</p>`,
           icon: maint.active ? "alert-triangle" : "check-circle-2"
         });
       };
@@ -3371,11 +3295,11 @@
       }
       chatBox.innerHTML = state.chats
         .map((m) => {
-          const mine = m.sender === "user";
+          const mine = m.sender === "customer" || m.sender === "user";
           return `
             <div class="flex ${mine ? "justify-end" : "justify-start"}">
               <div class="max-w-[82%] rounded-2xl px-3.5 py-2 ${mine ? "bg-indigo-600 text-white" : "bg-indigo-950/80 text-indigo-100"}">
-                <p class="leading-relaxed">${m.text}</p>
+                <p class="leading-relaxed">${escapeHtml(m.text)}</p>
               </div>
             </div>
           `;
@@ -3385,183 +3309,101 @@
     }
 
     async function sendAdminChatMessage(text) {
-      if (!state.user && !state.demoMode) return;
-      const txt = text.trim();
-      if (!txt) return;
-      try {
-        const uid = state.user?.uid || state.profile.uid || "demo-uid-001";
-        const msgObj = {
-          userUid: uid,
-          userEmail: state.profile.email || state.user?.email || "demo.gamer@gmail.com",
-          customerName: state.profile.displayName || "Gamer",
-          sender: "user",
-          text: txt,
-          createdAt: Date.now()
-        };
-        if (state.demoMode || !db) {
-          state.chats.push(msgObj);
-          renderSupportChatBox();
-        } else {
-          const mRef = push(ref(db, "chats"));
-          await set(mRef, msgObj);
-        }
-      } catch (err) {
-        showToast(err.message || "Chat error", true);
+      if (!state.user || !sb) return;
+      const message = String(text || "").trim(); if (!message) return;
+      const { error } = await sb.from("chat_messages").insert({ user_id: state.user.uid, sender: "customer", sender_id: state.user.uid, message });
+      if (error) return showToast(error.message || "Chat error", true);
+      await attachUserSubs(state.user.uid);
+    }
+
+    async function loadStoreConfig() {
+      const { data, error } = await sb.from("store_config").select("key,value");
+      if (error) throw error;
+      const cfg = Object.fromEntries((data || []).map(x => [x.key, x.value]));
+      const marquee = cfg.marquee || {};
+      if (marquee.active && marquee.text) document.querySelectorAll(".marquee-item").forEach(el => { el.dataset.customNotice="1"; el.textContent=marquee.text; });
+      const contacts = cfg.contacts || {}; state.contacts = { ...contacts };
+      const ruleValue = cfg.rules?.items || cfg.rules || [];
+      state.rules = cfg.rules?.active === false ? [] : (Array.isArray(ruleValue) ? ruleValue : (ruleValue.title || ruleValue.description ? [{id:"store-rule",title:ruleValue.title||"Store Rules",description:ruleValue.description||""}] : []));
+      state.maintenance = cfg.maintenance || { active:false, message:"" };
+      state.giveaway = cfg.giveaway || state.giveaway;
+      if (cfg.branding?.logo_url) { applyImgSlot($("authLogoImg"), $("authLogoFallback"), cfg.branding.logo_url); applyImgSlot($("topLogoImg"), $("topLogoFallback"), cfg.branding.logo_url); }
+      if (cfg.payment_assets) Object.assign(DEFAULT_IMAGES, cfg.payment_assets);
+      applyImgSlot($("waveLogoImg"), $("waveLogoPlaceholder"), DEFAULT_IMAGES.waveLogoUrl);
+      applyImgSlot($("kpayLogoImg"), $("kpayLogoPlaceholder"), DEFAULT_IMAGES.kpayLogoUrl);
+      if (state.maintenance.active) showToast(state.maintenance.message || "Store maintenance");
+      renderRulesPage(); renderGiveawayPage(); renderSupportAndAlerts();
+    }
+
+    async function loadCatalog() {
+      const [g,p,pay,b,gw] = await Promise.all([
+        sb.from("games").select("id,key,title,needs_zone,image_url,cta_my,cta_en,sort_order,active").eq("active",true).order("sort_order"),
+        sb.from("game_packages").select("id,game_key,server_key,name,price,image_url,sort_order,active").eq("active",true).order("sort_order"),
+        sb.from("payment_methods").select("method,account_name,account_number,qr_url,logo_url,active").eq("active",true),
+        sb.from("banners").select("id,title,subtitle,image_url,clean_image,active,created_at").eq("active",true).order("created_at",{ascending:false}).limit(10),
+        sb.from("giveaway_posts").select("id,title,image_url,description,active,pinned,created_at").eq("active",true).order("pinned",{ascending:false}).order("created_at",{ascending:false}).limit(20)
+      ]);
+      for (const x of [g,p,pay,b,gw]) if (x.error) throw x.error;
+      state.games = (g.data || []).map(x=>({ ...x, key:x.key, title:x.title, needsZone:x.needs_zone, imageUrl:x.image_url, ctaMy:x.cta_my, ctaEn:x.cta_en }));
+      state.packages = {};
+      (p.data || []).forEach(x=>{ (state.packages[x.game_key] ||= []).push({ id:x.id, serverKey:x.server_key || "global-server", name:x.name, price:Number(x.price), imageUrl:x.image_url || "" }); });
+      Object.values(state.packages).forEach(list => list.sort((a,b)=>Number(a.price||0)-Number(b.price||0)));
+      const paymentSelect=$("fullTopupMethod"); if(paymentSelect){paymentSelect.innerHTML='<option value="">Payment Method ရွေးပါ</option>'+(pay.data||[]).map(x=>`<option value="${escapeHtml(x.method)}">${escapeHtml(x.method==='KPAY'?'KPay':'WavePay')}</option>`).join('');}
+      (pay.data || []).forEach(x=>{ const k=x.method.toLowerCase()==="kpay"?"kpay":"wave"; if(k==="kpay"){DEFAULT_IMAGES.kpayQrUrl=x.qr_url||"";DEFAULT_IMAGES.kpayLogoUrl=x.logo_url||"";$("kpayPhoneText").textContent=x.account_number||"—";$("kpayNameText").textContent=x.account_name||"";}else{DEFAULT_IMAGES.waveQrUrl=x.qr_url||"";DEFAULT_IMAGES.waveLogoUrl=x.logo_url||"";$("wavePhoneText").textContent=x.account_number||"—";$("waveNameText").textContent=x.account_name||"";} document.querySelectorAll(`[data-copy-phone]`).forEach(btn=>{if(btn.closest('.vivid-card')?.querySelector('#'+k+'PhoneText'))btn.dataset.copyPhone=x.account_number||"";}); });
+      const banner=(b.data||[])[0]; if(banner){ if(banner.title){$("bannerTitleText").textContent=banner.title;} if(banner.subtitle){$("bannerSubText").textContent=banner.subtitle;} if(banner.image_url){$("bannerBgImg").src=banner.image_url;$("bannerBgImg").classList.remove("hidden");$("bannerDefaultContent").classList.toggle("hidden",Boolean(banner.clean_image));} }
+      const activeGiveaway=(gw.data||[])[0]; state.giveaway=activeGiveaway?{enabled:true,title:activeGiveaway.title,details:activeGiveaway.description,imageUrl:activeGiveaway.image_url||"",history:[] }:{enabled:false,title:"",details:"",imageUrl:"",history:[]}; renderGiveawayPage();
+      renderHomeTopGames(); renderAllGamesCatalog(); renderStepPackages();
+    }
+
+    async function loadAlerts() {
+      const globalReq = sb.from("alerts").select("id,title,body,type,created_at,active").eq("active",true).order("created_at",{ascending:false}).limit(100);
+      const personalReq = state.user
+        ? sb.from("customer_notifications").select("id,title,body,type,created_at").eq("user_id",state.user.uid).order("created_at",{ascending:false}).limit(100)
+        : Promise.resolve({data:[],error:null});
+      const [globalResult,personalResult] = await Promise.all([globalReq,personalReq]);
+      if(globalResult.error) throw globalResult.error;
+      if(personalResult.error) throw personalResult.error;
+      let reads=[];
+      if(state.user){const result=await sb.from("notification_reads").select("notification_id").eq("user_id",state.user.uid);if(result.error)throw result.error;reads=result.data||[];}
+      state.readAlertIds=reads.map(x=>x.notification_id);
+      state.alerts=[...(globalResult.data||[]),...(personalResult.data||[])].map(x=>({...x,createdAt:new Date(x.created_at).getTime()})).sort((a,b)=>b.createdAt-a.createdAt);
+      updateAlertBadge(); renderSupportAndAlerts();
+    }
+
+    async function attachPublicListeners() {
+      if (!sb) return;
+      try { await Promise.all([loadStoreConfig(),loadCatalog(),loadAlerts()]); }
+      catch(err){ console.error(err); showToast(err.message || "Store data load failed", true); }
+      for (const table of ["store_config","games","game_packages","payment_methods","banners","giveaway_posts","alerts"]) {
+        const ch=sb.channel("customer-public-"+table).on("postgres_changes",{event:"*",schema:"public",table},async()=>{try{if(table==="alerts") await loadAlerts(); else if(table==="store_config") await loadStoreConfig(); else await loadCatalog();}catch(e){console.error(e);}}).subscribe();
+        publicChannels.push(ch);
       }
     }
 
-    function attachPublicListeners() {
-      if (!db) return;
-      onValue(ref(db, "config"), (snap) => {
-        const cfg = snap.val() || {};
-        if (cfg.noticeText) {
-          document.querySelectorAll(".marquee-item").forEach((el) => {
-            el.dataset.customNotice = "1";
-            el.textContent = cfg.noticeText;
-          });
-        }
-        if (cfg.waveLogoUrl) DEFAULT_IMAGES.waveLogoUrl = cfg.waveLogoUrl;
-        if (cfg.kpayLogoUrl) DEFAULT_IMAGES.kpayLogoUrl = cfg.kpayLogoUrl;
-        if (cfg.waveQrUrl) DEFAULT_IMAGES.waveQrUrl = cfg.waveQrUrl;
-        if (cfg.kpayQrUrl) DEFAULT_IMAGES.kpayQrUrl = cfg.kpayQrUrl;
-        applyImgSlot($("waveLogoImg"), $("waveLogoPlaceholder"), DEFAULT_IMAGES.waveLogoUrl);
-        applyImgSlot($("kpayLogoImg"), $("kpayLogoPlaceholder"), DEFAULT_IMAGES.kpayLogoUrl);
+    function detachUserSubs() { state.userUnsubs.forEach(ch=>sb?.removeChannel(ch)); state.userUnsubs=[]; }
 
-        if (cfg.contacts) {
-          state.contacts = { ...DEFAULT_CONTACTS, ...cfg.contacts };
-        }
-        if (Array.isArray(cfg.games) && cfg.games.length) {
-          state.games = cfg.games;
-          renderHomeTopGames();
-          renderAllGamesCatalog();
-        }
-        if (Array.isArray(cfg.rules) && cfg.rules.length) {
-          state.rules = cfg.rules;
-          renderRulesPage();
-        }
-        if (cfg.giveaway) {
-          state.giveaway = {
-            enabled: Boolean(cfg.giveaway.enabled),
-            title: cfg.giveaway.title || "",
-            details: cfg.giveaway.details || "",
-            prize: cfg.giveaway.prize || "",
-            imageUrl: cfg.giveaway.imageUrl || "",
-            history: Array.isArray(cfg.giveaway.history) ? cfg.giveaway.history : []
-          };
-        }
-
-        applyImgSlot($("authLogoImg"), $("authLogoFallback"), cfg.logoUrl || DEFAULT_IMAGES.logoUrl);
-        applyImgSlot($("topLogoImg"), $("topLogoFallback"), cfg.logoUrl || DEFAULT_IMAGES.logoUrl);
-        if (cfg.mlbbCardUrl) DEFAULT_IMAGES.mlbbCardUrl = cfg.mlbbCardUrl;
-        if (cfg.pubgCardUrl) DEFAULT_IMAGES.pubgCardUrl = cfg.pubgCardUrl;
-        if (cfg.ffCardUrl) DEFAULT_IMAGES.ffCardUrl = cfg.ffCardUrl;
-        renderHomeTopGames();
-        renderAllGamesCatalog();
-
-        const currentMeta = state.games.find((g) => g.key === state.game);
-        if (currentMeta) {
-          applyImgSlot($("stepPkgGameBannerImg"), $("stepPkgGameBannerPlaceholder"), getGameImgUrl(currentMeta));
-        }
-        renderStepPackages();
-
-        if (cfg.maintenance) {
-          state.maintenance = cfg.maintenance;
-        }
-        renderGiveawayPage();
-        renderSupportAndAlerts();
-      });
-
-      onValue(ref(db, "banners"), (snap) => {
-        const list = [];
-        snap.forEach((c) => list.push(c.val()));
-        if (!list.length) return;
-        const b = list[list.length - 1];
-        if (b.title) {
-          $("bannerTitleText").dataset.customBanner = "1";
-          $("bannerTitleText").textContent = b.title;
-        }
-        if (b.subtitle) {
-          $("bannerSubText").dataset.customBanner = "1";
-          $("bannerSubText").textContent = b.subtitle;
-        }
-        if (b.imageUrl) {
-          $("bannerBgImg").src = b.imageUrl;
-          $("bannerBgImg").classList.remove("hidden");
-          $("bannerDefaultContent").classList.toggle("hidden", Boolean(b.cleanImage || b.hideOverlay));
-        } else {
-          $("bannerBgImg").classList.add("hidden");
-          $("bannerDefaultContent").classList.remove("hidden");
-        }
-      });
-
-      onValue(ref(db, "alerts"), (snap) => {
-        const list = [];
-        snap.forEach((c) => list.push({ id: c.key, ...c.val() }));
-        state.alerts = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        updateAlertBadge();
-        renderSupportAndAlerts();
-      });
-    }
-
-    function detachUserSubs() {
-      state.userUnsubs.forEach(({ r, fn }) => off(r, "value", fn));
-      state.userUnsubs = [];
-    }
-
-    function attachUserSubs(uid) {
-      if (!db) return;
+    async function attachUserSubs(uid) {
+      if (!sb || !uid) return;
       detachUserSubs();
-
-      const uRef = ref(db, `users/${uid}`);
-      const uFn = (snap) => {
-        const v = snap.val() || {};
-        state.profile = {
-          uid,
-          displayName: v.displayName || state.user?.displayName || state.user?.email?.split("@")[0] || "Gamer",
-          email: v.email || state.user?.email || "",
-          walletBalance: Number(v.walletBalance || 0),
-          status: v.status || "active"
-        };
-        renderBalancesAndProfile();
-      };
-      onValue(uRef, uFn);
-      state.userUnsubs.push({ r: uRef, fn: uFn });
-
-      const oQ = query(ref(db, "orders"), orderByChild("userUid"), equalTo(uid));
-      const oFn = (snap) => {
-        const list = [];
-        snap.forEach((c) => list.push({ orderId: c.key, ...c.val() }));
-        state.orders = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        renderBalancesAndProfile();
-        renderTrackOrdersPage();
-      };
-      onValue(oQ, oFn);
-      state.userUnsubs.push({ r: oQ, fn: oFn });
-
-      const tQ = query(ref(db, "walletTopups"), orderByChild("userUid"), equalTo(uid));
-      const tFn = (snap) => {
-        const list = [];
-        snap.forEach((c) => list.push({ txId: c.key, ...c.val() }));
-        state.topups = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        renderWalletTopupHistoryPage();
-      };
-      onValue(tQ, tFn);
-      state.userUnsubs.push({ r: tQ, fn: tFn });
-
-      const cQ = query(ref(db, "chats"), orderByChild("userUid"), equalTo(uid));
-      const cFn = (snap) => {
-        const list = [];
-        snap.forEach((c) => list.push(c.val()));
-        state.chats = list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-        renderSupportChatBox();
-      };
-      onValue(cQ, cFn);
-      state.userUnsubs.push({ r: cQ, fn: cFn });
+      const [p,w,o,d,c,ar] = await Promise.all([
+        sb.from("profiles").select("id,display_name,status").eq("id",uid).single(),
+        sb.from("wallets").select("balance").eq("user_id",uid).single(),
+        sb.from("orders").select("id,user_id,game,package_name,quantity,player_id,server_id,server_key,ign,is_risk_id,price,status,admin_note,created_at,updated_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(100),
+        sb.from("deposits").select("*").eq("user_id",uid).order("created_at",{ascending:false}).limit(100),
+        sb.from("chat_messages").select("id,user_id,sender,sender_id,message,created_at").eq("user_id",uid).order("created_at",{ascending:true}).limit(300),
+        sb.from("account_requests").select("id,user_id,user_name,type,detail,status,admin_note,updated_at,created_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(50)
+      ]);
+      for (const x of [p,w,o,d,c,ar]) if(x.error) throw x.error;
+      state.profile={uid,displayName:p.data.display_name||state.user.email?.split("@")[0]||"Gamer",email:state.user.email||"",walletBalance:Number(w.data?.balance||0),status:p.data.status||"active"};
+      await loadAlerts();
+      if(state.profile.status==="banned"){await sb.auth.signOut();throw new Error("Account is restricted.");}
+      state.orders=o.data||[]; state.topups=d.data||[]; state.accountRequests=ar.data||[]; state.chats=(c.data||[]).map(m=>({...m,text:m.message,createdAt:new Date(m.created_at).getTime()}));
+      renderBalancesAndProfile();renderAccountRequests();renderTrackOrdersPage();renderWalletTopupHistoryPage();renderSupportChatBox();
+      const reload=()=>attachUserSubs(uid).catch(e=>console.error(e));
+      for(const table of ["profiles","wallets","orders","deposits","chat_messages","account_requests","customer_notifications"]){const ch=sb.channel(`customer-${uid}-${table}`).on("postgres_changes",{event:"*",schema:"public",table,filter:table==="profiles"?`id=eq.${uid}`:table==="wallets"?`user_id=eq.${uid}`:`user_id=eq.${uid}`},table==="account_requests"?()=>loadAccountRequests(uid).catch(e=>console.error(e)):reload).subscribe();state.userUnsubs.push(ch);}
     }
 
-    function enterStoreShell(isDemo = false) {
-      state.demoMode = isDemo;
-      $("demoPill").classList.toggle("hidden", !isDemo);
+    function enterStoreShell() {
       $("authGateScreen").classList.add("hidden");
       $("mainAppShell").classList.remove("hidden");
       $("mainAppShell").classList.add("flex");
@@ -3583,70 +3425,20 @@
     }
 
     function exitToAuthGate() {
-      state.demoMode = false;
       state.navStack = ["view-home"];
-      $("demoPill").classList.add("hidden");
       $("mainAppShell").classList.add("hidden");
       $("mainAppShell").classList.remove("flex");
       $("authGateScreen").classList.remove("hidden");
     }
 
-    if (auth) {
-      onAuthStateChanged(auth, (user) => {
-        state.user = user || null;
-        if (user) {
-          state.profile.uid = user.uid;
-          attachUserSubs(user.uid);
-          enterStoreShell(false);
-        } else {
-          detachUserSubs();
-          if (!state.demoMode) exitToAuthGate();
-        }
+    if (sb) {
+      sb.auth.onAuthStateChange((_event, session) => {
+        const u=session?.user||null;
+        state.user=u?{uid:u.id,email:u.email,displayName:u.user_metadata?.display_name||u.user_metadata?.full_name||""}:null;
+        if(state.user){const uid=state.user.uid;Promise.resolve().then(async()=>{try{await attachUserSubs(uid);enterStoreShell();}catch(e){showToast(e.message||"Account load failed",true);}});}
+        else{detachUserSubs();exitToAuthGate();}
       });
     }
-
-    $("enterDemoModeBtn").addEventListener("click", () => {
-      state.profile = {
-        uid: "demo-uid-001",
-        displayName: "TharGyi",
-        email: "demo.gamer@gmail.com",
-        walletBalance: 25000,
-        status: "active"
-      };
-      state.orders = [
-        { orderId: "SZ-1001", game: "MLBB", packageName: "86 Diamonds", playerId: "12345678", serverId: "2045", price: 5200, paymentMethod: "WALLET", status: "Pending", createdAt: Date.now() - 100000 },
-        { orderId: "SZ-1002", game: "MLBB", packageName: "Weekly Pass", playerId: "12345678", serverId: "2045", price: 6200, paymentMethod: "WALLET", status: "Done", createdAt: Date.now() - 200000 },
-        { orderId: "SZ-1003", game: "PUBG", packageName: "UC 60", playerId: "55112233", serverId: "", price: 4200, paymentMethod: "WALLET", status: "Failed", reason: "Invalid ID", createdAt: Date.now() - 300000 },
-        { orderId: "SZ-1004", game: "MLBB", packageName: "172 Diamonds", playerId: "99887766", serverId: "3012", price: 10300, paymentMethod: "WALLET", status: "Refunded", reason: "Server maintenance refund", createdAt: Date.now() - 400000 }
-      ];
-      state.topups = [
-        { txId: "t-1", amount: 15000, title: "+15,000 Ks", imageUrl: "", status: "Approved", createdAt: Date.now() - 50000 },
-        { txId: "t-2", amount: 10000, title: "+10,000 Ks", imageUrl: "", status: "Approved", createdAt: Date.now() - 200000 }
-      ];
-      state.alerts = [
-        {
-          id: "demo-alert-1",
-          title: "Server Maintenance Notice",
-          body: "ယနေ့ ည ၁၂ နာရီမှ ၁ နာရီအထိ Server maintenance ပြုလုပ်မည် ဖြစ်ပါသည်။ ထိုအချိန်အတွင်း အော်ဒါတင်မှုများ ခဏကြန့်ကြာနိုင်ပါသည်။",
-          createdAt: Date.now() - 600000
-        },
-        {
-          id: "demo-alert-2",
-          title: "Application Update v2.0",
-          body: "Wallet Top-Up စနစ်အသစ်၊ Inbox New/Read စနစ်နှင့် Admin Chat scroll စနစ်အသစ်များ ထည့်သွင်းပြီးစီးပါပြီ။",
-          createdAt: Date.now() - 300000
-        }
-      ];
-      state.chats = [
-        { sender: "admin", text: "မင်္ဂလာပါ SafeZone Gaming Store မှ ကြိုဆိုပါတယ်။ ဘာများ ကူညီပေးရမလဲ?", createdAt: Date.now() - 500000 },
-        { sender: "user", text: "မင်္ဂလာပါ အစ်ကို၊ ငွေဖြည့်တာ ဘယ်လောက်ကြာလဲ?", createdAt: Date.now() - 400000 },
-        { sender: "admin", text: "ပုံမှန် ၁ မိနစ်မှ ၅ မိနစ်အတွင်း စစ်ဆေးထည့်သွင်းပေးပါတယ်ဗျ။", createdAt: Date.now() - 350000 }
-      ];
-      state.readAlertIds = [];
-      saveReadAlertIds([]);
-      enterStoreShell(true);
-      showToast(state.lang === "en" ? "Demo Mode enabled." : "Demo Mode ဝင်ရောက်ပြီးပါပြီ။");
-    });
 
     function applyAuthModeUI(mode) {
       state.authMode = mode;
@@ -3669,43 +3461,21 @@
 
     $("gateAuthForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!hasRealFirebase || !auth || !db) {
-        return showToast("Firebase config မထည့်ရသေးပါ။ Demo Mode ဖြင့် စမ်းသပ်နိုင်ပါသည်။", true);
-      }
-      const email = $("gateEmailInput").value.trim();
-      const pass = $("gatePasswordInput").value;
-      const name = $("gateNameInput").value.trim();
+      if(!sb) return showToast("Supabase URL နှင့် Anon Key မထည့်ရသေးပါ။",true);
+      const email=$("gateEmailInput").value.trim(), password=$("gatePasswordInput").value, name=$("gateNameInput").value.trim();
       try {
-        if (state.authMode === "create") {
-          const cred = await createUserWithEmailAndPassword(auth, email, pass);
-          if (name) await updateProfile(cred.user, { displayName: name });
-          await set(ref(db, `users/${cred.user.uid}`), {
-            displayName: name || email.split("@")[0],
-            email,
-            walletBalance: 0,
-            status: "active",
-            createdAt: Date.now()
-          });
-          showToast("Account ဖွင့်ပြီးပါပြီ။");
-        } else {
-          await signInWithEmailAndPassword(auth, email, pass);
-          showToast("Login ဝင်ပြီးပါပြီ။");
-        }
-      } catch (err) {
-        showToast(err.message || "Auth error", true);
-      }
+        if(state.authMode==="create"){
+          const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:name||email.split("@")[0]}}});
+          if(error) throw error;
+          if(!data.session) showToast("အကောင့်ဖွင့်ပြီးပါပြီ။ Email အတည်ပြုပြီး Login ဝင်ပါ။");
+        } else { const {error}=await sb.auth.signInWithPassword({email,password}); if(error) throw error; showToast("Login ဝင်ပြီးပါပြီ။"); }
+      } catch(err){showToast(err.message||"Auth error",true);}
     });
 
     $("gateResetBtn").addEventListener("click", async () => {
-      if (!hasRealFirebase || !auth) return showToast("Firebase config မထည့်ရသေးပါ။", true);
-      const email = $("gateEmailInput").value.trim();
-      if (!email) return showToast("Gmail အရင်ထည့်ပါ။", true);
-      try {
-        await sendPasswordResetEmail(auth, email);
-        showToast("Reset link ပို့ပြီးပါပြီ။");
-      } catch (err) {
-        showToast(err.message || "Reset error", true);
-      }
+      if(!sb) return showToast("Supabase configuration မထည့်ရသေးပါ။",true);
+      const email=$("gateEmailInput").value.trim(); if(!email) return showToast("Gmail အရင်ထည့်ပါ။",true);
+      try{const {error}=await sb.auth.resetPasswordForEmail(email);if(error)throw error;showToast("Password reset link ပို့ပြီးပါပြီ။");}catch(err){showToast(err.message||"Reset error",true);}
     });
 
     document.querySelectorAll(".topup-filter-pill").forEach((btn) => {
@@ -3739,16 +3509,10 @@
     });
 
     $("fullTopupSlipFile").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.slipDataUrl = String(reader.result || "");
-        $("slipPreviewImg").src = state.slipDataUrl;
-        $("slipPreviewImg").classList.remove("hidden");
-        $("slipUploadPrompt").classList.add("hidden");
-      };
-      reader.readAsDataURL(file);
+      const file=e.target.files?.[0]; if(!file) return;
+      if(!file.type.startsWith("image/") || file.size>5*1024*1024){showToast("ပုံဖိုင်သာတင်နိုင်ပြီး 5MB ထက်မကျော်ရပါ။",true);e.target.value="";return;}
+      state.slipFile=file;
+      const preview=URL.createObjectURL(file); $("slipPreviewImg").src=preview; $("slipPreviewImg").classList.remove("hidden"); $("slipUploadPrompt").classList.add("hidden");
     });
 
     document.querySelectorAll("[data-copy-phone]").forEach((btn) => {
@@ -3818,13 +3582,11 @@
       const nextName = $("editNameInput").value.trim();
       if (!nextName) return showToast("Name ထည့်ပါ။", true);
       try {
-        if (state.demoMode || !db || !state.user) {
-          state.profile.displayName = nextName;
-        } else {
-          await updateProfile(state.user, { displayName: nextName });
-          await update(ref(db, `users/${state.user.uid}`), { displayName: nextName, updatedAt: Date.now() });
-          state.profile.displayName = nextName;
-        }
+        if (!sb || !state.user) throw new Error("Please login first");
+        const {error}=await sb.from("profiles").update({display_name:nextName}).eq("id",state.user.uid);
+        if(error) throw error;
+        await sb.auth.updateUser({data:{display_name:nextName}});
+        state.profile.displayName=nextName;
         $("editNameRow").classList.add("hidden");
         renderBalancesAndProfile();
         showToast("Name ပြင်ပြီးပါပြီ။");
@@ -3842,13 +3604,10 @@
       const nextEmail = $("editEmailInput").value.trim();
       if (!nextEmail) return showToast("Gmail ထည့်ပါ။", true);
       try {
-        if (state.demoMode || !db || !state.user) {
-          state.profile.email = nextEmail;
-        } else {
-          await updateEmail(state.user, nextEmail);
-          await update(ref(db, `users/${state.user.uid}`), { email: nextEmail, updatedAt: Date.now() });
-          state.profile.email = nextEmail;
-        }
+        if (!sb || !state.user) throw new Error("Please login first");
+        const {error}=await sb.auth.updateUser({email:nextEmail});
+        if(error) throw error;
+        state.profile.email=nextEmail;
         $("editEmailRow").classList.add("hidden");
         renderBalancesAndProfile();
         showToast("Gmail ပြင်ပြီးပါပြီ။");
@@ -3868,12 +3627,9 @@
         return showToast("Password အနည်းဆုံး ၆ လုံး ထည့်ပါ။", true);
       }
       try {
-        if (state.demoMode || !state.user) {
-          showToast("Demo Mode: Password updated locally.");
-        } else {
-          await updatePassword(state.user, nextPass);
-          showToast("Password ပြင်ပြီးပါပြီ။");
-        }
+        if (!sb || !state.user) throw new Error("Please login first");
+        const {error}=await sb.auth.updateUser({password:nextPass}); if(error) throw error;
+        showToast("Password ပြင်ပြီးပါပြီ။");
         $("editPasswordRow").classList.add("hidden");
         $("editPasswordInput").value = "";
       } catch (err) {
@@ -3881,14 +3637,14 @@
       }
     });
 
+    $("accountRequestForm").addEventListener("submit", handleAccountRequestSubmit);
+
     $("accountSendResetBtn").addEventListener("click", async () => {
       const targetEmail = state.profile.email || state.user?.email || "";
       if (!targetEmail) return showToast("Gmail မရှိသေးပါ။", true);
-      if (state.demoMode || !hasRealFirebase || !auth) {
-        return showToast(`Reset link sent to ${targetEmail} (Demo).`);
-      }
+      if (!sb) return showToast("Supabase configuration မထည့်ရသေးပါ။", true);
       try {
-        await sendPasswordResetEmail(auth, targetEmail);
+        const {error}=await sb.auth.resetPasswordForEmail(targetEmail); if(error) throw error;
         showToast(`Reset link sent to ${targetEmail}`);
       } catch (err) {
         showToast(err.message || "Failed to send reset link", true);
@@ -3994,13 +3750,24 @@
       });
     });
 
+    const clearIgnVerification = () => {
+      $("stepIgnLabel").dataset.checkedIgn = "";
+      $("stepIgnLabel").dataset.verifiedIgn = "";
+      $("stepIgnLabel").textContent = t("ignNotChecked");
+    };
+    $("stepPlayerIdInput").addEventListener("input", clearIgnVerification);
+    $("stepZoneIdInput").addEventListener("input", clearIgnVerification);
+
     $("stepCheckIgnBtn").addEventListener("click", async () => {
       const pid = $("stepPlayerIdInput").value.trim();
       const sid = $("stepZoneIdInput").value.trim();
       if (!pid) return showToast(state.lang === "en" ? "Enter Player ID." : "Player ID ထည့်ပါ။", true);
-      $("stepIgnLabel").dataset.checkedIgn = "1";
+      $("stepIgnLabel").dataset.checkedIgn = "";
+      $("stepIgnLabel").dataset.verifiedIgn = "";
       if (!IGN_ENDPOINT) {
-        $("stepIgnLabel").textContent = `ID: ${pid}${sid ? ` (${sid})` : ""}`;
+        $("stepIgnLabel").textContent = state.lang === "en"
+          ? "Automatic IGN check is not connected. Please verify the Player ID yourself."
+          : "IGN အလိုအလျောက်စစ်ဆေးမှု မချိတ်ဆက်ရသေးပါ။ Player ID ကို ကိုယ်တိုင်စစ်ဆေးပါ။";
         return;
       }
       $("stepIgnLabel").textContent = "Checking...";
@@ -4013,9 +3780,15 @@
         if (sid) u.searchParams.set("zoneId", sid);
         const r = await fetch(u.toString(), { signal: ctrl.signal });
         const d = await r.json();
-        $("stepIgnLabel").textContent = d.nickname || d.ign || "Verified";
+        const verified = String(d.nickname || d.ign || "").trim();
+        if (!r.ok || !verified) throw new Error("IGN not verified");
+        $("stepIgnLabel").dataset.checkedIgn = "1";
+        $("stepIgnLabel").dataset.verifiedIgn = verified;
+        $("stepIgnLabel").textContent = verified;
       } catch {
-        $("stepIgnLabel").textContent = "IGN lookup unavailable";
+        $("stepIgnLabel").dataset.checkedIgn = "";
+        $("stepIgnLabel").dataset.verifiedIgn = "";
+        $("stepIgnLabel").textContent = state.lang === "en" ? "IGN lookup unavailable" : "IGN စစ်ဆေးမရနိုင်ပါ။";
       } finally {
         clearTimeout(tmr);
       }
@@ -4034,12 +3807,7 @@
     });
 
     $("menuLogoutBtn").addEventListener("click", async () => {
-      if (state.demoMode) {
-        exitToAuthGate();
-        showToast(state.lang === "en" ? "Exited Demo Mode." : "Demo Mode မှ ထွက်ပြီးပါပြီ။");
-        return;
-      }
-      if (auth) await signOut(auth);
+      if (sb) await sb.auth.signOut();
       exitToAuthGate();
       showToast(state.lang === "en" ? "Logged out." : "Log Out ထွက်ပြီးပါပြီ။");
     });
@@ -4102,8 +3870,7 @@
     updateConnectionLight();
     updateAlertBadge();
     applyLanguage(state.lang);
-    loadCsvPackagesIfConfigured();
-    attachPublicListeners();
+    if (sb) attachPublicListeners(); else showToast("Supabase URL နှင့် Anon Key ထည့်ပြီးမှ အသုံးပြုနိုင်ပါမည်။", true);
   </script>
 </body>
 </html>
