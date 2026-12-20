@@ -3394,6 +3394,8 @@ html.light-theme td {
       state.giveaway = cfg.giveaway || state.giveaway;
       if (cfg.branding?.logo_url) { applyImgSlot($("authLogoImg"), $("authLogoFallback"), cfg.branding.logo_url); applyImgSlot($("topLogoImg"), $("topLogoFallback"), cfg.branding.logo_url); }
       if (cfg.payment_assets) Object.assign(DEFAULT_IMAGES, cfg.payment_assets);
+      DEFAULT_IMAGES.kpayLogoUrl = DEFAULT_IMAGES.kpayLogoUrl || "";
+DEFAULT_IMAGES.waveLogoUrl = DEFAULT_IMAGES.waveLogoUrl || "";
       applyImgSlot($("waveLogoImg"), $("waveLogoPlaceholder"), DEFAULT_IMAGES.waveLogoUrl);
       applyImgSlot($("kpayLogoImg"), $("kpayLogoPlaceholder"), DEFAULT_IMAGES.kpayLogoUrl);
       if (state.maintenance.active) showToast(state.maintenance.message || "Store maintenance");
