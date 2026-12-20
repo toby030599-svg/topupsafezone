@@ -2880,12 +2880,11 @@ html.light-theme td {
       e.preventDefault();
       if (!state.user || !sb) return showToast("အကောင့်ဝင်ပြီးမှ ငွေဖြည့်နိုင်ပါသည်။", true);
       const amount = Number($("fullTopupAmount").value || 0);
-      const method = String($("fullTopupMethod")?.value || $("fullTopupPaymentMethod")?.value || "").trim().toUpperCase();
-      const transactionId = String($("fullTopupTransactionId")?.value || $("fullTopupTxId")?.value || "").trim();
+      const method = "MANUAL";
+const transactionId = "";
       if (amount < MIN_TOPUP) return showToast(state.lang === "en" ? `Minimum top-up is ${fmtKs(MIN_TOPUP)}.` : `အနည်းဆုံး ${fmtKs(MIN_TOPUP)} ဖြည့်ရပါမည်။`, true);
       if (!state.slipFile) return showToast(state.lang === "en" ? "Please upload payment screenshot." : "ငွေလွှဲ Screenshot ပုံ ထည့်ပေးပါ။", true);
-      if (!method || !["KPAY", "WAVEPAY"].includes(method)) return showToast("KPay သို့မဟုတ် WavePay ရွေးချယ်ပါ။", true);
-      if (!transactionId) return showToast("Transaction ID ထည့်ပါ။", true);
+      
       try {
         const file = state.slipFile;
         if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) throw new Error("ပုံဖိုင်သာတင်နိုင်ပြီး 5MB ထက်မကျော်ရပါ။");
