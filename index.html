@@ -40,6 +40,43 @@
       --accent-soft: #4338ca;
       --accent-ink: #ffffff;
     }
+    /* LIGHT MODE TEXT & FORM FIX */
+html.light-theme {
+  color-scheme: light;
+}
+
+html.light-theme body {
+  color: #17122b;
+}
+
+html.light-theme .text-white,
+html.light-theme .text-slate-100,
+html.light-theme .text-slate-200,
+html.light-theme .text-gray-100,
+html.light-theme .text-gray-200 {
+  color: #17122b !important;
+}
+
+html.light-theme .text-slate-300,
+html.light-theme .text-slate-400,
+html.light-theme .text-gray-300,
+html.light-theme .text-gray-400 {
+  color: #51496b !important;
+}
+
+html.light-theme input,
+html.light-theme textarea,
+html.light-theme select {
+  color: #17122b !important;
+  background-color: #ffffff !important;
+  border-color: rgba(79,70,229,.32) !important;
+}
+
+html.light-theme input::placeholder,
+html.light-theme textarea::placeholder {
+  color: #716987 !important;
+  opacity: 1;
+}
 
     html {
       scroll-behavior: smooth;
@@ -412,6 +449,34 @@
       background: rgba(79, 70, 229, 0.14) !important;
       box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.55);
     }
+    /* LIGHT MODE CARD & SURFACE FIX */
+html.light-theme .vivid-card {
+  color: #17122b;
+  border-color: rgba(79,70,229,.22);
+}
+
+html.light-theme .vivid-card p,
+html.light-theme .vivid-card span,
+html.light-theme .vivid-card label {
+  color: #17122b;
+}
+
+html.light-theme .vivid-card input,
+html.light-theme .vivid-card select,
+html.light-theme .vivid-card textarea {
+  color: #17122b !important;
+  background: #fff !important;
+}
+
+html.light-theme table {
+  color: #17122b;
+}
+
+html.light-theme th,
+html.light-theme td {
+  color: #17122b;
+  border-color: rgba(79,70,229,.2);
+}
   </style>
 </head>
 <body class="flex min-h-dvh flex-col">
