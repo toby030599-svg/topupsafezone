@@ -1011,11 +1011,7 @@ html.light-theme td {
 
         <div class="vivid-card space-y-3 rounded-2xl p-4">
           <label class="block text-xs font-bold text-white" for="fullTopupMethod">ငွေလွှဲနည်းလမ်း</label>
-          <select id="fullTopupMethod" required class="w-full rounded-xl border border-indigo-400/30 bg-[#070b1e] px-3 py-3 text-sm text-white">
-            <option value="">Payment Method ရွေးပါ</option>
-            <option value="KPAY">KPay</option>
-            <option value="WAVEPAY">WavePay</option>
-          </select>
+          <input type="hidden" id="fullTopupMethod" value="KPAY">
           <label class="block text-xs font-bold text-white" for="fullTopupTransactionId">Transaction ID / ငွေလွှဲအမှတ်</label>
           <input id="fullTopupTransactionId" required maxlength="120" autocomplete="off" placeholder="Transaction ID ထည့်ပါ" class="w-full rounded-xl border border-indigo-400/30 bg-[#070b1e] px-3 py-3 text-sm text-white" />
         </div>
