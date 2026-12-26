@@ -2166,8 +2166,9 @@ function restoreCustomerView(isGuest = false) {
         "view-support",
         "view-chat",
         "view-noti",
-        "view-account",
+                "view-account",
         "view-rules",
+        "view-favorites",
         "view-menu"
       ].forEach((id) => {
         $(id).classList.toggle("hidden", id !== viewId);
