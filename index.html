@@ -2259,7 +2259,8 @@ function navigateTo(viewId) {
       $("authSubtitle").textContent = t("authSubtitle");
       $("lblDisplayName").textContent = t("lblDisplayName");
       $("lblEmail").textContent = t("lblEmail");
-      $("lblPassword").textContent = t("lblPassword");
+      const passwordLabel = $("lblPassword");
+if (passwordLabel) passwordLabel.textContent = t("lblPassword");
       $("gateResetBtn").textContent = t("forgotPw");
       applyAuthModeUI(state.authMode);
 
