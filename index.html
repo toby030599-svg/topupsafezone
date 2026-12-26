@@ -2102,6 +2102,61 @@ function playTapFeedback(el) {
       });
     }
 
+    const CUSTOMER_VIEWS = [
+  "view-home",
+  "view-all-games",
+  "view-game-servers",
+  "view-game-packages",
+  "view-game-summary",
+  "view-game-checkout",
+  "view-topup",
+  "view-topup-history",
+  "view-orders",
+  "view-giveaway",
+  "view-support",
+  "view-chat",
+  "view-noti",
+  "view-account",
+  "view-rules",
+  "view-menu"
+];
+
+function saveCustomerView() {
+  try {
+    localStorage.setItem(
+      "sz_last_view_stack",
+      JSON.stringify(state.navStack)
+    );
+  } catch {}
+}
+
+function restoreCustomerView(isGuest = false) {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem("sz_last_view_stack") || "[]"
+    );
+
+    const protectedViews = [
+      "view-topup",
+      "view-orders",
+      "view-account"
+    ];
+
+    let stack = Array.isArray(saved)
+      ? saved.filter(v => CUSTOMER_VIEWS.includes(v))
+      : [];
+
+    if (isGuest) {
+      stack = stack.filter(v => !protectedViews.includes(v));
+    }
+
+    state.navStack = stack.length ? stack : ["view-home"];
+  } catch {
+    state.navStack = ["view-home"];
+  }
+
+  return state.navStack[state.navStack.length - 1];
+}
     function renderViewDOM(viewId) {
       closeDetailModal();
       clearSelection();
