@@ -2164,6 +2164,7 @@ function restoreCustomerView(isGuest = false) {
         document.activeElement.blur();
       }
       state.currentView = viewId;
+      saveCustomerView();
       const isHome = viewId === "view-home";
       $("homeChromeWrap").classList.toggle("hidden", !isHome);
       $("homeFooterWrap").classList.toggle("hidden", !isHome);
