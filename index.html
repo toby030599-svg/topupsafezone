@@ -2134,19 +2134,48 @@ html.light-theme td {
       }
     }
 
-    function navigateTo(viewId) {
-      if (viewId === state.currentView) return;
-      const existingIdx = state.navStack.indexOf(viewId);
-      if (existingIdx !== -1) {
-        state.navStack = state.navStack.slice(0, existingIdx + 1);
-      } else {
-        state.navStack.push(viewId);
-        try {
-          history.pushState({ viewId, depth: state.navStack.length }, "");
-        } catch {}
-      }
-      renderViewDOM(viewId);
+function navigateTo(viewId) {
+  // Pages that require an approved customer account
+  const protectedViews = [
+    "view-topup",
+    "view-orders",
+    "view-account"
+  ];
+
+  // Guest must login before opening protected pages
+  if (protectedViews.includes(viewId)) {
+    if (!state.user) {
+      showToast("ဆက်လက်အသုံးပြုရန် Login ဝင်ပေးပါ။");
+      exitToAuthGate();
+      return;
     }
+
+    // Signed-in but not approved yet
+    if (String(state.profile?.status || "").toLowerCase() !== "active") {
+      showAccountApprovalScreen(state.profile?.status || "pending");
+      return;
+    }
+  }
+
+  if (viewId === state.currentView) return;
+
+  const existingIdx = state.navStack.indexOf(viewId);
+
+  if (existingIdx !== -1) {
+    state.navStack = state.navStack.slice(0, existingIdx + 1);
+  } else {
+    state.navStack.push(viewId);
+    try {
+      history.pushState(
+        { viewId, depth: state.navStack.length },
+        ""
+      );
+    } catch {}
+  }
+
+  renderViewDOM(viewId);
+}
+
 
     function stepBackOne() {
       if (state.navStack.length > 1) {
