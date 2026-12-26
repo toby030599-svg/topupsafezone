@@ -4593,7 +4593,18 @@ $("browseGuestBtn").addEventListener("click", () => {
   navigateTo("view-saved-accounts");
 });
     $("savedAccountSaveBtn").addEventListener("click", saveSavedGameAccount);
-   $("savedAccountsList").addEventListener("click", (event) => {
+  $("savedAccountOrderSelect").addEventListener("change", () => {
+  const select = $("savedAccountOrderSelect");
+  const option = select.options[select.selectedIndex];
+
+  if (!option || !option.value) return;
+
+  $("stepPlayerIdInput").value = option.dataset.player || "";
+  $("stepZoneIdInput").value = option.dataset.server || "";
+
+  showToast("Saved Game Account ဖြည့်ပြီးပါပြီ။");
+});
+    $("savedAccountsList").addEventListener("click", (event) => {
   const btn = event.target.closest("[data-delete-saved-account]");
   if (!btn) return;
 
