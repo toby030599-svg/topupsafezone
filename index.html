@@ -523,23 +523,33 @@ html.light-theme td {
         <button id="modeCreateBtn" type="button" class="rounded-xl py-2 text-xs font-semibold text-slate-300">Create Account</button>
       </div>
 
-      <form id="gateAuthForm" class="space-y-3">
-        <div id="gateNameWrap" class="hidden">
-          <label id="lblDisplayName" class="mb-1 block text-xs font-medium text-slate-300">Name</label>
-          <input id="gateNameInput" type="text" placeholder="Your Gamer Name" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-indigo-300 focus:outline-none" />
-        </div>
-        <div>
-          <label id="lblEmail" class="mb-1 block text-xs font-medium text-slate-300">Gmail</label>
-          <input id="gateEmailInput" type="email" required placeholder="name@gmail.com" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-indigo-300 focus:outline-none" />
-        </div>
-        <div>
-          <label id="lblPassword" class="mb-1 block text-xs font-medium text-slate-300">Password</label>
-          <input id="gatePasswordInput" type="password" required minlength="6" placeholder="••••••••" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-indigo-300 focus:outline-none" />
-        </div>
-        <button id="gateAuthSubmitBtn" type="submit" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black shadow-lg shadow-indigo-500/20">
-          Login & Enter Store
-        </button>
-      </form>
+      
+<form id="gateAuthForm" class="space-y-3">
+  <div id="gateNameWrap" class="hidden">
+    <label id="lblDisplayName" class="mb-1 block text-xs font-medium text-slate-300">Name</label>
+    <input id="gateNameInput" type="text" placeholder="Your Gamer Name" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-indigo-300 focus:outline-none" />
+  </div>
+
+  <div>
+    <label id="lblEmail" class="mb-1 block text-xs font-medium text-slate-300">Email Address</label>
+    <input id="gateEmailInput" type="email" required placeholder="name@gmail.com" class="w-full rounded-xl border border-indigo-400/30 px-3.5 py-2.5 text-sm focus:border-indigo-300 focus:outline-none" />
+  </div>
+
+  <button id="gateAuthSubmitBtn" type="submit" class="vivid-btn w-full rounded-xl py-2.5 text-sm font-black shadow-lg shadow-indigo-500/20">
+    Continue with Email Link
+  </button>
+
+  <div class="flex items-center gap-3 py-1">
+    <div class="h-px flex-1 bg-indigo-400/20"></div>
+    <span class="text-xs text-slate-400">OR</span>
+    <div class="h-px flex-1 bg-indigo-400/20"></div>
+  </div>
+
+  <button id="googleAuthBtn" type="button" class="w-full rounded-xl border border-indigo-400/30 bg-white py-2.5 text-sm font-bold text-slate-900">
+    Continue with Google
+  </button>
+</form>
+
 
       <button id="gateResetBtn" type="button" class="mt-3 w-full text-center text-xs font-semibold text-indigo-300">
         Forgot password
