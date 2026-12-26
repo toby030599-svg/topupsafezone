@@ -2892,7 +2892,7 @@ if (!state.user?.uid) {
       grid.innerHTML = list.length ? list
         .map((pkg, index) => {
           const picked = state.selectedPkg && String(state.selectedPkg.id) === String(pkg.id);
-          const scale = list.length <= 1 ? 82 : Math.round(48 + (index / (list.length - 1)) * 42);
+          const scale = 72;
           const pkgArt = pkg.imageUrl;
                      return `
             <div class="relative">
