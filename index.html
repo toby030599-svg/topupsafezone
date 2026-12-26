@@ -3543,7 +3543,7 @@ const transactionId = "";
         sb.from("payment_methods").select("method,account_name,account_number,qr_url,logo_url,active").eq("active",true),
         sb.from("banners").select("id,title,subtitle,image_url,clean_image,active,created_at").eq("active",true).order("created_at",{ascending:false}).limit(10),
         sb.from("giveaway_posts").select("id,title,image_url,description,active,pinned,created_at").eq("active",true).order("pinned",{ascending:false}).order("created_at",{ascending:false}).limit(20)
-      ]);}
+      ]);
       if (g.error) throw g.error;
 if (p.error) throw p.error;
 if (pay.error) throw pay.error;
