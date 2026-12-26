@@ -3768,6 +3768,62 @@ function renderFavoritePackagesPage() {
 
   lucide.createIcons();
 }
+    async function loadSavedGameAccounts(uid) {
+  const list = $("savedAccountsList");
+  if (!list) return;
+
+  list.innerHTML = `
+    <div class="vivid-card rounded-2xl p-4 text-center text-xs text-slate-400">
+      Loading...
+    </div>
+  `;
+
+  if (!sb || !uid) return;
+
+  const { data, error } = await sb
+    .from("customer_saved_game_accounts")
+    .select("id,game,account_name,player_id,server_id,created_at")
+    .eq("user_id", uid)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Saved Accounts Load Error:", error);
+    list.innerHTML = `
+      <div class="vivid-card rounded-2xl p-4 text-center text-xs text-rose-300">
+        Saved Accounts ဖတ်မရပါ။
+      </div>
+    `;
+    return;
+  }
+
+  if (!data || !data.length) {
+    list.innerHTML = `
+      <div class="vivid-card rounded-2xl p-4 text-center text-xs text-slate-400">
+        Saved Accounts မရှိသေးပါ။
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = data.map(item => `
+    <div class="vivid-card rounded-2xl p-4 space-y-2">
+      <p class="text-sm font-bold text-white">
+        ${escapeHtml(item.account_name || "Game Account")}
+      </p>
+      <p class="text-xs text-slate-300">
+        Game: ${escapeHtml(item.game || "")}
+      </p>
+      <p class="text-xs text-slate-300">
+        Player ID: ${escapeHtml(item.player_id || "")}
+      </p>
+      <p class="text-xs text-slate-300">
+        Server ID: ${escapeHtml(item.server_id || "—")}
+      </p>
+    </div>
+  `).join("");
+
+  lucide.createIcons();
+    }
     async function loadAlerts() {
       const globalReq = sb.from("alerts").select("id,title,body,type,created_at,active").eq("active",true).order("created_at",{ascending:false}).limit(100);
       const personalReq = state.user
