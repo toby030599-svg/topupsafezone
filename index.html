@@ -4354,6 +4354,10 @@ $("browseGuestBtn").addEventListener("click", () => {
       renderSupportChatBox();
       navigateTo("view-chat");
     });
+    $("menuItemFavoritesBtn").addEventListener("click", () => {
+  renderFavoritePackagesPage();
+  navigateTo("view-favorites");
+});
     $("menuItemRulesBtn").addEventListener("click", () => {
       renderRulesPage();
       navigateTo("view-rules");
