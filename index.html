@@ -2015,10 +2015,12 @@ html.light-theme td {
       if (e.target === $("detailModal")) closeDetailModal();
     });
 
-    function playTapFeedback(el) {
-      if (!el) return;
-      el.classList.add("is-tapped");
-      setTimeout(() => el.classList.remove("is-tapped"), 140);
+function playTapFeedback(el) {
+  if (!el) return;
+  el.classList.add("is-tapped");
+  setTimeout(() => el.classList.remove("is-tapped"), 140);
+}
+
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
