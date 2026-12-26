@@ -3049,6 +3049,7 @@ async function loadSavedAccountsForOrder() {
       }
       state.orderQty = Math.max(1, Number(state.orderQty || 1));
       $("stepZoneIdWrap").classList.toggle("hidden", state.selectedServer.needsZone === false);
+     loadSavedAccountsForOrder();
       renderStepSummary();
       navigateTo("view-game-summary");
     }
