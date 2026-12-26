@@ -2896,7 +2896,7 @@ if (!state.user?.uid) {
           const pkgArt = pkg.imageUrl;
                      return `
             <div class="relative h-full">
-            <button type="button" data-pkg-id="${escapeHtml(pkg.id)}" class="step-pkg-card vivid-card relative flex flex-col overflow-hidden rounded-2xl text-left ${
+            <button type="button" data-pkg-id="${escapeHtml(pkg.id)}" class="step-pkg-card vivid-card relative flex h-full min-h-[132px] w-full flex-col overflow-hidden rounded-2xl text-left ${
               picked ? "is-picked" : ""
             }">
               <div class="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-indigo-950 via-[#1c133d] to-[#110c24]">
