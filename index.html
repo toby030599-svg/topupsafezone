@@ -2915,7 +2915,14 @@ if (!state.user?.uid) {
                 <p class="line-clamp-2 text-[11px] font-black leading-tight text-white">${escapeHtml(pkg.name)}</p>
                 <p class="mt-1.5 text-[11px] font-black text-indigo-300">${fmtKs(pkg.price)}</p>
               </div>
+            
+          </button>
+            <button type="button"
+              data-favorite-pkg-id="${escapeHtml(pkg.id)}"
+              class="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/70 text-lg shadow-lg">
+              ${state.favoritePackageIds.has(String(pkg.id)) ? "❤️" : "🤍"}
             </button>
+            </div>
           `;
         })
         .join("") : `<div class="vivid-card col-span-full rounded-2xl p-5 text-center text-xs text-slate-400">ဒီ Server / Category အတွက် Package မရှိသေးပါ။</div>`;
