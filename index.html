@@ -477,6 +477,96 @@ html.light-theme td {
   color: #17122b;
   border-color: rgba(79,70,229,.2);
 }
+    /* SAFEZONE SUPPORT TICKET UI */
+.ticket-panel {
+  background: linear-gradient(145deg,#17122e,#0e0b20);
+  border: 1px solid rgba(129,140,248,.48);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22);
+}
+.ticket-heading {
+  font-size: 16px;
+  font-weight: 900;
+  color: #c4b5fd;
+}
+.ticket-hint {
+  color: #c4c0dc;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.ticket-label {
+  display: block;
+  color: #ddd6fe;
+  font-size: 13px;
+  font-weight: 800;
+  margin: 10px 0 6px;
+}
+.ticket-field {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px !important;
+  border: 1px solid #7165b8 !important;
+  border-radius: 12px !important;
+  background: #090719 !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+.ticket-field::placeholder { color: #aaa3c8 !important; }
+.ticket-field:focus {
+  border-color: #a78bfa !important;
+  box-shadow: 0 0 0 3px #8b5cf633 !important;
+}
+.ticket-card {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #514779;
+  border-radius: 14px;
+  background: #100d22;
+  color: #fff;
+  text-align: left;
+}
+.ticket-card.selected {
+  border: 1.5px solid #a78bfa;
+  background: #29204b;
+}
+.ticket-status {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #31245a;
+  color: #ddd6fe;
+  font-size: 11px;
+  font-weight: 800;
+}
+.ticket-message {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid #514779;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.ticket-message.customer {
+  margin-right: 18px;
+  background: #282052;
+  color: #fff;
+}
+.ticket-message.admin {
+  margin-left: 18px;
+  background: #123047;
+  border-color: #28718b;
+  color: #e0f2fe;
+}
+.ticket-primary {
+  min-height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#7c3aed,#4f46e5);
+  color: white;
+  font-size: 14px;
+  font-weight: 900;
+}
   </style>
 </head>
 <body class="flex min-h-dvh flex-col">
@@ -1238,61 +1328,94 @@ html.light-theme td {
         <p id="supportDescBody3">• SafeZone Support Team မှ နေ့စဉ် ၂၄ နာရီ စစ်ဆေးဖြေရှင်းပေးနေပါသည်။</p>
       </div>
             <!-- SUPPORT TICKETS -->
-      <div class="vivid-card space-y-3 rounded-2xl p-4">
-        <div>
-          <h3 class="font-black text-indigo-300">🎫 Support Ticket</h3>
-          <p class="mt-1 text-[11px] text-slate-400">ပြဿနာရှိပါက Ticket ဖွင့်ပြီး Admin ထံ အကူအညီတောင်းနိုင်ပါသည်။</p>
-        </div>
+<div class="ticket-panel space-y-4">
+  <div>
+    <h3 id="ticketMainTitle" class="ticket-heading">🎧 Support Center</h3>
+    <p id="ticketMainHint" class="ticket-hint mt-1">
+      ပြဿနာရှိပါက Ticket ဖွင့်ပြီး Admin ထံ အကူအညီတောင်းနိုင်ပါသည်။
+    </p>
+  </div>
 
-        <form id="supportTicketForm" class="space-y-2">
-          <select id="supportTicketCategory" required class="w-full">
-            <option value="">အမျိုးအစား ရွေးချယ်ပါ</option>
-            <option value="Wallet / Deposit">Wallet / ငွေဖြည့်ခြင်း</option>
-            <option value="Game Top-up / Order">Game Top-up / Order</option>
-            <option value="Account / Login">Account / Login</option>
-            <option value="Payment">Payment</option>
-            <option value="Other">အခြားကိစ္စ</option>
-          </select>
-          <input id="supportTicketSubject" required maxlength="120"
-            placeholder="ပြဿနာ ခေါင်းစဉ်">
-          <textarea id="supportTicketDescription" required maxlength="3000"
-            rows="4" placeholder="ပြဿနာအသေးစိတ် ရေးပေးပါ..."></textarea>
-          <label class="block text-[11px] text-slate-400">
-            Screenshot (မဖြစ်မနေ မဟုတ်ပါ)
-            <input id="supportTicketFile" type="file"
-              accept="image/jpeg,image/png,image/webp" class="mt-2 w-full">
-          </label>
-          <button id="supportTicketSubmit" type="submit"
-            class="w-full rounded-xl bg-indigo-600 px-4 py-3 text-xs font-black text-white">
-            Ticket တင်မည်
-          </button>
-        </form>
-      </div>
+  <form id="supportTicketForm" class="space-y-2">
+    <label id="ticketCategoryLabel" class="ticket-label">ပြဿနာအမျိုးအစား</label>
+    <select id="supportTicketCategory" required class="ticket-field">
+      <option value="">အမျိုးအစား ရွေးချယ်ပါ</option>
+      <option value="Wallet / Deposit">Wallet / ငွေဖြည့်ခြင်း</option>
+      <option value="Game Top-up / Order">Game Top-up / Order</option>
+      <option value="Account / Login">Account / Login</option>
+      <option value="Payment">Payment</option>
+      <option value="Other">အခြားကိစ္စ</option>
+    </select>
 
-      <div class="vivid-card space-y-3 rounded-2xl p-4">
-        <h3 class="font-black text-indigo-300">📋 ကျွန်ုပ်၏ Support Tickets</h3>
-        <div id="supportTicketList" class="space-y-2"></div>
-      </div>
+    <label id="ticketSubjectLabel" class="ticket-label">ပြဿနာခေါင်းစဉ်</label>
+    <input id="supportTicketSubject" required maxlength="120"
+      class="ticket-field" placeholder="ပြဿနာခေါင်းစဉ်">
 
-      <div id="supportTicketDetail" class="vivid-card hidden space-y-3 rounded-2xl p-4">
-        <div>
-          <h3 id="supportTicketDetailTitle" class="font-black text-white"></h3>
-          <p id="supportTicketDetailStatus" class="mt-1 text-[11px] text-indigo-300"></p>
-        </div>
-        <div id="supportTicketDescriptionView"
-          class="rounded-xl bg-black/20 p-3 text-xs leading-relaxed text-slate-200"></div>
-        <a id="supportTicketScreenshot" class="hidden text-xs text-cyan-300 underline"
-          target="_blank" rel="noopener noreferrer">Screenshot ကြည့်ရန်</a>
-        <div id="supportTicketMessages" class="space-y-2"></div>
-        <form id="supportTicketReplyForm" class="space-y-2">
-          <textarea id="supportTicketReply" rows="2"
-            placeholder="Admin ထံ ပြန်စာပို့ရန်..."></textarea>
-          <button id="supportTicketReplyBtn" type="submit"
-            class="w-full rounded-xl bg-indigo-600 px-4 py-3 text-xs font-black text-white">
-            Reply ပို့မည်
-          </button>
-        </form>
-      </div>
+    <label id="ticketDescriptionLabel" class="ticket-label">ပြဿနာအသေးစိတ်</label>
+    <textarea id="supportTicketDescription" required maxlength="3000"
+      rows="4" class="ticket-field"
+      placeholder="ပြဿနာအသေးစိတ် ရေးပေးပါ..."></textarea>
+
+    <label id="ticketScreenshotLabel" class="ticket-label">
+      Screenshot (မဖြစ်မနေ မဟုတ်ပါ)
+    </label>
+    <input id="supportTicketFile" type="file"
+      accept="image/jpeg,image/png,image/webp" class="ticket-field">
+
+    <button id="supportTicketSubmit" type="submit"
+      class="ticket-primary w-full">
+      Ticket တင်မည်
+    </button>
+  </form>
+</div>
+
+<div class="ticket-panel space-y-3">
+  <h3 id="ticketListTitle" class="ticket-heading">
+    📋 ကျွန်ုပ်၏ တင်ထားသော Tickets
+  </h3>
+  <div id="supportTicketList" class="space-y-2"></div>
+</div>
+
+<div id="supportTicketDetail" class="ticket-panel hidden space-y-3">
+  <div>
+    <h3 id="supportTicketDetailTitle"
+      class="text-base font-black text-white"></h3>
+    <p id="supportTicketDetailStatus"
+      class="mt-2 text-sm text-violet-200"></p>
+  </div>
+
+  <div>
+    <p id="ticketProblemTitle" class="ticket-label">ပြဿနာအသေးစိတ်</p>
+    <div id="supportTicketDescriptionView"
+      class="ticket-message bg-black/30 text-white"></div>
+  </div>
+
+  <a id="supportTicketScreenshot"
+    class="hidden text-sm font-bold text-cyan-300 underline"
+    target="_blank" rel="noopener noreferrer">
+    Screenshot ကြည့်ရန်
+  </a>
+
+  <div>
+    <p id="ticketConversationTitle" class="ticket-label">
+      စကားပြောမှတ်တမ်း
+    </p>
+    <div id="supportTicketMessages" class="space-y-3"></div>
+  </div>
+
+  <form id="supportTicketReplyForm" class="space-y-2">
+    <label id="ticketReplyLabel" class="ticket-label">
+      Admin ထံ ပြန်စာပို့ရန်
+    </label>
+    <textarea id="supportTicketReply" rows="3"
+      class="ticket-field"
+      placeholder="စာပြန်ရေးပါ..."></textarea>
+    <button id="supportTicketReplyBtn" type="submit"
+      class="ticket-primary w-full">
+      Reply ပို့မည်
+    </button>
+  </form>
+</div>
     </section>
 
     <!-- FULL SCREEN PAGE: ADMIN CHAT -->
@@ -1880,6 +2003,33 @@ html.light-theme td {
         supportDescBody1: "• ငွေဖြည့်မှု ကြန့်ကြာခြင်း၊ Order ID မှားယွင်းခြင်း သို့မဟုတ် အကောင့်ဆိုင်ရာ အခက်အခဲများ ရှိပါက အထက်ပါ Official Telegram / Viber / Facebook Link များမှတစ်ဆင့် Admin ထံ ဆက်သွယ်နိုင်ပါသည်။",
         supportDescBody2: "• အမြန်ဆုံး စစ်ဆေးပေးနိုင်ရန် ဆက်သွယ်သည့်အခါ သင်၏ Gmail၊ Player ID နှင့် ငွေလွှဲပြေစာ (Screenshot) ကို တစ်ပါတည်း ပေးပို့ပေးပါ။",
         supportDescBody3: "• SafeZone Support Team မှ နေ့စဉ် ၂၄ နာရီ စစ်ဆေးဖြေရှင်းပေးနေပါသည်။",
+       ticketMainTitle: "🎧 Support Center",
+ticketMainHint: "ပြဿနာရှိပါက Ticket ဖွင့်ပြီး Admin ထံ အကူအညီတောင်းနိုင်ပါသည်။",
+ticketCategory: "ပြဿနာအမျိုးအစား",
+ticketSubject: "ပြဿနာခေါင်းစဉ်",
+ticketDescription: "ပြဿနာအသေးစိတ်",
+ticketScreenshot: "Screenshot (မဖြစ်မနေ မဟုတ်ပါ)",
+ticketSubmit: "Ticket တင်မည်",
+ticketSubmitting: "တင်နေပါသည်...",
+ticketListTitle: "📋 ကျွန်ုပ်၏ တင်ထားသော Tickets",
+ticketEmpty: "Ticket မရှိသေးပါ။",
+ticketProblem: "ပြဿနာအသေးစိတ်",
+ticketConversation: "စကားပြောမှတ်တမ်း",
+ticketReply: "Admin ထံ ပြန်စာပို့ရန်",
+ticketReplyPlaceholder: "စာပြန်ရေးပါ...",
+ticketReplySend: "Reply ပို့မည်",
+ticketNoReply: "Admin Reply မရှိသေးပါ။",
+ticketClosed: "ဤ Ticket ကို ပိတ်ထားပါသည်။",
+ticketStatusLabel: "အခြေအနေ",
+ticketStatusOpen: "ဖွင့်ထားသည်",
+ticketStatusProgress: "စစ်ဆေးနေသည်",
+ticketStatusWaiting: "Customer ပြန်စာစောင့်နေသည်",
+ticketStatusResolved: "ဖြေရှင်းပြီး",
+ticketStatusClosed: "ပိတ်ပြီး",
+ticketYou: "သင်",
+ticketAdmin: "Admin 2",
+ticketSent: "Ticket တင်ပြီးပါပြီ။",
+ticketReplySent: "Reply ပို့ပြီးပါပြီ။",
         adminChatTitle: "Admin Chat",
         directChat: "Direct Chat with Admin",
         chatPlaceholder: "Admin ထံ စာပို့ရန်...",
@@ -2035,6 +2185,33 @@ html.light-theme td {
         supportDescBody1: "• For delayed top-ups, wrong Order IDs, or account issues, reach out to Admin via our official Telegram, Viber, or Facebook links above.",
         supportDescBody2: "• For faster verification, please include your Gmail, Player ID, and payment screenshot when contacting support.",
         supportDescBody3: "• SafeZone Support Team assists customers 24/7.",
+       ticketMainTitle: "🎧 Support Center",
+ticketMainHint: "Create a ticket to get help from our Admin team.",
+ticketCategory: "Issue Category",
+ticketSubject: "Issue Subject",
+ticketDescription: "Issue Details",
+ticketScreenshot: "Screenshot (Optional)",
+ticketSubmit: "Submit Ticket",
+ticketSubmitting: "Submitting...",
+ticketListTitle: "📋 My Support Tickets",
+ticketEmpty: "No support tickets yet.",
+ticketProblem: "Issue Details",
+ticketConversation: "Conversation",
+ticketReply: "Reply to Admin",
+ticketReplyPlaceholder: "Write your reply...",
+ticketReplySend: "Send Reply",
+ticketNoReply: "No Admin reply yet.",
+ticketClosed: "This ticket is closed.",
+ticketStatusLabel: "Status",
+ticketStatusOpen: "Open",
+ticketStatusProgress: "In Progress",
+ticketStatusWaiting: "Waiting for Customer",
+ticketStatusResolved: "Resolved",
+ticketStatusClosed: "Closed",
+ticketYou: "You",
+ticketAdmin: "Admin 2",
+ticketSent: "Ticket submitted successfully.",
+ticketReplySent: "Reply sent successfully.",
         adminChatTitle: "Admin Chat",
         directChat: "Direct Chat with Admin",
         chatPlaceholder: "Send a message to Admin...",
@@ -2622,7 +2799,39 @@ if (passwordLabel) passwordLabel.textContent = t("lblPassword");
       $("menuItemRulesSub").textContent = t("menuRulesSub");
       $("menuLogoutText").textContent = t("logoutText");
       $("footerRightsText").textContent = t("rightsText");
+const ticketTextIds = {
+  ticketMainTitle: "ticketMainTitle",
+  ticketMainHint: "ticketMainHint",
+  ticketCategoryLabel: "ticketCategory",
+  ticketSubjectLabel: "ticketSubject",
+  ticketDescriptionLabel: "ticketDescription",
+  ticketScreenshotLabel: "ticketScreenshot",
+  ticketListTitle: "ticketListTitle",
+  ticketProblemTitle: "ticketProblem",
+  ticketConversationTitle: "ticketConversation",
+  ticketReplyLabel: "ticketReply"
+};
 
+Object.entries(ticketTextIds).forEach(([id,key]) => {
+  const el = $(id);
+  if (el) el.textContent = t(key);
+});
+
+$("supportTicketSubject").placeholder = t("ticketSubject");
+$("supportTicketDescription").placeholder = t("ticketDescription");
+$("supportTicketReply").placeholder = t("ticketReplyPlaceholder");
+$("supportTicketSubmit").textContent = t("ticketSubmit");
+$("supportTicketReplyBtn").textContent = t("ticketReplySend");
+
+$("supportTicketCategory").innerHTML = `
+  <option value="">${state.lang === "en" ? "Select category" : "အမျိုးအစား ရွေးချယ်ပါ"}</option>
+  <option value="Wallet / Deposit">Wallet / Deposit</option>
+  <option value="Game Top-up / Order">Game Top-up / Order</option>
+  <option value="Account / Login">Account / Login</option>
+  <option value="Payment">Payment</option>
+  <option value="Other">${state.lang === "en" ? "Other" : "အခြားကိစ္စ"}</option>
+`;
+      
       applyTheme(state.theme);
       renderBalancesAndProfile();
       renderHomeTopGames();
@@ -3761,119 +3970,120 @@ const transactionId = "";
 
       lucide.createIcons();
     }
-    async function renderSupportTickets() {
-      const list = $("supportTicketList");
-      if (!list) return;
+    
+        async function renderSupportTickets() {
+  const list = $("supportTicketList");
+  if (!list) return;
 
-      const tickets = state.supportTickets || [];
-      const selectedId = state.selectedSupportTicketId;
+  const tickets = state.supportTickets || [];
 
-      if (selectedId && !tickets.some(x => x.id === selectedId)) {
-        state.selectedSupportTicketId = null;
-      }
+  if (
+    state.selectedSupportTicketId &&
+    !tickets.some(x => x.id === state.selectedSupportTicketId)
+  ) {
+    state.selectedSupportTicketId = null;
+  }
 
-      if (!state.selectedSupportTicketId && tickets.length) {
-        state.selectedSupportTicketId = tickets[0].id;
-      }
+  if (!state.selectedSupportTicketId && tickets.length) {
+    state.selectedSupportTicketId = tickets[0].id;
+  }
 
-      list.innerHTML = tickets.map(ticket => {
-        const status = {
-          open: "ဖွင့်ထားသည်",
-          in_progress: "စစ်ဆေးနေသည်",
-          waiting_customer: "Customer ပြန်စာစောင့်နေသည်",
-          resolved: "ဖြေရှင်းပြီး",
-          closed: "ပိတ်ပြီး"
-        }[ticket.status] || ticket.status;
+  const statusText = {
+    open: t("ticketStatusOpen"),
+    in_progress: t("ticketStatusProgress"),
+    waiting_customer: t("ticketStatusWaiting"),
+    resolved: t("ticketStatusResolved"),
+    closed: t("ticketStatusClosed")
+  };
 
-        return `
-          <button type="button"
-            data-support-ticket="${escapeHtml(ticket.id)}"
-            class="w-full rounded-xl border p-3 text-left ${
-              state.selectedSupportTicketId === ticket.id
-                ? "border-indigo-400 bg-indigo-950/60"
-                : "border-indigo-400/20 bg-black/20"
-            }">
-            <div class="flex items-center justify-between gap-2">
-              <b class="text-xs text-white">#${escapeHtml(ticket.ticket_number)}</b>
-              <span class="text-[10px] text-cyan-300">${escapeHtml(status)}</span>
-            </div>
-            <p class="mt-1 text-xs text-slate-200">${escapeHtml(ticket.subject)}</p>
-            <p class="mt-1 text-[10px] text-slate-500">${new Date(ticket.created_at).toLocaleString()}</p>
-          </button>
-        `;
-      }).join("") || `<p class="text-xs text-slate-400">Ticket မရှိသေးပါ။</p>`;
+  list.innerHTML = tickets.map(ticket => `
+    <button type="button"
+      data-support-ticket="${escapeHtml(ticket.id)}"
+      class="ticket-card ${state.selectedSupportTicketId === ticket.id ? "selected" : ""}">
+      <div class="flex items-center justify-between gap-2">
+        <b class="text-sm">#${escapeHtml(ticket.ticket_number)}</b>
+        <span class="ticket-status">
+          ${escapeHtml(statusText[ticket.status] || ticket.status)}
+        </span>
+      </div>
+      <p class="mt-2 text-sm font-bold text-white">
+        ${escapeHtml(ticket.subject)}
+      </p>
+      <p class="mt-1 text-xs text-slate-300">
+        ${escapeHtml(ticket.category)} · ${new Date(ticket.created_at).toLocaleString()}
+      </p>
+    </button>
+  `).join("") || `
+    <p class="ticket-hint">${t("ticketEmpty")}</p>
+  `;
 
-      const ticket = tickets.find(x => x.id === state.selectedSupportTicketId);
-      const detail = $("supportTicketDetail");
+  const ticket = tickets.find(x => x.id === state.selectedSupportTicketId);
+  const detail = $("supportTicketDetail");
 
-      if (!ticket) {
-        detail.classList.add("hidden");
-        return;
-      }
+  if (!ticket) {
+    detail.classList.add("hidden");
+    return;
+  }
 
-      detail.classList.remove("hidden");
+  detail.classList.remove("hidden");
 
-      const status = {
-        open: "ဖွင့်ထားသည်",
-        in_progress: "စစ်ဆေးနေသည်",
-        waiting_customer: "Customer ပြန်စာစောင့်နေသည်",
-        resolved: "ဖြေရှင်းပြီး",
-        closed: "ပိတ်ပြီး"
-      }[ticket.status] || ticket.status;
+  $("supportTicketDetailTitle").textContent =
+    "#" + ticket.ticket_number + " · " + ticket.subject;
 
-      $("supportTicketDetailTitle").textContent =
-        "#" + ticket.ticket_number + " · " + ticket.subject;
+  $("supportTicketDetailStatus").textContent =
+    t("ticketStatusLabel") + ": " +
+    (statusText[ticket.status] || ticket.status);
 
-      $("supportTicketDetailStatus").textContent =
-        "အခြေအနေ: " + status + " · " + ticket.category;
+  $("supportTicketDescriptionView").textContent =
+    ticket.description || "";
 
-      $("supportTicketDescriptionView").textContent =
-        ticket.description || "";
+  const shot = $("supportTicketScreenshot");
 
-      const shot = $("supportTicketScreenshot");
+  if (ticket.screenshot_path) {
+    if (shot.dataset.path !== ticket.screenshot_path) {
       shot.classList.add("hidden");
-      shot.removeAttribute("href");
+      const { data } = await sb.storage
+        .from("support-attachments")
+        .createSignedUrl(ticket.screenshot_path, 600);
 
-      if (ticket.screenshot_path) {
-        const { data } = await sb.storage
-          .from("support-attachments")
-          .createSignedUrl(ticket.screenshot_path, 600);
-
-        if (data?.signedUrl) {
-          shot.href = data.signedUrl;
-          shot.classList.remove("hidden");
-        }
-      }
-
-      const messages = state.supportTicketMessages.filter(
-        x => x.ticket_id === ticket.id
-      );
-
-      $("supportTicketMessages").innerHTML = messages.map(m => `
-        <div class="rounded-xl p-3 text-xs ${
-          m.sender_role === "customer"
-            ? "mr-5 bg-indigo-600/30 text-white"
-            : "ml-5 bg-indigo-950/80 text-indigo-100"
-        }">
-          <b>${m.sender_role === "customer" ? "သင်" : "Admin 2"}</b>
-          <p class="mt-1 whitespace-pre-wrap break-words">${escapeHtml(m.message)}</p>
-          <small class="mt-1 block text-[10px] text-slate-400">
-            ${new Date(m.created_at).toLocaleString()}
-          </small>
-        </div>
-      `).join("") || `<p class="text-[11px] text-slate-500">Admin Reply မရှိသေးပါ။</p>`;
-
-      const canReply = !["resolved", "closed"].includes(ticket.status);
-      $("supportTicketReply").disabled = !canReply;
-      $("supportTicketReplyBtn").disabled = !canReply;
-      $("supportTicketReplyBtn").classList.toggle("opacity-40", !canReply);
-
-      if (!canReply) {
-        $("supportTicketReply").placeholder = "ဤ Ticket ကို ပိတ်ထားပါသည်။";
-      } else {
-        $("supportTicketReply").placeholder = "Admin ထံ ပြန်စာပို့ရန်...";
+      if (data?.signedUrl) {
+        shot.href = data.signedUrl;
+        shot.dataset.path = ticket.screenshot_path;
+        shot.classList.remove("hidden");
       }
     }
+  } else {
+    shot.classList.add("hidden");
+    shot.removeAttribute("href");
+    delete shot.dataset.path;
+  }
+
+  const messages = state.supportTicketMessages.filter(
+    x => x.ticket_id === ticket.id
+  );
+
+  const messageBox = $("supportTicketMessages");
+  const nearBottom =
+    messageBox.scrollHeight - messageBox.scrollTop - messageBox.clientHeight < 80;
+
+  messageBox.innerHTML = messages.map(m => `
+    <div class="ticket-message ${m.sender_role === "customer" ? "customer" : "admin"}">
+      <b>${m.sender_role === "customer" ? t("ticketYou") : t("ticketAdmin")}</b>
+      <p class="mt-1 whitespace-pre-wrap">${escapeHtml(m.message)}</p>
+      <small class="mt-2 block text-xs opacity-70">
+        ${new Date(m.created_at).toLocaleString()}
+      </small>
+    </div>
+  `).join("") || `<p class="ticket-hint">${t("ticketNoReply")}</p>`;
+
+  if (nearBottom) messageBox.scrollTop = messageBox.scrollHeight;
+
+  const canReply = !["resolved", "closed"].includes(ticket.status);
+  $("supportTicketReply").disabled = !canReply;
+  $("supportTicketReplyBtn").disabled = !canReply;
+  $("supportTicketReply").placeholder =
+    canReply ? t("ticketReplyPlaceholder") : t("ticketClosed");
+        }
     function renderSupportAndAlerts() {
       const c = state.contacts || {};
       const links = [
@@ -4422,6 +4632,42 @@ renderSupportChatBox();
   await renderSupportTickets();
   const reload = () => attachUserSubs(uid).catch(e => console.error(e));
 
+const ticketRealtime = async (table, payload) => {
+  const row = payload.new || payload.old;
+  if (!row) return;
+
+  if (table === "support_tickets") {
+    if (payload.eventType === "DELETE") {
+      state.supportTickets =
+        state.supportTickets.filter(x => x.id !== row.id);
+    } else {
+      const index = state.supportTickets.findIndex(x => x.id === row.id);
+      if (index >= 0) {
+        state.supportTickets[index] = {
+          ...state.supportTickets[index],
+          ...row
+        };
+      } else {
+        state.supportTickets.unshift(row);
+      }
+    }
+  }
+
+  if (table === "support_ticket_messages") {
+    if (payload.eventType === "DELETE") {
+      state.supportTicketMessages =
+        state.supportTicketMessages.filter(x => x.id !== row.id);
+    } else if (!state.supportTicketMessages.some(x => x.id === row.id)) {
+      state.supportTicketMessages.push(row);
+      state.supportTicketMessages.sort(
+        (a,b) => new Date(a.created_at) - new Date(b.created_at)
+      );
+    }
+  }
+
+  await renderSupportTickets();
+};
+
   for (const table of [
     "profiles",
     "wallets",
@@ -4447,8 +4693,10 @@ renderSupportChatBox();
             : `user_id=eq.${uid}`
         },
         table === "profiles"
-          ? () => refreshCustomerSession(uid).catch(e => console.error(e))
-          : reload
+  ? () => refreshCustomerSession(uid).catch(e => console.error(e))
+  : (table === "support_tickets" || table === "support_ticket_messages")
+    ? payload => ticketRealtime(table, payload).catch(e => console.error(e))
+    : reload
       )
       .subscribe();
 
@@ -5148,25 +5396,25 @@ $("browseGuestBtn").addEventListener("click", () => {
         }
 
         const { data, error } = await sb
-          .from("support_tickets")
-          .insert({
-            user_id: state.user.uid,
-            category,
-            subject,
-            description,
-            screenshot_path,
-            status: "open"
-          })
-          .select("*")
-          .single();
+  .from("support_ticket_messages")
+  .insert({
+    ticket_id: ticket.id,
+    user_id: state.user.uid,
+    sender_role: "customer",
+    sender_id: state.user.uid,
+    message
+  })
+  .select("*")
+  .single();
 
         if (error) throw error;
 
-        state.selectedSupportTicketId = data.id;
-        e.target.reset();
+        state.supportTickets.unshift(data);
+state.selectedSupportTicketId = data.id;
+e.target.reset();
 
-        await attachUserSubs(state.user.uid);
-        showToast("Ticket #" + data.ticket_number + " တင်ပြီးပါပြီ။");
+await renderSupportTickets();
+showToast("Ticket #" + data.ticket_number + " " + t("ticketSent"));
 
       } catch (err) {
         showToast(err.message || "Ticket တင်မရပါ။", true);
@@ -5207,8 +5455,13 @@ $("browseGuestBtn").addEventListener("click", () => {
         if (error) throw error;
 
         $("supportTicketReply").value = "";
-        await attachUserSubs(state.user.uid);
-        showToast("Reply ပို့ပြီးပါပြီ။");
+
+if (!state.supportTicketMessages.some(x => x.id === data.id)) {
+  state.supportTicketMessages.push(data);
+}
+
+await renderSupportTickets();
+showToast(t("ticketReplySent"));
 
       } catch (err) {
         showToast(err.message || "Reply ပို့မရပါ။", true);
