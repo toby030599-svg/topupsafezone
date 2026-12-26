@@ -4328,6 +4328,7 @@ $("browseGuestBtn").addEventListener("click", () => {
     });
 
     $("menuLogoutBtn").addEventListener("click", async () => {
+      localStorage.removeItem("sz_last_view_stack");
       if (sb) await sb.auth.signOut();
       exitToAuthGate();
       showToast(state.lang === "en" ? "Logged out." : "Log Out ထွက်ပြီးပါပြီ။");
