@@ -3831,6 +3831,33 @@ function renderFavoritePackagesPage() {
 
   lucide.createIcons();
     }
+    async function deleteSavedGameAccount(id) {
+  const uid = state.user?.uid;
+
+  if (!uid || !id) {
+    showToast("Account ဖျက်မရပါ။", true);
+    return;
+  }
+
+  if (!confirm("ဒီ Game Account ကို ဖျက်မှာ သေချာပါသလား။")) {
+    return;
+  }
+
+  const { error } = await sb
+    .from("customer_saved_game_accounts")
+    .delete()
+    .eq("id", id)
+    .eq("user_id", uid);
+
+  if (error) {
+    console.error("Delete Saved Account Error:", error);
+    showToast("Account ဖျက်မရပါ။", true);
+    return;
+  }
+
+  await loadSavedGameAccounts(uid);
+  showToast("Game Account ဖျက်ပြီးပါပြီ။");
+    }
     async function saveSavedGameAccount() {
   const uid = state.user?.uid;
   if (!uid) {
