@@ -3585,7 +3585,7 @@ if (gw.error) throw gw.error;
       
       state.games = (g.data || []).map(x=>({ ...x, key:x.key, title:x.title, needsZone:x.needs_zone, imageUrl:x.image_url, ctaMy:x.cta_my, ctaEn:x.cta_en }));
       state.packages = {};
-      (p.data || []).forEach(x=>{ (state.packages[x.game_key] ||= []).push({ id:x.id, serverKey:x.server_key || "global-server", name:x.name, price:Number(x.price), imageUrl:x.image_url || "" }); });
+            (p.data || []).forEach(x=>{ (state.packages[x.game_key] ||= []).push({ id:x.id, gameKey:x.game_key, serverKey:x.server_key || "global-server", name:x.name, price:Number(x.price), imageUrl:x.image_url || "" }); });
       Object.values(state.packages).forEach(list => list.sort((a,b)=>Number(a.price||0)-Number(b.price||0)));
 
       
