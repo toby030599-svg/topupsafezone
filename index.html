@@ -3785,9 +3785,10 @@ $("gateAuthForm").addEventListener("submit", async (e) => {
         email,
         password,
         options: {
-          data: {
-            display_name: name || email.split("@")[0]
-          }
+  emailRedirectTo: "https://toby030599-svg.github.io/topupsafezone/",
+  data: {
+    display_name: name || email.split("@")[0]
+  }
         }
       });
 
