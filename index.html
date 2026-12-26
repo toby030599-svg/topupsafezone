@@ -1976,7 +1976,9 @@ html.light-theme td {
       rules: [...DEFAULT_RULES_ITEMS.my],
       maintenance: { active: false, message: "" },
       authMode: "login",
-      userUnsubs: []
+      userUnsubs: [],
+      favoritePackageIds: new Set()
+      
     };
 
     const $ = (id) => document.getElementById(id);
