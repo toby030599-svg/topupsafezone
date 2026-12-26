@@ -3819,6 +3819,13 @@ function renderFavoritePackagesPage() {
       <p class="text-xs text-slate-300">
         Server ID: ${escapeHtml(item.server_id || "—")}
       </p>
+      <button
+  type="button"
+  data-delete-saved-account="${escapeHtml(item.id)}"
+  class="w-full rounded-xl bg-rose-500/15 py-2 text-xs font-bold text-rose-300">
+  <i data-lucide="trash-2" class="mr-1 inline h-3.5 w-3.5"></i>
+  Delete Account
+</button>
     </div>
   `).join("");
 
