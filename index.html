@@ -3758,84 +3758,77 @@ if (sb) {
 }
 
 
-    function applyAuthModeUI(mode) {
-      state.authMode = mode;
-      const isCreate = mode === "create";
-      $("gateNameWrap").classList.toggle("hidden", !isCreate);
-      $("gateResetBtn").classList.toggle("hidden", isCreate);
-      $("gateAuthSubmitBtn").textContent = isCreate ? t("btnCreateEnter") : t("btnLoginEnter");
-      $("modeLoginBtn").textContent = t("modeLogin");
-      $("modeCreateBtn").textContent = t("modeCreate");
-      $("modeLoginBtn").className = !isCreate
-        ? "vivid-btn rounded-xl py-2 text-xs font-extrabold"
-        : "rounded-xl py-2 text-xs font-semibold text-slate-300";
-      $("modeCreateBtn").className = isCreate
-        ? "vivid-btn rounded-xl py-2 text-xs font-extrabold"
-        : "rounded-xl py-2 text-xs font-semibold text-slate-300";
-    }
+    
+function applyAuthModeUI(mode) {
+  state.authMode = mode;
+}
 
-    $("modeLoginBtn").addEventListener("click", () => applyAuthModeUI("login"));
-    $("modeCreateBtn").addEventListener("click", () => applyAuthModeUI("create"));
+// Hide old Login / Signup / Password Reset controls
+$("modeLoginBtn")?.classList.add("hidden");
+$("modeCreateBtn")?.classList.add("hidden");
+$("gateResetBtn")?.classList.add("hidden");
+$("gateNameWrap")?.classList.add("hidden");
 
- 
+$("gateAuthSubmitBtn").textContent = "Continue with Email Link";
+
+// Email Magic Link
 $("gateAuthForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
   if (!sb) {
-    return showToast("Supabase URL နှင့် Anon Key မထည့်ရသေးပါ။", true);
+    return showToast("Supabase configuration မရှိပါ။", true);
   }
 
   const email = $("gateEmailInput").value.trim();
-  const password = $("gatePasswordInput").value;
-  const name = $("gateNameInput").value.trim();
+
+  if (!email) {
+    return showToast("Email ထည့်ပေးပါ။", true);
+  }
 
   try {
-    if (state.authMode === "create") {
-      const { data, error } = await sb.auth.signUp({
-        email,
-        password,
-        options: {
-  emailRedirectTo: "https://toby030599-svg.github.io/topupsafezone/",
-  data: {
-    display_name: name || email.split("@")[0]
-  }
+    const { error } = await sb.auth.signInWithOtp({
+      email,
+      options: {
+        emailRedirectTo: "https://toby030599-svg.github.io/topupsafezone/",
+        shouldCreateUser: true,
+        data: {
+          display_name: email.split("@")[0]
         }
-      });
-
-      if (error) throw error;
-
-      if (!data.session) {
-        showToast(
-          "အကောင့်ဖွင့်ပြီးပါပြီ။ သင့် Email ထဲသို့ ပို့ထားသော Verification Link ကို နှိပ်ပြီး အတည်ပြုပေးပါ။ ပြီးလျှင် Admin 2 Approval ကို စောင့်ဆိုင်းနိုင်ပါသည်။"
-        );
-        return;
       }
+    });
 
-      showToast("အကောင့်ဖွင့်ပြီးပါပြီ။ Admin 2 Approval ကို စောင့်ဆိုင်းပါ။");
+    if (error) throw error;
 
-    } else {
-      const { data, error } = await sb.auth.signInWithPassword({
-        email,
-        password
-      });
-
-      if (error) throw error;
-
-      showToast("Login ဝင်ပြီးပါပြီ။ အကောင့်အခြေအနေကို စစ်ဆေးနေပါသည်။");
-    }
+    showToast(
+      "Login Link ကို Email သို့ ပို့ပြီးပါပြီ။ Email ထဲက Link ကိုနှိပ်ပြီး ဝင်ရောက်ပါ။"
+    );
 
   } catch (err) {
-    showToast(err.message || "Auth error", true);
+    showToast(err.message || "Email Login Error", true);
   }
 });
 
+// Google Login
+$("googleAuthBtn").addEventListener("click", async () => {
+  if (!sb) {
+    return showToast("Supabase configuration မရှိပါ။", true);
+  }
 
-
-    $("gateResetBtn").addEventListener("click", async () => {
-      if(!sb) return showToast("Supabase configuration မထည့်ရသေးပါ။",true);
-      const email=$("gateEmailInput").value.trim(); if(!email) return showToast("Gmail အရင်ထည့်ပါ။",true);
-      try{const {error}=await sb.auth.resetPasswordForEmail(email);if(error)throw error;showToast("Password reset link ပို့ပြီးပါပြီ။");}catch(err){showToast(err.message||"Reset error",true);}
+  try {
+    const { error } = await sb.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: "https://toby030599-svg.github.io/topupsafezone/"
+      }
     });
+
+    if (error) throw error;
+
+  } catch (err) {
+    showToast(err.message || "Google Login Error", true);
+  }
+});
+
 
     document.querySelectorAll(".topup-filter-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
