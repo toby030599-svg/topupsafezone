@@ -3824,6 +3824,46 @@ function renderFavoritePackagesPage() {
 
   lucide.createIcons();
     }
+    async function saveSavedGameAccount() {
+  const uid = state.user?.uid;
+  if (!uid) {
+    showToast("Login ဝင်ထားရန် လိုအပ်ပါတယ်။", true);
+    return;
+  }
+
+  const game = $("savedAccountGame").value;
+  const accountName = $("savedAccountName").value.trim();
+  const playerId = $("savedAccountPlayerId").value.trim();
+  const serverId = $("savedAccountServerId").value.trim();
+
+  if (!game || !accountName || !playerId) {
+    showToast("Game, Account Name နဲ့ Player ID ဖြည့်ပါ။", true);
+    return;
+  }
+
+  const { error } = await sb
+    .from("customer_saved_game_accounts")
+    .insert({
+      user_id: uid,
+      game: game,
+      account_name: accountName,
+      player_id: playerId,
+      server_id: serverId
+    });
+
+  if (error) {
+    console.error("Saved Account Save Error:", error);
+    showToast("Account သိမ်းမရပါ။", true);
+    return;
+  }
+
+  $("savedAccountName").value = "";
+  $("savedAccountPlayerId").value = "";
+  $("savedAccountServerId").value = "";
+
+  await loadSavedGameAccounts(uid);
+  showToast("Game Account သိမ်းဆည်းပြီးပါပြီ။");
+    }
     async function loadAlerts() {
       const globalReq = sb.from("alerts").select("id,title,body,type,created_at,active").eq("active",true).order("created_at",{ascending:false}).limit(100);
       const personalReq = state.user
