@@ -1392,7 +1392,32 @@ html.light-theme td {
         </div>
       </div>
     </section>
-    
+    <!-- FULL SCREEN PAGE: SAVED ACCOUNTS -->
+<section id="view-saved-accounts" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
+  <div class="flex items-center justify-between">
+    <button type="button" class="step-back-btn nav-pill-btn">
+      <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+      <span class="lbl-back">Back</span>
+    </button>
+    <h2 class="text-base font-extrabold text-white">Saved Game Accounts</h2>
+  </div>
+
+  <div class="vivid-card space-y-3 rounded-2xl p-4">
+    <h3 class="font-bold text-white">Add Game Account</h3>
+    <input id="savedAccountName" type="text" placeholder="Account Name" class="w-full rounded-xl px-3 py-3 text-xs">
+    <input id="savedAccountPlayerId" type="text" placeholder="Player ID" class="w-full rounded-xl px-3 py-3 text-xs">
+    <input id="savedAccountServerId" type="text" placeholder="Zone / Server ID" class="w-full rounded-xl px-3 py-3 text-xs">
+    <button id="savedAccountSaveBtn" type="button" class="w-full rounded-xl bg-emerald-500 py-3 font-bold text-white">
+      Save Account
+    </button>
+  </div>
+
+  <div id="savedAccountsList" class="space-y-2">
+    <div class="vivid-card rounded-2xl p-4 text-center text-xs text-slate-400">
+      Saved Accounts မရှိသေးပါ။
+    </div>
+  </div>
+</section>
     <!-- FULL SCREEN PAGE: MENU -->
     <section id="view-menu" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
       <div class="flex items-center justify-between">
