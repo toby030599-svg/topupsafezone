@@ -4101,6 +4101,10 @@ $("googleAuthBtn").addEventListener("click", async () => {
       });
     });
 
+$("browseGuestBtn").addEventListener("click", () => {
+  enterGuestStoreShell();
+});
+    
     $("cardWalletBtn").addEventListener("click", () => navigateTo("view-topup"));
     $("cardOrdersBtn").addEventListener("click", () => {
       renderTrackOrdersPage();
