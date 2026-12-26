@@ -3597,6 +3597,69 @@ applyImgSlot($("waveLogoImg"), $("waveLogoPlaceholder"), DEFAULT_IMAGES.waveLogo
       const activeGiveaway=(gw.data||[])[0]; state.giveaway=activeGiveaway?{enabled:true,title:activeGiveaway.title,details:activeGiveaway.description,imageUrl:activeGiveaway.image_url||"",history:[] }:{enabled:false,title:"",details:"",imageUrl:"",history:[]}; renderGiveawayPage();
       renderHomeTopGames(); renderAllGamesCatalog(); renderStepPackages();
     }
+        async function loadFavoritePackages(uid) {
+      state.favoritePackageIds = new Set();
+      if (!sb || !uid) return;
+
+      const { data, error } = await sb
+        .from("customer_favorite_packages")
+        .select("package_id")
+        .eq("user_id", uid);
+
+      if (error) {
+        console.error("Favorite load error:", error);
+        return;
+      }
+
+      state.favoritePackageIds = new Set(
+        (data || []).map(x => String(x.package_id))
+      );
+    }
+
+    async function toggleFavoritePackage(packageId) {
+      const uid = state.user?.uid;
+      if (!uid) {
+        showToast("Favorite သိမ်းရန် Login ဝင်ပါ။", true);
+        return;
+      }
+
+      const id = String(packageId);
+      const wasFavorite = state.favoritePackageIds.has(id);
+
+      if (wasFavorite) {
+        state.favoritePackageIds.delete(id);
+      } else {
+        state.favoritePackageIds.add(id);
+      }
+
+      renderStepPackages();
+
+      const { error } = wasFavorite
+        ? await sb.from("customer_favorite_packages")
+            .delete()
+            .eq("user_id", uid)
+            .eq("package_id", id)
+        : await sb.from("customer_favorite_packages")
+            .insert({ user_id: uid, package_id: id });
+
+      if (error) {
+        if (wasFavorite) {
+          state.favoritePackageIds.add(id);
+        } else {
+          state.favoritePackageIds.delete(id);
+        }
+
+        renderStepPackages();
+        console.error("Favorite save error:", error);
+        showToast("Favorite သိမ်းဆည်းမှု မအောင်မြင်ပါ။", true);
+        return;
+      }
+
+      showToast(wasFavorite
+        ? "Favorite မှ ဖယ်ရှားပြီးပါပြီ။"
+        : "Favorite သိမ်းဆည်းပြီးပါပြီ။"
+      );
+    }
 
     async function loadAlerts() {
       const globalReq = sb.from("alerts").select("id,title,body,type,created_at,active").eq("active",true).order("created_at",{ascending:false}).limit(100);
