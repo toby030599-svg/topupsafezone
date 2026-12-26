@@ -3622,8 +3622,8 @@ async function attachUserSubs(uid) {
 
   state.profile = {
     uid,
-    displayName: profile.display_name || state.user.email?.split("@")[0] || "Gamer",
-    email: state.user.email || "",
+    displayName: profile.display_name || state.user?.email?.split("@")[0] || "Gamer",
+email: state.user?.email || "",
     walletBalance: 0,
     status
   };
