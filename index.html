@@ -1237,6 +1237,62 @@ html.light-theme td {
         <p id="supportDescBody2">• အမြန်ဆုံး စစ်ဆေးပေးနိုင်ရန် ဆက်သွယ်သည့်အခါ သင်၏ Gmail၊ Player ID နှင့် ငွေလွှဲပြေစာ (Screenshot) ကို တစ်ပါတည်း ပေးပို့ပေးပါ။</p>
         <p id="supportDescBody3">• SafeZone Support Team မှ နေ့စဉ် ၂၄ နာရီ စစ်ဆေးဖြေရှင်းပေးနေပါသည်။</p>
       </div>
+            <!-- SUPPORT TICKETS -->
+      <div class="vivid-card space-y-3 rounded-2xl p-4">
+        <div>
+          <h3 class="font-black text-indigo-300">🎫 Support Ticket</h3>
+          <p class="mt-1 text-[11px] text-slate-400">ပြဿနာရှိပါက Ticket ဖွင့်ပြီး Admin ထံ အကူအညီတောင်းနိုင်ပါသည်။</p>
+        </div>
+
+        <form id="supportTicketForm" class="space-y-2">
+          <select id="supportTicketCategory" required class="w-full">
+            <option value="">အမျိုးအစား ရွေးချယ်ပါ</option>
+            <option value="Wallet / Deposit">Wallet / ငွေဖြည့်ခြင်း</option>
+            <option value="Game Top-up / Order">Game Top-up / Order</option>
+            <option value="Account / Login">Account / Login</option>
+            <option value="Payment">Payment</option>
+            <option value="Other">အခြားကိစ္စ</option>
+          </select>
+          <input id="supportTicketSubject" required maxlength="120"
+            placeholder="ပြဿနာ ခေါင်းစဉ်">
+          <textarea id="supportTicketDescription" required maxlength="3000"
+            rows="4" placeholder="ပြဿနာအသေးစိတ် ရေးပေးပါ..."></textarea>
+          <label class="block text-[11px] text-slate-400">
+            Screenshot (မဖြစ်မနေ မဟုတ်ပါ)
+            <input id="supportTicketFile" type="file"
+              accept="image/jpeg,image/png,image/webp" class="mt-2 w-full">
+          </label>
+          <button id="supportTicketSubmit" type="submit"
+            class="w-full rounded-xl bg-indigo-600 px-4 py-3 text-xs font-black text-white">
+            Ticket တင်မည်
+          </button>
+        </form>
+      </div>
+
+      <div class="vivid-card space-y-3 rounded-2xl p-4">
+        <h3 class="font-black text-indigo-300">📋 ကျွန်ုပ်၏ Support Tickets</h3>
+        <div id="supportTicketList" class="space-y-2"></div>
+      </div>
+
+      <div id="supportTicketDetail" class="vivid-card hidden space-y-3 rounded-2xl p-4">
+        <div>
+          <h3 id="supportTicketDetailTitle" class="font-black text-white"></h3>
+          <p id="supportTicketDetailStatus" class="mt-1 text-[11px] text-indigo-300"></p>
+        </div>
+        <div id="supportTicketDescriptionView"
+          class="rounded-xl bg-black/20 p-3 text-xs leading-relaxed text-slate-200"></div>
+        <a id="supportTicketScreenshot" class="hidden text-xs text-cyan-300 underline"
+          target="_blank" rel="noopener noreferrer">Screenshot ကြည့်ရန်</a>
+        <div id="supportTicketMessages" class="space-y-2"></div>
+        <form id="supportTicketReplyForm" class="space-y-2">
+          <textarea id="supportTicketReply" rows="2"
+            placeholder="Admin ထံ ပြန်စာပို့ရန်..."></textarea>
+          <button id="supportTicketReplyBtn" type="submit"
+            class="w-full rounded-xl bg-indigo-600 px-4 py-3 text-xs font-black text-white">
+            Reply ပို့မည်
+          </button>
+        </form>
+      </div>
     </section>
 
     <!-- FULL SCREEN PAGE: ADMIN CHAT -->
@@ -2080,7 +2136,10 @@ walletTransactions: [],
 accountRequests: [],
       topupFilter: "all",
       topupDateFilter: "all",
-      chats: [],
+            chats: [],
+      supportTickets: [],
+      supportTicketMessages: [],
+      selectedSupportTicketId: null,
       alerts: [],
       readAlertIds: loadReadAlertIds(),
       notiTab: "new",
@@ -3702,7 +3761,119 @@ const transactionId = "";
 
       lucide.createIcons();
     }
+    async function renderSupportTickets() {
+      const list = $("supportTicketList");
+      if (!list) return;
 
+      const tickets = state.supportTickets || [];
+      const selectedId = state.selectedSupportTicketId;
+
+      if (selectedId && !tickets.some(x => x.id === selectedId)) {
+        state.selectedSupportTicketId = null;
+      }
+
+      if (!state.selectedSupportTicketId && tickets.length) {
+        state.selectedSupportTicketId = tickets[0].id;
+      }
+
+      list.innerHTML = tickets.map(ticket => {
+        const status = {
+          open: "ဖွင့်ထားသည်",
+          in_progress: "စစ်ဆေးနေသည်",
+          waiting_customer: "Customer ပြန်စာစောင့်နေသည်",
+          resolved: "ဖြေရှင်းပြီး",
+          closed: "ပိတ်ပြီး"
+        }[ticket.status] || ticket.status;
+
+        return `
+          <button type="button"
+            data-support-ticket="${escapeHtml(ticket.id)}"
+            class="w-full rounded-xl border p-3 text-left ${
+              state.selectedSupportTicketId === ticket.id
+                ? "border-indigo-400 bg-indigo-950/60"
+                : "border-indigo-400/20 bg-black/20"
+            }">
+            <div class="flex items-center justify-between gap-2">
+              <b class="text-xs text-white">#${escapeHtml(ticket.ticket_number)}</b>
+              <span class="text-[10px] text-cyan-300">${escapeHtml(status)}</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-200">${escapeHtml(ticket.subject)}</p>
+            <p class="mt-1 text-[10px] text-slate-500">${new Date(ticket.created_at).toLocaleString()}</p>
+          </button>
+        `;
+      }).join("") || `<p class="text-xs text-slate-400">Ticket မရှိသေးပါ။</p>`;
+
+      const ticket = tickets.find(x => x.id === state.selectedSupportTicketId);
+      const detail = $("supportTicketDetail");
+
+      if (!ticket) {
+        detail.classList.add("hidden");
+        return;
+      }
+
+      detail.classList.remove("hidden");
+
+      const status = {
+        open: "ဖွင့်ထားသည်",
+        in_progress: "စစ်ဆေးနေသည်",
+        waiting_customer: "Customer ပြန်စာစောင့်နေသည်",
+        resolved: "ဖြေရှင်းပြီး",
+        closed: "ပိတ်ပြီး"
+      }[ticket.status] || ticket.status;
+
+      $("supportTicketDetailTitle").textContent =
+        "#" + ticket.ticket_number + " · " + ticket.subject;
+
+      $("supportTicketDetailStatus").textContent =
+        "အခြေအနေ: " + status + " · " + ticket.category;
+
+      $("supportTicketDescriptionView").textContent =
+        ticket.description || "";
+
+      const shot = $("supportTicketScreenshot");
+      shot.classList.add("hidden");
+      shot.removeAttribute("href");
+
+      if (ticket.screenshot_path) {
+        const { data } = await sb.storage
+          .from("support-attachments")
+          .createSignedUrl(ticket.screenshot_path, 600);
+
+        if (data?.signedUrl) {
+          shot.href = data.signedUrl;
+          shot.classList.remove("hidden");
+        }
+      }
+
+      const messages = state.supportTicketMessages.filter(
+        x => x.ticket_id === ticket.id
+      );
+
+      $("supportTicketMessages").innerHTML = messages.map(m => `
+        <div class="rounded-xl p-3 text-xs ${
+          m.sender_role === "customer"
+            ? "mr-5 bg-indigo-600/30 text-white"
+            : "ml-5 bg-indigo-950/80 text-indigo-100"
+        }">
+          <b>${m.sender_role === "customer" ? "သင်" : "Admin 2"}</b>
+          <p class="mt-1 whitespace-pre-wrap break-words">${escapeHtml(m.message)}</p>
+          <small class="mt-1 block text-[10px] text-slate-400">
+            ${new Date(m.created_at).toLocaleString()}
+          </small>
+        </div>
+      `).join("") || `<p class="text-[11px] text-slate-500">Admin Reply မရှိသေးပါ။</p>`;
+
+      const canReply = !["resolved", "closed"].includes(ticket.status);
+      $("supportTicketReply").disabled = !canReply;
+      $("supportTicketReplyBtn").disabled = !canReply;
+      $("supportTicketReplyBtn").classList.toggle("opacity-40", !canReply);
+
+      if (!canReply) {
+        $("supportTicketReply").placeholder = "ဤ Ticket ကို ပိတ်ထားပါသည်။";
+      } else {
+        $("supportTicketReply").placeholder = "Admin ထံ ပြန်စာပို့ရန်...";
+      }
+    }
     function renderSupportAndAlerts() {
       const c = state.contacts || {};
       const links = [
@@ -4205,16 +4376,18 @@ email: state.user?.email || "",
   hideAccountApprovalScreen();
 
   // Load customer data only after approval.
-  const [w,o,d,c,ar,wt] = await Promise.all([
+    const [w,o,d,c,ar,wt,st,stm] = await Promise.all([
   sb.from("wallets").select("balance").eq("user_id",uid).single(),
   sb.from("orders").select("id,user_id,game,package_name,quantity,player_id,server_id,server_key,ign,is_risk_id,price,status,admin_note,created_at,updated_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(100),
   sb.from("deposits").select("*").eq("user_id",uid).order("created_at",{ascending:false}).limit(100),
   sb.from("chat_messages").select("id,user_id,sender,sender_id,message,created_at").eq("user_id",uid).order("created_at",{ascending:true}).limit(300),
   sb.from("account_requests").select("id,user_id,user_name,type,detail,status,admin_note,updated_at,created_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(50),
-  sb.from("wallet_transactions").select("id,user_id,amount,balance_after,type,reference_id,note,created_by,created_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(200)
+  sb.from("wallet_transactions").select("id,user_id,amount,balance_after,type,reference_id,note,created_by,created_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(200),
+  sb.from("support_tickets").select("*").eq("user_id",uid).order("created_at",{ascending:false}).limit(100),
+  sb.from("support_ticket_messages").select("*").eq("user_id",uid).order("created_at",{ascending:true}).limit(500)
 ]);
 
-  for (const x of [w,o,d,c,ar,wt]) {
+    for (const x of [w,o,d,c,ar,wt,st,stm])  {
     if (x.error) throw x.error;
   }
 
@@ -4237,6 +4410,8 @@ email: state.user?.email || "",
     text: m.message,
     createdAt: new Date(m.created_at).getTime()
   }));
+    state.supportTickets = st.data || [];
+  state.supportTicketMessages = stm.data || [];
 
   renderBalancesAndProfile();
 renderAccountRequests();
@@ -4244,7 +4419,7 @@ renderTrackOrdersPage();
 renderWalletTopupHistoryPage();
 renderWalletLedgerHistory();
 renderSupportChatBox();
-
+  await renderSupportTickets();
   const reload = () => attachUserSubs(uid).catch(e => console.error(e));
 
   for (const table of [
@@ -4255,7 +4430,10 @@ renderSupportChatBox();
     "wallet_transactions",
     "chat_messages",
     "account_requests",
-    "customer_notifications"
+    "customer_notifications",
+        "support_tickets",
+    "support_ticket_messages"
+    
   ]) {
     const ch = sb.channel(`customer-${uid}-${table}`)
       .on(
@@ -4908,7 +5086,134 @@ $("browseGuestBtn").addEventListener("click", () => {
       netInfo.addEventListener("change", updateConnectionLight);
     }
     setInterval(updateConnectionLight, 5000);
+    // Support Ticket: select ticket
+    $("supportTicketList").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-support-ticket]");
+      if (!btn) return;
 
+      state.selectedSupportTicketId = btn.dataset.supportTicket;
+      await renderSupportTickets();
+    });
+
+    // Support Ticket: create new ticket
+    $("supportTicketForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const btn = $("supportTicketSubmit");
+      const file = $("supportTicketFile").files?.[0];
+
+      try {
+        if (!state.user?.uid) {
+          throw new Error("Ticket တင်ရန် Login ဝင်ထားရပါမည်။");
+        }
+
+        const category = $("supportTicketCategory").value;
+        const subject = $("supportTicketSubject").value.trim();
+        const description = $("supportTicketDescription").value.trim();
+
+        if (!category || !subject || !description) {
+          throw new Error("အချက်အလက်အားလုံး ဖြည့်ပေးပါ။");
+        }
+
+        if (file && (
+          !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+          file.size > 5 * 1024 * 1024
+        )) {
+          throw new Error("JPEG / PNG / WebP ပုံသာရပြီး 5MB ထက် မကျော်ရပါ။");
+        }
+
+        btn.disabled = true;
+        btn.textContent = "တင်နေပါသည်...";
+
+        let screenshot_path = null;
+
+        if (file) {
+          const ext = {
+            "image/jpeg": "jpg",
+            "image/png": "png",
+            "image/webp": "webp"
+          }[file.type];
+
+          screenshot_path =
+            `${state.user.uid}/${crypto.randomUUID()}.${ext}`;
+
+          const { error: uploadError } = await sb.storage
+            .from("support-attachments")
+            .upload(screenshot_path, file, {
+              contentType: file.type,
+              upsert: false
+            });
+
+          if (uploadError) throw uploadError;
+        }
+
+        const { data, error } = await sb
+          .from("support_tickets")
+          .insert({
+            user_id: state.user.uid,
+            category,
+            subject,
+            description,
+            screenshot_path,
+            status: "open"
+          })
+          .select("*")
+          .single();
+
+        if (error) throw error;
+
+        state.selectedSupportTicketId = data.id;
+        e.target.reset();
+
+        await attachUserSubs(state.user.uid);
+        showToast("Ticket #" + data.ticket_number + " တင်ပြီးပါပြီ။");
+
+      } catch (err) {
+        showToast(err.message || "Ticket တင်မရပါ။", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Ticket တင်မည်";
+      }
+    });
+
+    // Support Ticket: customer reply
+    $("supportTicketReplyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      try {
+        const ticket = state.supportTickets.find(
+          x => x.id === state.selectedSupportTicketId
+        );
+
+        const message = $("supportTicketReply").value.trim();
+
+        if (!ticket) throw new Error("Ticket ရွေးချယ်ပါ။");
+        if (!message) return;
+
+        if (["resolved", "closed"].includes(ticket.status)) {
+          throw new Error("ဒီ Ticket ကို ပိတ်ထားပါသည်။");
+        }
+
+        const { error } = await sb
+          .from("support_ticket_messages")
+          .insert({
+            ticket_id: ticket.id,
+            user_id: state.user.uid,
+            sender_role: "customer",
+            sender_id: state.user.uid,
+            message
+          });
+
+        if (error) throw error;
+
+        $("supportTicketReply").value = "";
+        await attachUserSubs(state.user.uid);
+        showToast("Reply ပို့ပြီးပါပြီ။");
+
+      } catch (err) {
+        showToast(err.message || "Reply ပို့မရပါ။", true);
+      }
+    });
     lucide.createIcons();
     applyImgSlot($("authLogoImg"), $("authLogoFallback"), DEFAULT_IMAGES.logoUrl);
     applyImgSlot($("topLogoImg"), $("topLogoFallback"), DEFAULT_IMAGES.logoUrl);
