@@ -3494,13 +3494,68 @@ applyImgSlot($("waveLogoImg"), $("waveLogoPlaceholder"), DEFAULT_IMAGES.waveLogo
 
     function detachUserSubs() { state.userUnsubs.forEach(ch=>sb?.removeChannel(ch)); state.userUnsubs=[]; }
 
-    
+
+function showAccountApprovalScreen(status) {
+  let screen = $("accountApprovalScreen");
+
+  if (!screen) {
+    screen = document.createElement("div");
+    screen.id = "accountApprovalScreen";
+    screen.className = "fixed inset-0 z-[9999] flex items-center justify-center bg-[#090713] p-6 text-center";
+    document.body.appendChild(screen);
+  }
+
+  const messages = {
+    pending: {
+      icon: "⏳",
+      title: "အကောင့်အတည်ပြုရန် စောင့်ဆိုင်းနေပါသည်",
+      body: "သင့်အကောင့်တောင်းဆိုမှုကို လက်ခံရရှိပါပြီ။ Admin 2 မှ စစ်ဆေးအတည်ပြုပေးသည်အထိ စောင့်ဆိုင်းပေးပါ။"
+    },
+    rejected: {
+      icon: "⚠️",
+      title: "အကောင့်တောင်းဆိုမှု ပယ်ချထားပါသည်",
+      body: "သင့်အကောင့်ကို Admin 2 မှ အတည်မပြုနိုင်သေးပါ။ ဆိုင် Admin ကို ဆက်သွယ်ပါ။"
+    },
+    banned: {
+      icon: "🔒",
+      title: "အကောင့်ကို ပိတ်ထားပါသည်",
+      body: "သင့်အကောင့်အသုံးပြုခွင့်ကို ပိတ်ထားပါသည်။ Admin ကို ဆက်သွယ်ပါ။"
+    }
+  };
+
+  const info = messages[status] || {
+    icon: "⏳",
+    title: "အကောင့်အခြေအနေ စစ်ဆေးနေပါသည်",
+    body: "ကျေးဇူးပြု၍ ခဏစောင့်ပါ။"
+  };
+
+  $("authGateScreen").classList.add("hidden");
+  $("mainAppShell").classList.add("hidden");
+  $("mainAppShell").classList.remove("flex");
+
+  screen.innerHTML = `
+    <div class="vivid-card w-full max-w-sm rounded-3xl p-7">
+      <div class="mb-4 text-5xl">${info.icon}</div>
+      <h2 class="mb-3 text-lg font-black text-indigo-200">${info.title}</h2>
+      <p class="text-sm leading-7 text-slate-300">${info.body}</p>
+      <div class="mt-5 text-xs text-amber-300">
+        ${status === "pending" ? "● Admin Approval Pending" : "SafeZone Gaming & Mobile Store"}
+      </div>
+    </div>
+  `;
+  screen.classList.remove("hidden");
+}
+
+function hideAccountApprovalScreen() {
+  const screen = $("accountApprovalScreen");
+  if (screen) screen.classList.add("hidden");
+}
+
 async function attachUserSubs(uid) {
   if (!sb || !uid) return;
 
   detachUserSubs();
 
-  // Check customer approval first
   const { data: profile, error: profileError } = await sb
     .from("profiles")
     .select("id,display_name,status")
@@ -3508,31 +3563,46 @@ async function attachUserSubs(uid) {
     .single();
 
   if (profileError || !profile) {
-    await sb.auth.signOut();
     throw new Error("Account profile မတွေ့ပါ။ Admin ကို ဆက်သွယ်ပါ။");
   }
 
   const status = String(profile.status || "").toLowerCase();
 
+  state.profile = {
+    uid,
+    displayName: profile.display_name || state.user.email?.split("@")[0] || "Gamer",
+    email: state.user.email || "",
+    walletBalance: 0,
+    status
+  };
+
+  // Keep pending/rejected/banned users signed in.
+  // Listen for Admin2 profile status changes.
   if (status !== "active") {
-    await sb.auth.signOut();
+    showAccountApprovalScreen(status);
 
-    if (status === "pending") {
-      throw new Error("သင့်အကောင့်ကို Admin 2 မှ အတည်ပြုရန် စောင့်ဆိုင်းနေပါသည်။");
-    }
+    const ch = sb.channel(`customer-${uid}-approval`)
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "public",
+          table: "profiles",
+          filter: `id=eq.${uid}`
+        },
+        () => {
+          refreshCustomerSession(uid).catch(e => console.error(e));
+        }
+      )
+      .subscribe();
 
-    if (status === "rejected") {
-      throw new Error("သင့်အကောင့်ကို Admin 2 မှ ပယ်ချထားပါသည်။");
-    }
-
-    if (status === "banned") {
-      throw new Error("သင့်အကောင့်ကို ပိတ်ပင်ထားပါသည်။");
-    }
-
-    throw new Error("အကောင့်အခြေအနေကို စစ်ဆေး၍မရပါ။ Admin ကို ဆက်သွယ်ပါ။");
+    state.userUnsubs.push(ch);
+    return status;
   }
 
-  // Load customer data only after approval
+  hideAccountApprovalScreen();
+
+  // Load customer data only after approval.
   const [w,o,d,c,ar] = await Promise.all([
     sb.from("wallets").select("balance").eq("user_id",uid).single(),
     sb.from("orders").select("id,user_id,game,package_name,quantity,player_id,server_id,server_key,ign,is_risk_id,price,status,admin_note,created_at,updated_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(100),
@@ -3592,15 +3662,29 @@ async function attachUserSubs(uid) {
             ? `id=eq.${uid}`
             : `user_id=eq.${uid}`
         },
-        table === "account_requests"
-          ? () => loadAccountRequests(uid).catch(e => console.error(e))
+        table === "profiles"
+          ? () => refreshCustomerSession(uid).catch(e => console.error(e))
           : reload
       )
       .subscribe();
 
     state.userUnsubs.push(ch);
   }
+
+  return status;
 }
+
+async function refreshCustomerSession(uid) {
+  const status = await attachUserSubs(uid);
+
+  if (status === "active") {
+    hideAccountApprovalScreen();
+    enterStoreShell();
+  } else {
+    showAccountApprovalScreen(status);
+  }
+}
+
 
 
     function enterStoreShell() {
