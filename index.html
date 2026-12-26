@@ -1063,74 +1063,90 @@ html.light-theme td {
       </form>
     </section>
 
-    <!-- FULL SCREEN PAGE: WALLET TOP-UP HISTORY -->
-    <section id="view-topup-history" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
-      <div class="vivid-card overflow-hidden rounded-3xl">
-        <div class="space-y-3 bg-indigo-700 p-4 text-white">
-          <div class="flex items-start gap-3">
-            <button type="button" class="step-back-btn flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-black/20 text-white">
-              <i data-lucide="arrow-left" class="h-4 w-4"></i>
-            </button>
-            <div>
-              <h2 id="topupHistoryPageTitle" class="text-lg font-black leading-tight text-white">TopUp Order History</h2>
-              <p id="topupHistoryCountSub" class="mt-0.5 text-xs font-semibold text-indigo-100">နောက်ဆုံး 0 ခု</p>
-            </div>
-          </div>
+    <!-- FULL SCREEN PAGE: WALLET HISTORY -->
+<section id="view-topup-history" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
+  <div class="vivid-card overflow-hidden rounded-3xl">
 
-          <div class="relative">
-            <i data-lucide="calendar" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-indigo-800"></i>
-            <select id="topupDateFilter" class="w-full appearance-none rounded-xl border-0 bg-white py-2.5 pl-10 pr-9 text-xs font-bold text-slate-900 shadow-sm">
-              <option id="optDateAll" value="all">ရက်စွဲ အားလုံး</option>
-              <option id="optDateToday" value="today">ယနေ့ (Today)</option>
-              <option id="optDate7d" value="7d">နောက်ဆုံး ၇ ရက်</option>
-              <option id="optDate30d" value="30d">နောက်ဆုံး ၃၀ ရက်</option>
-            </select>
-          </div>
-        </div><div class="space-y-4 p-4">
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" data-topup-filter="all" id="topupFilterAll" class="topup-filter-pill filter-pill-active rounded-full px-4 py-1.5 text-xs font-extrabold">
-              အားလုံး
-            </button>
-            <button type="button" data-topup-filter="pending" id="topupFilterPending" class="topup-filter-pill filter-pill-idle rounded-full px-4 py-1.5 text-xs font-extrabold">
-              စစ်ဆေးဆဲ
-            </button>
-            <button type="button" data-topup-filter="approved" id="topupFilterApproved" class="topup-filter-pill filter-pill-idle rounded-full px-4 py-1.5 text-xs font-extrabold">
-              အတည်ပြုပြီး
-            </button>
-          </div>
-
-          <div id="fullWalletHistoryBox" class="space-y-2.5 text-xs"></div>
-<!-- WALLET TRANSACTION LEDGER -->
-<div class="mt-5 border-t border-indigo-400/20 pt-4">
-  <div class="mb-3 flex items-center justify-between gap-2">
-    <div>
-      <h3 class="text-sm font-black text-white">
-        💳 Wallet Transaction History
-      </h3>
-      <p class="mt-0.5 text-[10px] text-slate-400">
-        ငွေဝင်၊ ငွေထွက်နှင့် လက်ကျန်မှတ်တမ်း
-      </p>
-    </div>
-    <span id="walletLedgerCount"
-      class="rounded-full bg-indigo-500/20 px-2.5 py-1 text-[10px] font-bold text-indigo-300">
-      0 Transactions
-    </span>
-  </div>
-
-  <div id="fullWalletLedgerBox" class="space-y-2.5 text-xs"></div>
-</div>
-          <div class="pt-1">
-            <button id="topupHistoryAddMoreBtn" type="button" class="vivid-btn flex w-full items-center justify-center gap-1.5 rounded-xl py-3 text-sm font-black shadow-md">
-              <span id="lblAddMoreTopup">+ ငွေထပ်ဖြည့်မည်</span>
-            </button>
-          </div>
+    <div class="space-y-3 bg-indigo-700 p-4 text-white">
+      <div class="flex items-start gap-3">
+        <button type="button" class="step-back-btn flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-black/20 text-white">
+          <i data-lucide="arrow-left" class="h-4 w-4"></i>
+        </button>
+        <div>
+          <h2 id="topupHistoryPageTitle" class="text-lg font-black leading-tight text-white">Wallet History</h2>
+          <p id="topupHistoryCountSub" class="mt-0.5 text-xs font-semibold text-indigo-100">နောက်ဆုံး 0 ခု</p>
         </div>
       </div>
 
-      <div class="text-center text-[11px] font-semibold text-slate-400">
-        Privacy Policy <span class="mx-1">|</span> Terms &amp; Conditions
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-wallet-history-tab="topup"
+          class="wallet-history-tab rounded-xl border border-white/30 bg-white px-2 py-2.5 text-xs font-black text-indigo-900">
+          💳 Wallet Top-up
+        </button>
+        <button type="button" data-wallet-history-tab="ledger"
+          class="wallet-history-tab rounded-xl border border-white/20 bg-black/20 px-2 py-2.5 text-xs font-black text-white">
+          ↔ Transactions
+        </button>
       </div>
-    </section>
+
+      <div id="topupDateFilterWrap" class="relative">
+        <i data-lucide="calendar" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-indigo-800"></i>
+        <select id="topupDateFilter" class="w-full appearance-none rounded-xl border-0 bg-white py-2.5 pl-10 pr-9 text-xs font-bold text-slate-900 shadow-sm">
+          <option id="optDateAll" value="all">ရက်စွဲ အားလုံး</option>
+          <option id="optDateToday" value="today">ယနေ့ (Today)</option>
+          <option id="optDate7d" value="7d">နောက်ဆုံး ၇ ရက်</option>
+          <option id="optDate30d" value="30d">နောက်ဆုံး ၃၀ ရက်</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="space-y-4 p-4">
+
+      <!-- WALLET TOP-UP HISTORY TAB -->
+      <div id="walletHistoryTopupPanel" class="space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-topup-filter="all" id="topupFilterAll" class="topup-filter-pill filter-pill-active rounded-full px-4 py-1.5 text-xs font-extrabold">
+            အားလုံး
+          </button>
+          <button type="button" data-topup-filter="pending" id="topupFilterPending" class="topup-filter-pill filter-pill-idle rounded-full px-4 py-1.5 text-xs font-extrabold">
+            စစ်ဆေးဆဲ
+          </button>
+          <button type="button" data-topup-filter="approved" id="topupFilterApproved" class="topup-filter-pill filter-pill-idle rounded-full px-4 py-1.5 text-xs font-extrabold">
+            အတည်ပြုပြီး
+          </button>
+        </div>
+
+        <div id="fullWalletHistoryBox" class="space-y-2.5 text-xs"></div>
+
+        <button id="topupHistoryAddMoreBtn" type="button" class="vivid-btn flex w-full items-center justify-center gap-1.5 rounded-xl py-3 text-sm font-black shadow-md">
+          <span id="lblAddMoreTopup">+ ငွေထပ်ဖြည့်မည်</span>
+        </button>
+      </div>
+
+      <!-- WALLET TRANSACTION HISTORY TAB -->
+      <div id="walletHistoryLedgerPanel" class="hidden space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-black text-white">Wallet Transaction History</h3>
+            <p class="mt-0.5 text-[10px] text-slate-400">
+              ငွေအဝင်၊ ငွေအထွက်၊ Refund နှင့် လက်ကျန်မှတ်တမ်း
+            </p>
+          </div>
+          <span id="walletLedgerCount" class="rounded-full bg-indigo-500/20 px-2.5 py-1 text-[10px] font-bold text-indigo-300">
+            0 Transactions
+          </span>
+        </div>
+
+        <div id="fullWalletLedgerBox" class="space-y-2.5 text-xs"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="text-center text-[11px] font-semibold text-slate-400">
+    Privacy Policy <span class="mx-1">|</span> Terms &amp; Conditions
+  </div>
+</section>
 
     <!-- FULL SCREEN PAGE: TRACK ORDER -->
     <section id="view-orders" class="mx-auto hidden w-full max-w-3xl flex-1 space-y-4 px-3.5 pt-4 pb-12">
@@ -4452,7 +4468,32 @@ $("googleAuthBtn").addEventListener("click", async () => {
     showToast(err.message || "Google Login Error", true);
   }
 });
+// Wallet History Tab Switching
+document.querySelectorAll(".wallet-history-tab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const tab = btn.dataset.walletHistoryTab;
+    const isTopup = tab === "topup";
 
+    $("walletHistoryTopupPanel").classList.toggle("hidden", !isTopup);
+    $("walletHistoryLedgerPanel").classList.toggle("hidden", isTopup);
+    $("topupDateFilterWrap").classList.toggle("hidden", !isTopup);
+
+    document.querySelectorAll(".wallet-history-tab").forEach((b) => {
+      const active = b.dataset.walletHistoryTab === tab;
+
+      b.classList.toggle("bg-white", active);
+      b.classList.toggle("text-indigo-900", active);
+      b.classList.toggle("bg-black/20", !active);
+      b.classList.toggle("text-white", !active);
+    });
+
+    if (!isTopup) {
+      renderWalletLedgerHistory();
+    } else {
+      renderWalletTopupHistoryPage();
+    }
+  });
+});
 
     document.querySelectorAll(".topup-filter-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -4513,6 +4554,7 @@ $("googleAuthBtn").addEventListener("click", async () => {
         showToast(`UID: ${uidText}`);
       }
     });
+    
 
     document.querySelectorAll("[data-open-qr]").forEach((btn) => {
       btn.addEventListener("click", () => {
