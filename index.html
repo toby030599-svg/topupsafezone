@@ -3771,7 +3771,9 @@ function enterGuestStoreShell() {
   $("authGateScreen").classList.add("hidden");
   $("mainAppShell").classList.remove("hidden");
   $("mainAppShell").classList.add("flex");
-
+$("topUserName").textContent = "Guest";
+$("topWalletAmount").textContent = "Login to Buy";
+$("cardWalletBalanceText").textContent = "Login required";
   state.navStack = ["view-home"];
 
   try {
