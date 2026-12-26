@@ -3554,11 +3554,7 @@ if (gw.error) throw gw.error;
       state.packages = {};
       (p.data || []).forEach(x=>{ (state.packages[x.game_key] ||= []).push({ id:x.id, serverKey:x.server_key || "global-server", name:x.name, price:Number(x.price), imageUrl:x.image_url || "" }); });
       Object.values(state.packages).forEach(list => list.sort((a,b)=>Number(a.price||0)-Number(b.price||0)));
-alert(
-  "Games: " + state.games.length +
-  "\nPackages: " +
-  Object.values(state.packages).reduce((n, a) => n + a.length, 0)
-);
+
       
       const paymentSelect=$("fullTopupMethod"); if(paymentSelect){paymentSelect.innerHTML='<option value="">Payment Method ရွေးပါ</option>'+(pay.data||[]).map(x=>`<option value="${escapeHtml(x.method)}">${escapeHtml(x.method==='KPAY'?'KPay':'WavePay')}</option>`).join('');}
       (pay.data || []).forEach(x=>{ const k=x.method.toLowerCase()==="kpay"?"kpay":"wave"; if(k==="kpay"){DEFAULT_IMAGES.kpayQrUrl=x.qr_url||"";DEFAULT_IMAGES.kpayLogoUrl=x.logo_url||"";$("kpayPhoneText").textContent=x.account_number||"—";$("kpayNameText").textContent=x.account_name||"";}else{DEFAULT_IMAGES.waveQrUrl=x.qr_url||"";DEFAULT_IMAGES.waveLogoUrl=x.logo_url||"";$("wavePhoneText").textContent=x.account_number||"—";$("waveNameText").textContent=x.account_name||"";} document.querySelectorAll(`[data-copy-phone]`).forEach(btn=>{if(btn.closest('.vivid-card')?.querySelector('#'+k+'PhoneText'))btn.dataset.copyPhone=x.account_number||"";}); });
