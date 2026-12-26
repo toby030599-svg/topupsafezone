@@ -2926,7 +2926,12 @@ if (!state.user?.uid) {
           `;
         })
         .join("") : `<div class="vivid-card col-span-full rounded-2xl p-5 text-center text-xs text-slate-400">ဒီ Server / Category အတွက် Package မရှိသေးပါ။</div>`;
-
+      grid.querySelectorAll("[data-favorite-pkg-id]").forEach((btn) => {
+        btn.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          await toggleFavoritePackage(btn.dataset.favoritePkgId);
+        });
+      });
       grid.querySelectorAll("[data-pkg-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
           btn.blur();
