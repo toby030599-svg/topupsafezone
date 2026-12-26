@@ -2918,10 +2918,12 @@ if (!state.user?.uid) {
             
           </button>
             <button type="button"
-              data-favorite-pkg-id="${escapeHtml(pkg.id)}"
-              class="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/70 text-lg shadow-lg">
-              ${state.favoritePackageIds.has(String(pkg.id)) ? "❤️" : "🤍"}
-            </button>
+  data-favorite-pkg-id="${escapeHtml(pkg.id)}"
+  class="absolute right-1.5 top-1.5 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-slate-950/85 shadow-md">
+  <i data-lucide="heart"
+    class="h-4 w-4 ${state.favoritePackageIds.has(String(pkg.id)) ? 'fill-rose-500 text-rose-500' : 'text-slate-300'}">
+  </i>
+</button>
             </div>
           `;
         })
