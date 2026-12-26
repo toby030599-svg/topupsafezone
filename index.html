@@ -3927,6 +3927,7 @@ async function refreshCustomerSession(uid) {
   const status = await attachUserSubs(uid);
 
   if (status === "active") {
+    await loadFavoritePackages(uid);
     hideAccountApprovalScreen();
     enterStoreShell();
   } else {
