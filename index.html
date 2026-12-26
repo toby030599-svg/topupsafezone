@@ -3746,6 +3746,42 @@ async function refreshCustomerSession(uid) {
       updateAlertBadge();
       updateConnectionLight();
     }
+    
+function enterGuestStoreShell() {
+  // Guest has no authenticated customer account
+  state.user = null;
+  state.profile = {
+    uid: "",
+    displayName: "Guest",
+    email: "",
+    walletBalance: 0,
+    status: "guest"
+  };
+
+  // Open the public Store
+  $("authGateScreen").classList.add("hidden");
+  $("mainAppShell").classList.remove("hidden");
+  $("mainAppShell").classList.add("flex");
+
+  state.navStack = ["view-home"];
+
+  try {
+    history.replaceState(
+      { viewId: "view-home", depth: 1 },
+      ""
+    );
+  } catch {}
+
+  renderViewDOM("view-home");
+  renderHomeTopGames();
+  renderAllGamesCatalog();
+  renderGiveawayPage();
+  renderRulesPage();
+  renderSupportAndAlerts();
+  updateAlertBadge();
+  updateConnectionLight();
+}
+
 
     function exitToAuthGate() {
       state.navStack = ["view-home"];
