@@ -2457,34 +2457,86 @@ html.light-theme td {
       renderAccountRequests();
     }
 
-    async function handleAccountRequestSubmit(event) {
-      event.preventDefault();
-      if (!sb || !state.user) return showToast("အကောင့်ဝင်ပြီးမှ တောင်းဆိုချက်ပေးပို့နိုင်ပါသည်။", true);
-      const type = $("accountRequestType").value;
-      const detail = $("accountRequestDetail").value.trim();
-      if (!type || !detail) return showToast(state.lang === "en" ? "Please enter the request details." : "တောင်းဆိုချက် အသေးစိတ်ကို ဖြည့်ပါ။", true);
-      if (detail.length > 500) return showToast(state.lang === "en" ? "Details must be 500 characters or fewer." : "အသေးစိတ်စာသားသည် စာလုံး ၅၀၀ ထက် မကျော်ရပါ။", true);
-      if (state.accountRequests.some((request) => request.status === "pending")) return showToast(t("accountRequestAlreadyPending"), true);
-      const submit = $("accountRequestSubmitBtn");
-      submit.disabled = true;
-      try {
-        const { error } = await sb.from("account_requests").insert({
-          user_id: state.user.uid,
-          user_name: state.profile.displayName || state.user.displayName || state.user.email?.split("@")[0] || "Customer",
-          type,
-          detail,
-          status: "pending"
-        });
-        if (error) throw error;
-        $("accountRequestForm").reset();
-        await loadAccountRequests(state.user.uid);
-        showToast(t("accountRequestSent"));
-      } catch (error) {
-        showToast(error.message || "Account request failed", true);
-      } finally {
-        submit.disabled = false;
-      }
+async function handleAccountRequestSubmit(event) {
+  event.preventDefault();
+
+  console.log("ACCOUNT REQUEST SUBMIT START", {
+    user: state.user,
+    profile: state.profile
+  });
+
+  if (!sb || !state.user) {
+    return showToast("အကောင့်ဝင်ပြီးမှ တောင်းဆိုချက်ပေးပို့နိုင်ပါသည်။", true);
+  }
+
+  const type = $("accountRequestType").value;
+  const detail = $("accountRequestDetail").value.trim();
+
+  if (!type || !detail) {
+    return showToast(
+      state.lang === "en"
+        ? "Please enter the request details."
+        : "တောင်းဆိုချက် အသေးစိတ်ကို ဖြည့်ပါ။",
+      true
+    );
+  }
+
+  if (detail.length > 500) {
+    return showToast(
+      state.lang === "en"
+        ? "Details must be 500 characters or fewer."
+        : "အသေးစိတ်စာသားသည် စာလုံး ၅၀၀ ထက် မကျော်ရပါ။",
+      true
+    );
+  }
+
+  if (state.accountRequests.some(request => request.status === "pending")) {
+    return showToast(t("accountRequestAlreadyPending"), true);
+  }
+
+  const submit = $("accountRequestSubmitBtn");
+  submit.disabled = true;
+
+  try {
+    const requestData = {
+      user_id: state.user.uid,
+      user_name:
+        state.profile?.displayName ||
+        state.user.displayName ||
+        state.user.email?.split("@")[0] ||
+        "Customer",
+      type,
+      detail,
+      status: "pending"
+    };
+
+    console.log("ACCOUNT REQUEST INSERT DATA", requestData);
+
+    const { data, error } = await sb
+      .from("account_requests")
+      .insert(requestData)
+      .select("id,user_id,user_name,status")
+      .single();
+
+    if (error) {
+      console.error("ACCOUNT REQUEST INSERT ERROR", error);
+      throw error;
     }
+
+    console.log("ACCOUNT REQUEST INSERT SUCCESS", data);
+
+    $("accountRequestForm").reset();
+    await loadAccountRequests(state.user.uid);
+    showToast(t("accountRequestSent"));
+
+  } catch (error) {
+    console.error("ACCOUNT REQUEST FAILED", error);
+    showToast(error.message || "Account request failed", true);
+
+  } finally {
+    submit.disabled = false;
+  }
+}
 
     function renderBalancesAndProfile() {
       const bal = Number(state.profile.walletBalance || 0);
