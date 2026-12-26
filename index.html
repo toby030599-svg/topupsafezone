@@ -3807,16 +3807,16 @@ function enterGuestStoreShell() {
 $("topUserName").textContent = "Guest";
 $("topWalletAmount").textContent = "Login to Buy";
 $("cardWalletBalanceText").textContent = "Login required";
-  state.navStack = ["view-home"];
+  const restoreView = restoreCustomerView(true);
 
-  try {
-    history.replaceState(
-      { viewId: "view-home", depth: 1 },
-      ""
-    );
-  } catch {}
+try {
+  history.replaceState(
+    { viewId: restoreView, depth: state.navStack.length },
+    ""
+  );
+} catch {}
 
-  renderViewDOM("view-home");
+renderViewDOM(restoreView);
   renderHomeTopGames();
   renderAllGamesCatalog();
   renderGiveawayPage();
