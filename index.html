@@ -2894,7 +2894,7 @@ if (!state.user?.uid) {
           const picked = state.selectedPkg && String(state.selectedPkg.id) === String(pkg.id);
           const scale = list.length <= 1 ? 82 : Math.round(48 + (index / (list.length - 1)) * 42);
           const pkgArt = pkg.imageUrl;
-          return `
+           `return `` 
             <button type="button" data-pkg-id="${escapeHtml(pkg.id)}" class="step-pkg-card vivid-card relative flex flex-col overflow-hidden rounded-2xl text-left ${
               picked ? "is-picked" : ""
             }">
