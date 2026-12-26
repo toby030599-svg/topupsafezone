@@ -3715,14 +3715,38 @@ async function refreshCustomerSession(uid) {
       $("authGateScreen").classList.remove("hidden");
     }
 
-    if (sb) {
-      sb.auth.onAuthStateChange((_event, session) => {
-        const u=session?.user||null;
-        state.user=u?{uid:u.id,email:u.email,displayName:u.user_metadata?.display_name||u.user_metadata?.full_name||""}:null;
-        if(state.user){const uid=state.user.uid;Promise.resolve().then(async()=>{try{await attachUserSubs(uid);enterStoreShell();}catch(e){showToast(e.message||"Account load failed",true);}});}
-        else{detachUserSubs();exitToAuthGate();}
+    
+if (sb) {
+  sb.auth.onAuthStateChange((_event, session) => {
+    const u = session?.user || null;
+
+    state.user = u ? {
+      uid: u.id,
+      email: u.email,
+      displayName:
+        u.user_metadata?.display_name ||
+        u.user_metadata?.full_name ||
+        ""
+    } : null;
+
+    if (state.user) {
+      const uid = state.user.uid;
+
+      Promise.resolve().then(async () => {
+        try {
+          await refreshCustomerSession(uid);
+        } catch (e) {
+          showToast(e.message || "Account load failed", true);
+        }
       });
+    } else {
+      detachUserSubs();
+      hideAccountApprovalScreen();
+      exitToAuthGate();
     }
+  });
+}
+
 
     function applyAuthModeUI(mode) {
       state.authMode = mode;
