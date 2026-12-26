@@ -2544,14 +2544,18 @@ async function handleAccountRequestSubmit(event) {
 
   const submit = $("accountRequestSubmitBtn");
   submit.disabled = true;
-
+if (!state.user?.uid) {
+  showToast("Account Request ပြုလုပ်ရန် Login ဝင်ပေးပါ။", true);
+  exitToAuthGate();
+  return;
+}
   try {
     const requestData = {
       user_id: state.user.uid,
       user_name:
         state.profile?.displayName ||
         state.user.displayName ||
-        state.user.email?.split("@")[0] ||
+        state.user?.email?.split("@")[0] ||
         "Customer",
       type,
       detail,
