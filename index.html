@@ -3543,13 +3543,13 @@ const transactionId = "";
         sb.from("payment_methods").select("method,account_name,account_number,qr_url,logo_url,active").eq("active",true),
         sb.from("banners").select("id,title,subtitle,image_url,clean_image,active,created_at").eq("active",true).order("created_at",{ascending:false}).limit(10),
         sb.from("giveaway_posts").select("id,title,image_url,description,active,pinned,created_at").eq("active",true).order("pinned",{ascending:false}).order("created_at",{ascending:false}).limit(20)
-      ]);
+      ]);}
       if (g.error) throw g.error;
 if (p.error) throw p.error;
 if (pay.error) throw pay.error;
 if (b.error) throw b.error;
 if (gw.error) throw gw.error;
-      }
+      
       state.games = (g.data || []).map(x=>({ ...x, key:x.key, title:x.title, needsZone:x.needs_zone, imageUrl:x.image_url, ctaMy:x.cta_my, ctaEn:x.cta_en }));
       state.packages = {};
       (p.data || []).forEach(x=>{ (state.packages[x.game_key] ||= []).push({ id:x.id, serverKey:x.server_key || "global-server", name:x.name, price:Number(x.price), imageUrl:x.image_url || "" }); });
