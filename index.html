@@ -5428,6 +5428,7 @@ $("browseGuestBtn").addEventListener("click", () => {
       }
     });
 
+    
     // Support Ticket: customer reply
     $("supportTicketReplyForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -5446,7 +5447,7 @@ $("browseGuestBtn").addEventListener("click", () => {
           throw new Error("ဒီ Ticket ကို ပိတ်ထားပါသည်။");
         }
 
-        const { error } = await sb
+        const { data, error } = await sb
           .from("support_ticket_messages")
           .insert({
             ticket_id: ticket.id,
@@ -5454,23 +5455,26 @@ $("browseGuestBtn").addEventListener("click", () => {
             sender_role: "customer",
             sender_id: state.user.uid,
             message
-          });
+          })
+          .select("*")
+          .single();
 
         if (error) throw error;
 
         $("supportTicketReply").value = "";
 
-if (!state.supportTicketMessages.some(x => x.id === data.id)) {
-  state.supportTicketMessages.push(data);
-}
+        if (!state.supportTicketMessages.some(x => x.id === data.id)) {
+          state.supportTicketMessages.push(data);
+        }
 
-await renderSupportTickets();
-showToast(t("ticketReplySent"));
+        await renderSupportTickets();
+        showToast(t("ticketReplySent"));
 
       } catch (err) {
         showToast(err.message || "Reply ပို့မရပါ။", true);
       }
     });
+
     lucide.createIcons();
     applyImgSlot($("authLogoImg"), $("authLogoFallback"), DEFAULT_IMAGES.logoUrl);
     applyImgSlot($("topLogoImg"), $("topLogoFallback"), DEFAULT_IMAGES.logoUrl);
