@@ -1100,7 +1100,25 @@ html.light-theme td {
           </div>
 
           <div id="fullWalletHistoryBox" class="space-y-2.5 text-xs"></div>
+<!-- WALLET TRANSACTION LEDGER -->
+<div class="mt-5 border-t border-indigo-400/20 pt-4">
+  <div class="mb-3 flex items-center justify-between gap-2">
+    <div>
+      <h3 class="text-sm font-black text-white">
+        💳 Wallet Transaction History
+      </h3>
+      <p class="mt-0.5 text-[10px] text-slate-400">
+        ငွေဝင်၊ ငွေထွက်နှင့် လက်ကျန်မှတ်တမ်း
+      </p>
+    </div>
+    <span id="walletLedgerCount"
+      class="rounded-full bg-indigo-500/20 px-2.5 py-1 text-[10px] font-bold text-indigo-300">
+      0 Transactions
+    </span>
+  </div>
 
+  <div id="fullWalletLedgerBox" class="space-y-2.5 text-xs"></div>
+</div>
           <div class="pt-1">
             <button id="topupHistoryAddMoreBtn" type="button" class="vivid-btn flex w-full items-center justify-center gap-1.5 rounded-xl py-3 text-sm font-black shadow-md">
               <span id="lblAddMoreTopup">+ ငွေထပ်ဖြည့်မည်</span>
@@ -2042,7 +2060,8 @@ html.light-theme td {
       orderFilter: "all",
       orderSearchQuery: "",
       topups: [],
-      accountRequests: [],
+walletTransactions: [],
+accountRequests: [],
       topupFilter: "all",
       topupDateFilter: "all",
       chats: [],
@@ -3287,6 +3306,96 @@ const transactionId = "";
 
       lucide.createIcons();
     }
+    function renderWalletLedgerHistory() {
+  const box = $("fullWalletLedgerBox");
+  const count = $("walletLedgerCount");
+  if (!box) return;
+
+  const rows = [...(state.walletTransactions || [])]
+    .sort((a, b) =>
+      new Date(b.created_at) - new Date(a.created_at)
+    );
+
+  if (count) {
+    count.textContent = `${rows.length} Transactions`;
+  }
+
+  if (!rows.length) {
+    box.innerHTML = `
+      <div class="rounded-2xl border border-dashed border-indigo-400/30
+        bg-[#070b1e]/45 py-6 text-center">
+        <p class="text-xs font-bold text-slate-400">
+          Wallet Transaction မှတ်တမ်း မရှိသေးပါ။
+        </p>
+      </div>
+    `;
+    return;
+  }
+
+  const typeLabels = {
+    deposit: state.lang === "en" ? "Wallet Deposit" : "ငွေဖြည့်",
+    order_debit: state.lang === "en" ? "Package Purchase" : "Package ဝယ်ယူ",
+    order_refund: state.lang === "en" ? "Order Refund" : "Order ပြန်အမ်း",
+    admin_adjustment: state.lang === "en" ? "Admin Adjustment" : "Admin ငွေချိန်ညှိ"
+  };
+
+  box.innerHTML = rows.map(item => {
+    const amount = Number(item.amount || 0);
+    const incoming = amount >= 0;
+    const label = typeLabels[item.type] || item.type || "Transaction";
+    const sign = incoming ? "+" : "−";
+    const amountClass = incoming ? "text-emerald-400" : "text-rose-400";
+    const icon = incoming ? "arrow-down-left" : "arrow-up-right";
+    const date = item.created_at
+      ? new Date(item.created_at).toLocaleString()
+      : "—";
+
+    return `
+      <div class="rounded-2xl border border-indigo-400/20
+        bg-[#070b1e]/85 px-3.5 py-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex min-w-0 items-center gap-3">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center
+              rounded-full ${incoming
+                ? "bg-emerald-500/15 text-emerald-400"
+                : "bg-rose-500/15 text-rose-400"}">
+              <i data-lucide="${icon}" class="h-4 w-4"></i>
+            </span>
+            <div class="min-w-0">
+              <p class="truncate text-xs font-black text-white">
+                ${escapeHtml(label)}
+              </p>
+              <p class="mt-1 text-[10px] text-slate-400">
+                ${escapeHtml(date)}
+              </p>
+            </div>
+          </div>
+          <div class="shrink-0 text-right">
+            <p class="text-sm font-black ${amountClass}">
+              ${sign}${fmtKs(Math.abs(amount))}
+            </p>
+            <p class="mt-1 text-[10px] text-slate-400">
+              Balance: ${fmtKs(item.balance_after)} Ks
+            </p>
+          </div>
+        </div>
+
+        ${item.note ? `
+          <p class="mt-2 border-t border-indigo-400/10 pt-2
+            text-[10px] text-slate-400">
+            ${escapeHtml(item.note)}
+          </p>
+        ` : ""}
+
+        <p class="mt-1 font-mono text-[9px] text-slate-600">
+          ID: ${escapeHtml(String(item.id || "").slice(0, 12))}
+        </p>
+      </div>
+    `;
+  }).join("");
+
+  lucide.createIcons();
+      }
 
     function classifyOrderStatus(statusStr) {
       const s = String(statusStr || "pending").trim().toLowerCase();
@@ -4080,15 +4189,16 @@ email: state.user?.email || "",
   hideAccountApprovalScreen();
 
   // Load customer data only after approval.
-  const [w,o,d,c,ar] = await Promise.all([
-    sb.from("wallets").select("balance").eq("user_id",uid).single(),
-    sb.from("orders").select("id,user_id,game,package_name,quantity,player_id,server_id,server_key,ign,is_risk_id,price,status,admin_note,created_at,updated_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(100),
-    sb.from("deposits").select("*").eq("user_id",uid).order("created_at",{ascending:false}).limit(100),
-    sb.from("chat_messages").select("id,user_id,sender,sender_id,message,created_at").eq("user_id",uid).order("created_at",{ascending:true}).limit(300),
-    sb.from("account_requests").select("id,user_id,user_name,type,detail,status,admin_note,updated_at,created_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(50)
-  ]);
+  const [w,o,d,c,ar,wt] = await Promise.all([
+  sb.from("wallets").select("balance").eq("user_id",uid).single(),
+  sb.from("orders").select("id,user_id,game,package_name,quantity,player_id,server_id,server_key,ign,is_risk_id,price,status,admin_note,created_at,updated_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(100),
+  sb.from("deposits").select("*").eq("user_id",uid).order("created_at",{ascending:false}).limit(100),
+  sb.from("chat_messages").select("id,user_id,sender,sender_id,message,created_at").eq("user_id",uid).order("created_at",{ascending:true}).limit(300),
+  sb.from("account_requests").select("id,user_id,user_name,type,detail,status,admin_note,updated_at,created_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(50),
+  sb.from("wallet_transactions").select("id,user_id,amount,balance_after,type,reference_id,note,created_by,created_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(200)
+]);
 
-  for (const x of [w,o,d,c,ar]) {
+  for (const x of [w,o,d,c,ar,wt]) {
     if (x.error) throw x.error;
   }
 
@@ -4105,6 +4215,7 @@ email: state.user?.email || "",
   state.orders = o.data || [];
   state.topups = d.data || [];
   state.accountRequests = ar.data || [];
+  state.walletTransactions = wt.data || [];
   state.chats = (c.data || []).map(m => ({
     ...m,
     text: m.message,
@@ -4112,10 +4223,11 @@ email: state.user?.email || "",
   }));
 
   renderBalancesAndProfile();
-  renderAccountRequests();
-  renderTrackOrdersPage();
-  renderWalletTopupHistoryPage();
-  renderSupportChatBox();
+renderAccountRequests();
+renderTrackOrdersPage();
+renderWalletTopupHistoryPage();
+renderWalletLedgerHistory();
+renderSupportChatBox();
 
   const reload = () => attachUserSubs(uid).catch(e => console.error(e));
 
@@ -4124,6 +4236,7 @@ email: state.user?.email || "",
     "wallets",
     "orders",
     "deposits",
+    "wallet_transactions",
     "chat_messages",
     "account_requests",
     "customer_notifications"
