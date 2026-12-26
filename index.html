@@ -3769,11 +3769,14 @@ async function refreshCustomerSession(uid) {
       $("authGateScreen").classList.add("hidden");
       $("mainAppShell").classList.remove("hidden");
       $("mainAppShell").classList.add("flex");
-      state.navStack = ["view-home"];
-      try {
-        history.replaceState({ viewId: "view-home", depth: 1 }, "");
-      } catch {}
-      renderViewDOM("view-home");
+      const restoreView = restoreCustomerView(false);
+try {
+  history.replaceState(
+    { viewId: restoreView, depth: state.navStack.length },
+    ""
+  );
+} catch {}
+renderViewDOM(restoreView);
       renderBalancesAndProfile();
       renderHomeTopGames();
       renderAllGamesCatalog();
