@@ -5396,25 +5396,29 @@ $("browseGuestBtn").addEventListener("click", () => {
         }
 
         const { data, error } = await sb
-  .from("support_ticket_messages")
-  .insert({
-    ticket_id: ticket.id,
-    user_id: state.user.uid,
-    sender_role: "customer",
-    sender_id: state.user.uid,
-    message
-  })
-  .select("*")
-  .single();
+          .from("support_tickets")
+          .insert({
+            user_id: state.user.uid,
+            category,
+            subject,
+            description,
+            screenshot_path,
+            status: "open"
+          })
+          .select("*")
+          .single();
 
         if (error) throw error;
 
-        state.supportTickets.unshift(data);
-state.selectedSupportTicketId = data.id;
-e.target.reset();
+        if (!state.supportTickets.some(x => x.id === data.id)) {
+          state.supportTickets.unshift(data);
+        }
 
-await renderSupportTickets();
-showToast("Ticket #" + data.ticket_number + " " + t("ticketSent"));
+        state.selectedSupportTicketId = data.id;
+        e.target.reset();
+
+        await renderSupportTickets();
+        showToast("Ticket #" + data.ticket_number + " " + t("ticketSent"));
 
       } catch (err) {
         showToast(err.message || "Ticket တင်မရပါ။", true);
