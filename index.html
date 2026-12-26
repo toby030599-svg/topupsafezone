@@ -3964,6 +3964,7 @@ renderViewDOM(restoreView);
 function enterGuestStoreShell() {
   // Guest has no authenticated customer account
   state.user = null;
+  state.favoritePackageIds = new Set();
   state.profile = {
     uid: "",
     displayName: "Guest",
