@@ -4221,519 +4221,747 @@ html.light-theme td {
       if (r.error) throw r.error;
       state.alerts = (n.data || []).map(x => ({ id: x.id, title: x.title, body: x.message, createdAt: x.created_at ? new Date(x.created_at).getTime() : Date.now() }));
       state.readAlertIds = (r.data || []).map(x => x.notification_id);
-      renderNotiPage(); updateAlertBadge();
+      renderNotiPage();
+    }
+
+    async function loadSupportTickets(uid) {
+      const [tRes, mRes] = await Promise.all([
+        sb.from("support_tickets").select("id,ticket_number,category,subject,description,screenshot_path,status,created_at,updated_at").eq("user_id", uid).order("updated_at", { ascending: false }).limit(50),
+        sb.from("support_ticket_messages").select("id,ticket_id,sender_role,message,created_at").order("created_at", { ascending: true }).limit(500)
+      ]);
+      if (tRes.error) throw tRes.error;
+      if (mRes.error) throw mRes.error;
+      state.supportTickets = tRes.data || [];
+      state.supportTicketMessages = mRes.data || [];
+      renderSupportTickets();
     }
 
     async function attachUserSubs(uid) {
-      const [w, o, d, c, ar, wt, st, stm] = await Promise.all([
-        sb.from("wallets").select("balance").eq("user_id", uid).maybeSingle(),
-        sb.from("orders").select("id,game,package_name,player_id,server_id,quantity,total_price,status,admin_note,created_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(100),
+      detachUserSubs();
+      const [p, d, o, c, wt] = await Promise.all([
+        sb.from("profiles").select("id,name,email,role,status,password_set").eq("id", uid).maybeSingle(),
         sb.from("deposits").select("id,amount,payment_method,transaction_id,slip_path,status,admin_note,created_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(100),
+        sb.from("orders").select("id,game,package_name,player_id,server_id,quantity,total_price,ign,status,admin_note,created_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(100),
         sb.from("chat_messages").select("id,sender,message,created_at").eq("user_id", uid).order("created_at", { ascending: true }).limit(200),
-        sb.from("account_requests").select("id,user_id,user_name,type,detail,status,admin_note,updated_at,created_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(50),
-        sb.from("wallet_transactions").select("id,type,amount,balance_after,reference_type,reference_id,note,created_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(100),
-        sb.from("support_tickets").select("id,ticket_number,category,subject,description,screenshot_path,status,created_at,updated_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(50),
-        sb.from("support_ticket_messages").select("id,ticket_id,sender_role,message,created_at").order("created_at", { ascending: true }).limit(500)
+        sb.from("wallet_transactions").select("id,type,amount,balance_after,reference_type,reference_id,note,created_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(100)
       ]);
-      for (const x of [w, o, d, c, ar, wt, st, stm]) { if (x.error) throw x.error; }
-      state.profile.walletBalance = Number(w.data?.balance || 0);
-      state.orders = (o.data || []).map(x => ({ ...x, orderId: x.id, packageName: x.package_name, playerId: x.player_id, serverId: x.server_id, price: x.total_price, createdAt: x.created_at ? new Date(x.created_at).getTime() : Date.now(), reason: x.admin_note }));
-      state.topups = (d.data || []).map(x => ({ ...x, createdAt: x.created_at ? new Date(x.created_at).getTime() : Date.now() }));
-      state.chats = (c.data || []).map(x => ({ id: x.id, sender: x.sender, text: x.message, createdAt: x.created_at ? new Date(x.created_at).getTime() : Date.now() }));
-      state.accountRequests = ar.data || [];
+      if (p.error) throw p.error;
+      if (d.error) throw d.error;
+      if (o.error) throw o.error;
+      if (c.error) throw c.error;
+      if (wt.error) throw wt.error;
+
+      const { data: wallet } = await sb.from("wallets").select("balance").eq("user_id", uid).maybeSingle();
+      if (p.data) {
+        state.profile = { ...state.profile, uid, displayName: p.data.name || state.profile.displayName || "", email: p.data.email || state.user.email, role: p.data.role || "customer", status: p.data.status || "active", walletBalance: Number(wallet?.balance ?? 0) };
+      }
+      state.topups = d.data || [];
+      state.orders = (o.data || []).map(x => ({ ...x, price: Number(x.total_price || 0) }));
+      state.chats = (c.data || []).map(x => ({ id: x.id, sender: x.sender, text: x.message, createdAt: x.created_at }));
       state.walletTransactions = wt.data || [];
-      state.supportTickets = st.data || [];
-      state.supportTicketMessages = (stm.data || []).filter(m => state.supportTickets.some(ticket => ticket.id === m.ticket_id));
-      await loadNotifications(uid);
-      renderBalancesAndProfile(); renderWalletTopupHistoryPage(); renderWalletLedgerHistory(); renderTrackOrdersPage(); renderSupportChatBox(); renderAccountRequests(); renderSupportTickets();
-      if (!state.userUnsubs.length) {
-        let timer;
-        const schedule = () => { clearTimeout(timer); timer = setTimeout(() => attachUserSubs(uid).catch(e => console.error(e)), 350); };
-        const ch = sb.channel(`customer-${uid}`)
-          .on("postgres_changes", { event: "*", schema: "public", table: "wallets", filter: `user_id=eq.${uid}` }, schedule)
-          .on("postgres_changes", { event: "*", schema: "public", table: "orders", filter: `user_id=eq.${uid}` }, schedule)
-          .on("postgres_changes", { event: "*", schema: "public", table: "deposits", filter: `user_id=eq.${uid}` }, schedule)
-          .on("postgres_changes", { event: "*", schema: "public", table: "chat_messages", filter: `user_id=eq.${uid}` }, schedule)
-          .on("postgres_changes", { event: "*", schema: "public", table: "account_requests", filter: `user_id=eq.${uid}` }, schedule)
-          .on("postgres_changes", { event: "*", schema: "public", table: "wallet_transactions", filter: `user_id=eq.${uid}` }, schedule)
-          .on("postgres_changes", { event: "*", schema: "public", table: "support_tickets", filter: `user_id=eq.${uid}` }, schedule)
-          .on("postgres_changes", { event: "*", schema: "public", table: "support_ticket_messages" }, schedule)
-          .on("postgres_changes", { event: "*", schema: "public", table: "notifications" }, schedule)
-          .on("postgres_changes", { event: "UPDATE", schema: "public", table: "profiles", filter: `id=eq.${uid}` }, () => refreshCustomerSession(uid).catch(e => console.error(e)))
-          .subscribe();
-        state.userUnsubs.push(ch);
-      }
-      if (!publicChannels.length) {
-        const ch = sb.channel("customer-public")
-          .on("postgres_changes", { event: "*", schema: "public", table: "store_config" }, () => loadStoreConfig().catch(console.error))
-          .on("postgres_changes", { event: "*", schema: "public", table: "games" }, () => loadCatalog().catch(console.error))
-          .on("postgres_changes", { event: "*", schema: "public", table: "game_packages" }, () => loadCatalog().catch(console.error))
-          .on("postgres_changes", { event: "*", schema: "public", table: "payment_methods" }, () => loadCatalog().catch(console.error))
-          .on("postgres_changes", { event: "*", schema: "public", table: "banners" }, () => loadCatalog().catch(console.error))
-          .on("postgres_changes", { event: "*", schema: "public", table: "giveaway_posts" }, () => loadCatalog().catch(console.error))
-          .subscribe();
-        publicChannels.push(ch);
-      }
-    }
+      renderBalancesAndProfile(); renderWalletTopupHistoryPage(); renderWalletLedgerHistory(); renderTrackOrdersPage(); renderSupportChatBox();
+      await Promise.all([loadNotifications(uid), loadSupportTickets(uid), loadAccountRequests(uid), loadFavoritePackages(uid)]);
 
-    async function refreshCustomerSession(uid) {
-      const { data: profile, error } = await sb.from("profiles").select("id,name,email,role,status,password_set").eq("id", uid).maybeSingle();
-      if (error) throw error;
-      if (profile && profile.role === "customer" && profile.status === "active" && profile.password_set !== false) {
-        state.profile = { ...state.profile, uid: profile.id, displayName: profile.name || state.user?.displayName || "", email: profile.email || state.user?.email || "", status: "active" };
-        enterStoreApp();
-      } else if (profile && profile.status === "banned") {
-        await auth.signOut(); exitToAuthGate(); showToast("Your account is restricted.", true);
-      } else if (profile && profile.status === "active" && profile.password_set === false) {
-        showSetPasswordStep("Admin 2 မှ သင့်အကောင့်ကို Approve လုပ်ပြီးပါပြီ။ Store ထဲဝင်ရန် Password အသစ် သတ်မှတ်ပါ။");
-      }
-    }
-
-    function showAuthStep(step) {
-      $("gateAuthForm").classList.toggle("hidden", step !== "auth");
-      $("authModeTabs").classList.toggle("hidden", step !== "auth");
-      $("gateResetBtn").classList.toggle("hidden", step !== "auth");
-      $("gateOtpForm").classList.toggle("hidden", step !== "otp");
-      $("gateSetPasswordForm").classList.toggle("hidden", step !== "setpw");
-    }
-
-    function showOtpStep(context, email, displayName = "") {
-      state.otpContext = context; state.otpEmail = email; state.otpDisplayName = displayName;
-      $("gateOtpHint").textContent = context === "signup"
-        ? `သင့် Email (${email}) သို့ ပို့လိုက်သော 6-Digit OTP ကုဒ်ကို ထည့်သွင်းပါ။`
-        : `Password ပြန်လည်သတ်မှတ်ရန် ${email} သို့ ပို့လိုက်သော 6-Digit OTP ကုဒ်ကို ထည့်သွင်းပါ။`;
-      $("gateOtpCodeInput").value = "";
-      showAuthStep("otp");
-    }
-
-    function showSetPasswordStep(hintText) {
-      $("gateSetPwHint").textContent = hintText || "Password အသစ် သတ်မှတ်ပြီး အတည်ပြုပါ။";
-      $("gateNewPwInput").value = ""; $("gateConfirmPwInput").value = "";
-      showAuthStep("setpw");
+      const refresh = () => attachUserSubs(uid).catch(console.error);
+      state.userUnsubs = [
+        sb.channel(`cust-w-${uid}`).on("postgres_changes", { event: "*", schema: "public", table: "wallets", filter: `user_id=eq.${uid}` }, refresh).subscribe(),
+        sb.channel(`cust-d-${uid}`).on("postgres_changes", { event: "*", schema: "public", table: "deposits", filter: `user_id=eq.${uid}` }, refresh).subscribe(),
+        sb.channel(`cust-o-${uid}`).on("postgres_changes", { event: "*", schema: "public", table: "orders", filter: `user_id=eq.${uid}` }, refresh).subscribe(),
+        sb.channel(`cust-c-${uid}`).on("postgres_changes", { event: "*", schema: "public", table: "chat_messages", filter: `user_id=eq.${uid}` }, refresh).subscribe(),
+        sb.channel(`cust-wt-${uid}`).on("postgres_changes", { event: "*", schema: "public", table: "wallet_transactions", filter: `user_id=eq.${uid}` }, refresh).subscribe(),
+        sb.channel(`cust-st-${uid}`).on("postgres_changes", { event: "*", schema: "public", table: "support_tickets", filter: `user_id=eq.${uid}` }, () => loadSupportTickets(uid).catch(console.error)).subscribe(),
+        sb.channel(`cust-stm-${uid}`).on("postgres_changes", { event: "*", schema: "public", table: "support_ticket_messages" }, () => loadSupportTickets(uid).catch(console.error)).subscribe(),
+        sb.channel(`cust-ar-${uid}`).on("postgres_changes", { event: "*", schema: "public", table: "account_requests", filter: `user_id=eq.${uid}` }, () => loadAccountRequests(uid).catch(console.error)).subscribe()
+      ];
     }
 
     function applyAuthModeUI(mode) {
-      state.authMode = mode;
-      const isCreate = mode === "create";
-      $("gateNameWrap").classList.toggle("hidden", !isCreate);
-      $("gatePasswordWrap").classList.toggle("hidden", isCreate);
-      $("gatePasswordInput").required = !isCreate;
-      $("modeLoginBtn").className = !isCreate ? "vivid-btn rounded-xl py-2 text-xs font-extrabold" : "rounded-xl py-2 text-xs font-semibold text-slate-300";
-      $("modeCreateBtn").className = isCreate ? "vivid-btn rounded-xl py-2 text-xs font-extrabold" : "rounded-xl py-2 text-xs font-semibold text-slate-300";
-      $("gateAuthSubmitBtn").textContent = isCreate ? t("btnCreateEnter") : t("btnLoginEnter");
-      showAuthStep("auth");
+      state.authMode = mode === "create" ? "create" : "login";
+      const isLogin = state.authMode === "login";
+
+      $("modeLoginBtn").className = isLogin ? "vivid-btn rounded-xl py-2 text-xs font-extrabold" : "rounded-xl py-2 text-xs font-semibold text-slate-300";
+      $("modeCreateBtn").className = !isLogin ? "vivid-btn rounded-xl py-2 text-xs font-extrabold" : "rounded-xl py-2 text-xs font-semibold text-slate-300";
+
+      $("gateAuthForm").classList.remove("hidden");
+      $("gateOtpForm").classList.add("hidden");
+      $("gateSetPasswordForm").classList.add("hidden");
+      $("gateResetBtn").classList.toggle("hidden", !isLogin);
+
+      $("gateNameWrap").classList.toggle("hidden", isLogin);
+      $("gateEmailInput").placeholder = isLogin ? "name@gmail.com" : "name@gmail.com";
+      $("gatePasswordWrap").classList.remove("hidden");
+      $("gatePasswordInput").required = isLogin;
+      $("gateAuthSubmitBtn").textContent = isLogin ? t("btnLoginEnter") : t("btnCreateEnter");
     }
 
-    function enterStoreApp() {
-      $("authGateScreen").classList.add("hidden");
-      $("mainAppShell").classList.remove("hidden");
-      $("mainAppShell").classList.add("flex");
-      const lastView = restoreCustomerView();
-      renderViewDOM(lastView);
-      if (lastView === "view-favorites") renderFavoritePackagesPage();
-      if (lastView === "view-saved-accounts") loadSavedAccounts();
-      try { history.replaceState({ viewId: lastView, depth: state.navStack.length }, ""); } catch {}
+    function showOtpVerificationStep({ context, email, displayName = "", hint }) {
+      state.otpContext = context;
+      state.otpEmail = email;
+      state.otpDisplayName = displayName;
+      $("gateAuthForm").classList.add("hidden");
+      $("gateSetPasswordForm").classList.add("hidden");
+      $("gateOtpForm").classList.remove("hidden");
+      $("gateOtpHint").textContent = hint;
+      $("gateOtpCodeInput").value = "";
+      $("gateOtpCodeInput").focus();
+    }
+
+    function showSetPasswordStep({ email, hint }) {
+      state.otpEmail = email;
+      $("gateAuthForm").classList.add("hidden");
+      $("gateOtpForm").classList.add("hidden");
+      $("gateSetPasswordForm").classList.remove("hidden");
+      $("gateSetPwHint").textContent = hint;
+      $("gateNewPwInput").value = "";
+      $("gateConfirmPwInput").value = "";
+      $("gateNewPwInput").focus();
+    }
+
+    function showAccountApprovalScreen(status = "pending") {
+      const s = String(status || "pending").toLowerCase();
+      if (s === "rejected" || s === "banned") {
+        $("authGateScreen").classList.remove("hidden");
+        $("mainAppShell").classList.add("hidden");
+        $("gateAuthForm").classList.add("hidden");
+        $("gateOtpForm").classList.add("hidden");
+        $("gateSetPasswordForm").classList.remove("hidden");
+        $("gateSetPwHint").textContent = s === "banned"
+          ? "ဤအကောင့်ကို Admin မှ ကန့်သတ်ထားပါသည်။ Support ကို ဆက်သွယ်ပါ။"
+          : "အကောင့်ဖွင့်လျှောက်လွှာ ပယ်ချခံရပါသည်။ Support ကို ဆက်သွယ်ပါ။";
+        $("gateNewPwInput").closest("div").classList.add("hidden");
+        $("gateConfirmPwInput").closest("div").classList.add("hidden");
+        $("gateSetPwSubmitBtn").textContent = "Back to Login";
+        $("gateSetPwSubmitBtn").onclick = async (ev) => {
+          ev.preventDefault();
+          if (auth) await auth.signOut().catch(() => {});
+          exitToAuthGate();
+        };
+        return;
+      }
+
+      $("authGateScreen").classList.remove("hidden");
+      $("mainAppShell").classList.add("hidden");
+      $("gateAuthForm").classList.add("hidden");
+      $("gateOtpForm").classList.add("hidden");
+      $("gateSetPasswordForm").classList.remove("hidden");
+      $("gateSetPwHint").textContent = "အကောင့်ကို Admin 1 မှ အတည်ပြုရန် စောင့်ဆိုင်းနေပါသည်။ အတည်ပြုပြီးမှ Store ထဲ ဝင်နိုင်ပါမည်။";
+      $("gateNewPwInput").closest("div").classList.add("hidden");
+      $("gateConfirmPwInput").closest("div").classList.add("hidden");
+      $("gateSetPwSubmitBtn").textContent = "Check Status / Sign Out";
+      $("gateSetPwSubmitBtn").onclick = async (ev) => {
+        ev.preventDefault();
+        if (state.user && sb) {
+          const { data: p } = await sb.from("profiles").select("status").eq("id", state.user.uid).maybeSingle();
+          const st = String(p?.status || "pending").toLowerCase();
+          if (st === "active") {
+            state.profile.status = "active";
+            await enterStoreShell();
+            return;
+          }
+        }
+        if (auth) await auth.signOut().catch(() => {});
+        exitToAuthGate();
+      };
     }
 
     function exitToAuthGate() {
       detachUserSubs();
       state.user = null;
-      state.profile = { uid: "", displayName: "", email: "", walletBalance: 0, status: "active" };
-      state.orders = []; state.topups = []; state.chats = []; state.walletTransactions = []; state.accountRequests = []; state.supportTickets = []; state.supportTicketMessages = []; state.selectedSupportTicketId = null; state.favoritePackageIds = new Set();
-      state.pendingOrderKey = null;
-      $("mainAppShell").classList.add("hidden"); $("mainAppShell").classList.remove("flex");
+      state.navStack = ["view-home"];
+      state.currentView = "view-home";
+      $("gateNewPwInput").closest("div").classList.remove("hidden");
+      $("gateConfirmPwInput").closest("div").classList.remove("hidden");
+      $("gateSetPwSubmitBtn").textContent = "Save Password & Return to Login";
+      $("gateSetPwSubmitBtn").onclick = null;
+      $("mainAppShell").classList.add("hidden");
       $("authGateScreen").classList.remove("hidden");
-      showAuthStep("auth");
+      applyAuthModeUI("login");
     }
 
-    function showAccountApprovalScreen(status = "pending") {
-      const box = $("authGateScreen");
-      if (box) box.classList.remove("hidden");
-      const app = $("mainAppShell");
-      if (app) { app.classList.add("hidden"); app.classList.remove("flex"); }
-      showToast(status === "pending" ? "Admin 2 အတည်ပြုချက်ကို စောင့်ဆိုင်းနေပါသည်။" : "ဤအကောင့်ကို အသုံးပြုခွင့် ကန့်သတ်ထားပါသည်။", status !== "pending");
+    async function enterStoreShell() {
+      const uid = state.user?.uid;
+      if (!uid) return;
+      state.profile.uid = uid;
+      state.profile.email = state.user.email || state.profile.email;
+
+      $("authGateScreen").classList.add("hidden");
+      $("mainAppShell").classList.remove("hidden");
+      $("mainAppShell").classList.add("flex");
+
+      const targetView = restoreCustomerView();
+      renderViewDOM(targetView);
+
+      try {
+        await loadStoreConfig();
+        await loadCatalog();
+        await attachUserSubs(uid);
+      } catch (err) {
+        console.error(err);
+      }
+
+      renderBalancesAndProfile();
+      renderHomeTopGames();
+      renderAllGamesCatalog();
+      renderWalletTopupHistoryPage();
+      renderTrackOrdersPage();
+      renderGiveawayPage();
+      renderRulesPage();
+      renderSupportAndAlerts();
+      lucide.createIcons();
     }
 
-    // Event bindings
-    $("authLangToggleBtn").addEventListener("click", () => applyLanguage(state.lang === "my" ? "en" : "my"));
-    $("homeLangToggleBtn").addEventListener("click", () => applyLanguage(state.lang === "my" ? "en" : "my"));
-    $("menuLangToggleBtn").addEventListener("click", () => applyLanguage(state.lang === "my" ? "en" : "my"));
-    $("authThemeSwitch").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
-    $("menuThemeSwitch").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
-    $("modeLoginBtn").addEventListener("click", () => applyAuthModeUI("login"));
-    $("modeCreateBtn").addEventListener("click", () => applyAuthModeUI("create"));
+    async function resolveLoginEmail(rawIdentifier) {
+      const val = String(rawIdentifier || "").trim();
+      if (!val) return { ok: false, error: "Email ထည့်ပေးပါ။" };
+      if (val.includes("@")) return { ok: true, email: val.toLowerCase() };
+      return { ok: false, error: "Username login is currently unavailable. Please sign in with your email address." };
+    }
 
-    $("gateAuthForm").addEventListener("submit", async (e) => {
+    async function handleGateAuthSubmit(e) {
       e.preventDefault();
-      if (!auth || !sb) return showToast("Supabase configuration မပြည့်စုံသေးပါ။", true);
-      const rawIdentifier = $("gateEmailInput").value.trim();
-      const password = $("gatePasswordInput").value;
-      const displayName = $("gateNameInput").value.trim();
+      if (!isSupabaseConfigured || !auth) return showToast("Supabase configuration မပြည့်စုံပါ။", true);
+
+      const rawId = $("gateEmailInput").value.trim();
+      const pw = $("gatePasswordInput").value;
+      const name = $("gateNameInput").value.trim();
+
+      if (state.authMode === "create") {
+        if (!rawId.includes("@")) return showToast("မှန်ကန်သော Gmail လိပ်စာ ထည့်ပေးပါ။", true);
+        if (pw.length < 6) return showToast("Password အနည်းဆုံး ၆ လုံး ထည့်ပေးပါ။", true);
+        const btn = $("gateAuthSubmitBtn");
+        btn.disabled = true;
+        try {
+          const { data, error } = await auth.signUp({ email: rawId.toLowerCase(), password: pw, options: { data: { name: name || rawId.split("@")[0], role: "customer" } } });
+          if (error) throw error;
+          if (data?.user) {
+            await sb.from("profiles").upsert({ id: data.user.id, email: rawId.toLowerCase(), name: name || rawId.split("@")[0], role: "customer", status: "pending", password_set: true }, { onConflict: "id" });
+          }
+          showToast("အကောင့်ဖွင့်ပြီးပါပြီ။ Admin 1 အတည်ပြုပြီးမှ ဝင်နိုင်ပါမည်။");
+          showAccountApprovalScreen("pending");
+        } catch (err) {
+          showToast(err.message || "Sign up failed", true);
+        } finally {
+          btn.disabled = false;
+        }
+        return;
+      }
+
+      const resolved = await resolveLoginEmail(rawId);
+      if (!resolved.ok) return showToast(resolved.error, true);
       const btn = $("gateAuthSubmitBtn");
       btn.disabled = true;
       try {
-        if (state.authMode === "create") {
-          if (!rawIdentifier.includes("@")) throw new Error("Email အမှန်ဖြည့်ပါ။");
-          const { error } = await auth.signInWithOtp({ email: rawIdentifier, options: { shouldCreateUser: true, data: { name: displayName || rawIdentifier.split("@")[0] } } });
-          if (error) throw error;
-          showOtpStep("signup", rawIdentifier, displayName || rawIdentifier.split("@")[0]);
-          showToast("6-Digit OTP ကုဒ်ကို Email သို့ ပို့ပြီးပါပြီ။");
-        } else {
-          let email = rawIdentifier;
-          if (!email.includes("@")) {
-            throw new Error("Username login requires a backend RPC (get_email_by_username). Please use your Email address.");
-          }
-          const { error } = await auth.signInWithPassword({ email, password });
-          if (error) throw error;
-        }
-      } catch (err) {
-        showToast(err.message || "Auth error", true);
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    $("gateOtpForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const token = $("gateOtpCodeInput").value.trim();
-      if (token.length !== 6) return showToast("6-Digit OTP ကုဒ်ထည့်ပါ။", true);
-      const btn = $("gateOtpVerifyBtn");
-      btn.disabled = true;
-      try {
-        const { data, error } = await auth.verifyOtp({ email: state.otpEmail, token, type: state.otpContext === "recovery" ? "recovery" : "email" });
+        const { data, error } = await auth.signInWithPassword({ email: resolved.email, password: pw });
         if (error) throw error;
-        if (state.otpContext === "recovery") {
-          showSetPasswordStep("OTP အတည်ပြုပြီးပါပြီ။ Password အသစ် သတ်မှတ်ပါ။");
-        } else {
-          const user = data?.user;
-          if (user) await sb.from("profiles").update({ name: state.otpDisplayName || state.otpEmail.split("@")[0], status: "pending", password_set: false }).eq("id", user.id);
+        state.user = { uid: data.user.id, email: data.user.email, displayName: data.user.user_metadata?.name || data.user.email.split("@")[0] };
+        const { data: prof } = await sb.from("profiles").select("role,status,name,password_set").eq("id", data.user.id).maybeSingle();
+        const role = String(prof?.role || "customer").toLowerCase();
+        const status = String(prof?.status || "pending").toLowerCase();
+        if (role !== "customer") {
           await auth.signOut();
-          showAuthStep("auth");
-          showToast("Email အတည်ပြုပြီးပါပြီ။ Admin 2 မှ Approve လုပ်ပြီးလျှင် Password သတ်မှတ်နိုင်ပါမည်။");
+          return showToast("Customer account မဟုတ်ပါ။", true);
         }
+        if (status !== "active") {
+          showAccountApprovalScreen(status);
+          return;
+        }
+        state.profile.status = "active";
+        state.profile.displayName = prof?.name || state.user.displayName;
+        await enterStoreShell();
+        showToast("Welcome to SafeZone Gaming Store!");
       } catch (err) {
-        showToast(err.message || "OTP verification failed", true);
+        showToast(err.message || "Login failed", true);
       } finally {
         btn.disabled = false;
       }
-    });
+    }
 
-    $("gateOtpResendBtn").addEventListener("click", async () => {
-      if (!state.otpEmail || !auth) return;
-      try {
-        const { error } = state.otpContext === "recovery"
-          ? await auth.resetPasswordForEmail(state.otpEmail)
-          : await auth.signInWithOtp({ email: state.otpEmail, options: { shouldCreateUser: true } });
-        if (error) throw error;
-        showToast("OTP ကုဒ်ကို ပြန်ပို့ပြီးပါပြီ။");
-      } catch (err) {
-        showToast(err.message || "Resend failed", true);
-      }
-    });
-
-    $("gateOtpCancelBtn").addEventListener("click", () => showAuthStep("auth"));
-
-    $("gateSetPasswordForm").addEventListener("submit", async (e) => {
+    async function handleOtpVerifySubmit(e) {
       e.preventDefault();
-      const pw = $("gateNewPwInput").value;
-      const cf = $("gateConfirmPwInput").value;
-      if (pw.length < 6) return showToast("Password သည် အနည်းဆုံး ၆ လုံး ရှိရပါမည်။", true);
-      if (pw !== cf) return showToast("Password နှစ်ခု မတူညီပါ။", true);
-      const btn = $("gateSetPwSubmitBtn");
-      btn.disabled = true;
-      try {
-        const { error } = await auth.updateUser({ password: pw });
-        if (error) throw error;
-        const { data: u } = await auth.getUser();
-        if (u?.user?.id) await sb.from("profiles").update({ password_set: true }).eq("id", u.user.id);
-        await auth.signOut();
-        showAuthStep("auth");
-        showToast("Password သတ်မှတ်ပြီးပါပြီ။ Login ဝင်နိုင်ပါပြီ။");
-      } catch (err) {
-        showToast(err.message || "Password update failed", true);
-      } finally {
-        btn.disabled = false;
-      }
-    });
+      showToast("OTP verification is handled via email link.", true);
+    }
 
-    $("gateResetBtn").addEventListener("click", async () => {
-      const email = $("gateEmailInput").value.trim();
-      if (!email || !email.includes("@")) return showToast("အကောင့် Email အရင်ထည့်ပါ။", true);
-      try {
-        const { error } = await auth.resetPasswordForEmail(email);
-        if (error) throw error;
-        showOtpStep("recovery", email);
-        showToast("Password reset OTP ကို Email သို့ ပို့ပြီးပါပြီ။");
-      } catch (err) {
-        showToast(err.message || "Reset failed", true);
-      }
-    });
+    async function handleSetPasswordSubmit(e) {
+      e.preventDefault();
+      if (!auth) return;
+      const newPw = $("gateNewPwInput").value;
+      const confirmPw = $("gateConfirmPwInput").value;
+      if (newPw.length < 6) return showToast("Password အနည်းဆုံး ၆ လုံး ထည့်ပေးပါ။", true);
+      if (newPw !== confirmPw) return showToast("Password နှစ်ခု မတူညီပါ။", true);
+      const { error } = await auth.updateUser({ password: newPw });
+      if (error) return showToast(error.message, true);
+      showToast("Password ပြောင်းပြီးပါပြီ။");
+      applyAuthModeUI("login");
+    }
 
-    $("cardWalletBtn").addEventListener("click", () => navigateTo("view-topup"));
-    $("cardOrdersBtn").addEventListener("click", () => { renderTrackOrdersPage(); navigateTo("view-orders"); });
-    $("cardGiveawayBtn").addEventListener("click", () => { renderGiveawayPage(); navigateTo("view-giveaway"); });
-    $("cardSupportBtn").addEventListener("click", () => navigateTo("view-support"));
-    $("openNotiPageBtn").addEventListener("click", () => { renderNotiPage(); navigateTo("view-noti"); });
-    $("openMenuPageBtn").addEventListener("click", () => navigateTo("view-menu"));
-    $("viewAllGamesBtn").addEventListener("click", () => { renderAllGamesCatalog(); navigateTo("view-all-games"); });
-    $("gameSearchInput").addEventListener("input", renderAllGamesCatalog);
-    $("clearGameSearchBtn").addEventListener("click", () => { $("gameSearchInput").value = ""; renderAllGamesCatalog(); });
-    document.querySelectorAll(".step-back-btn").forEach(btn => btn.addEventListener("click", stepBackOne));
+    async function handleResetPassword() {
+      const email = ($("gateEmailInput").value || state.profile.email || "").trim().toLowerCase();
+      if (!email || !email.includes("@")) return showToast("Reset link ပို့ရန် Gmail ထည့်ပေးပါ။", true);
+      if (!auth) return;
+      const { error } = await auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
+      if (error) return showToast(error.message, true);
+      showToast("Password reset link ကို Gmail သို့ ပို့ပြီးပါပြီ။");
+    }
 
-    $("stepProceedSummaryBtn").addEventListener("click", openGameStep3Summary);
-    $("qtyMinusBtn").addEventListener("click", () => { state.orderQty = Math.max(1, state.orderQty - 1); renderStepSummary(); });
-    $("qtyPlusBtn").addEventListener("click", () => { state.orderQty = Math.min(20, state.orderQty + 1); renderStepSummary(); });
-    $("savedAccountOrderSelect")?.addEventListener("change", (e) => {
-      const opt = e.target.selectedOptions?.[0];
-      if (!opt || !opt.value) return;
-      $("stepPlayerIdInput").value = opt.dataset.player || "";
-      if (state.selectedServer.needsZone !== false) $("stepZoneIdInput").value = opt.dataset.server || "";
-    });
-    $("stepCheckIgnBtn").addEventListener("click", () => showToast("IGN auto-check endpoint မချိတ်ဆက်ရသေးပါ။ Player ID ကို မှန်ကန်စွာ စစ်ဆေးပါ။"));
-    $("howToFindIdBtn").addEventListener("click", () => openDetailModal({ category: "Help", title: "How to find ID?", bodyHtml: `<p>${escapeHtml(state.lang === "en" ? "Open your game profile to copy your Player ID and Zone/Server ID (shown in parentheses for MLBB)." : "ဂိမ်းထဲရှိ Profile ကိုဖွင့်ပြီး Player ID နှင့် Zone/Server ID ကို ကူးယူထည့်သွင်းပါ။")}</p>`, icon: "help-circle" }));
-    $("stepConfirmToCheckoutBtn").addEventListener("click", openGameStep4Checkout);
-    $("checkoutTopupShortcutBtn").addEventListener("click", () => navigateTo("view-topup"));
-    $("checkoutPayBtn").addEventListener("click", handleCheckoutPayAction);
+    async function handleLogout() {
+      if (auth) await auth.signOut().catch(() => {});
+      exitToAuthGate();
+      showToast("Logged out.");
+    }
 
-    $("topupHistoryShortcutBtn").addEventListener("click", () => { renderWalletTopupHistoryPage(); navigateTo("view-topup-history"); });
-    $("topupHistoryAddMoreBtn").addEventListener("click", () => navigateTo("view-topup"));
-    $("fullTopupForm").addEventListener("submit", handleTopupSubmit);
-    $("fullTopupSlipFile").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      state.slipFile = file;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.slipDataUrl = String(reader.result || "");
-        $("slipPreviewImg").src = state.slipDataUrl;
-        $("slipPreviewImg").classList.remove("hidden");
-        $("slipUploadPrompt").classList.add("hidden");
-      };
-      reader.readAsDataURL(file);
-    });
+    function wireEvents() {
+      $("authLangToggleBtn").addEventListener("click", () => applyLanguage(state.lang === "my" ? "en" : "my"));
+      $("homeLangToggleBtn").addEventListener("click", () => applyLanguage(state.lang === "my" ? "en" : "my"));
+      $("menuLangToggleBtn").addEventListener("click", () => applyLanguage(state.lang === "my" ? "en" : "my"));
 
-    document.querySelectorAll("[data-copy-phone]").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        const phone = btn.dataset.copyPhone || "";
-        if (!phone) return showToast("ကူးယူရန် နံပါတ် မရှိသေးပါ။", true);
-        const ok = await copyTextWithFallback(phone);
-        showToast(ok ? "ဖုန်းနံပါတ် ကူးယူပြီးပါပြီ။" : "ကူးယူမှု မအောင်မြင်ပါ။", !ok);
-      });
-    });
-    document.querySelectorAll("[data-open-qr]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const kind = btn.dataset.openQr;
-        const url = kind === "kpay" ? DEFAULT_IMAGES.kpayQrUrl : DEFAULT_IMAGES.waveQrUrl;
-        $("qrModalTitle").textContent = kind === "kpay" ? "KBZPay QR" : "WavePay QR";
-        if (url) { $("qrModalImg").src = url; $("qrModalImg").classList.remove("hidden"); $("qrModalFallback").classList.add("hidden"); }
-        else { $("qrModalImg").classList.add("hidden"); $("qrModalFallback").classList.remove("hidden"); }
-        $("qrModal").classList.remove("hidden"); $("qrModal").classList.add("flex");
-      });
-    });
-    $("closeQrModalBtn").addEventListener("click", () => { $("qrModal").classList.add("hidden"); $("qrModal").classList.remove("flex"); });
-    $("qrModal").addEventListener("click", (e) => { if (e.target === $("qrModal")) { $("qrModal").classList.add("hidden"); $("qrModal").classList.remove("flex"); } });
+      $("authThemeSwitch").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+      $("menuThemeSwitch").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
 
-    document.querySelectorAll("[data-wallet-history-tab]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.walletHistoryTab;
-        const isTopup = tab === "topup";
-        $("walletHistoryTopupPanel").classList.toggle("hidden", !isTopup);
-        $("walletHistoryLedgerPanel").classList.toggle("hidden", isTopup);
-        $("topupDateFilterWrap").classList.toggle("hidden", !isTopup);
-        document.querySelectorAll("[data-wallet-history-tab]").forEach(b => {
-          const active = b.dataset.walletHistoryTab === tab;
-          b.className = active
-            ? "wallet-history-tab rounded-xl border border-white/30 bg-white px-2 py-2.5 text-xs font-black text-indigo-900"
-            : "wallet-history-tab rounded-xl border border-white/20 bg-black/20 px-2 py-2.5 text-xs font-black text-white";
+      $("modeLoginBtn").addEventListener("click", () => applyAuthModeUI("login"));
+      $("modeCreateBtn").addEventListener("click", () => applyAuthModeUI("create"));
+      $("gateAuthForm").addEventListener("submit", handleGateAuthSubmit);
+      $("gateOtpForm").addEventListener("submit", handleOtpVerifySubmit);
+      $("gateOtpResendBtn").addEventListener("click", () => showToast("OTP resend not required for email links."));
+      $("gateOtpCancelBtn").addEventListener("click", () => applyAuthModeUI("login"));
+      $("gateSetPasswordForm").addEventListener("submit", handleSetPasswordSubmit);
+      $("gateResetBtn").addEventListener("click", handleResetPassword);
+
+      document.querySelectorAll(".step-back-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.blur();
+          stepBackOne();
         });
       });
-    });
-    $("topupDateFilter").addEventListener("change", (e) => { state.topupDateFilter = e.target.value; renderWalletTopupHistoryPage(); });
-    document.querySelectorAll(".topup-filter-pill").forEach(btn => btn.addEventListener("click", () => { state.topupFilter = btn.dataset.topupFilter; renderWalletTopupHistoryPage(); }));
-    document.querySelectorAll(".order-filter-pill").forEach(btn => btn.addEventListener("click", () => { state.orderFilter = btn.dataset.orderFilter; renderTrackOrdersPage(); }));
-    $("orderSearchBtn").addEventListener("click", () => { state.orderSearchQuery = $("orderSearchInput").value; renderTrackOrdersPage(); });
-    $("orderSearchInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); state.orderSearchQuery = $("orderSearchInput").value; renderTrackOrdersPage(); } });
 
-    $("notiTabNewBtn").addEventListener("click", () => { state.notiTab = "new"; renderNotiPage(); });
-    $("notiTabReadBtn").addEventListener("click", () => { state.notiTab = "read"; renderNotiPage(); });
+      $("openNotiPageBtn").addEventListener("click", () => {
+        renderSupportAndAlerts();
+        navigateTo("view-noti");
+      });
+      $("openMenuPageBtn").addEventListener("click", () => navigateTo("view-menu"));
 
-    $("supportChatForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const input = $("supportChatInput");
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = "";
-      const sent = await sendAdminChatMessage(text);
-      if (!sent) input.value = text;
-    });
+      $("cardWalletBtn").addEventListener("click", () => navigateTo("view-topup"));
+      $("cardOrdersBtn").addEventListener("click", () => {
+        renderTrackOrdersPage();
+        navigateTo("view-orders");
+      });
+      $("cardGiveawayBtn").addEventListener("click", () => {
+        renderGiveawayPage();
+        navigateTo("view-giveaway");
+      });
+      $("cardSupportBtn").addEventListener("click", () => {
+        renderSupportAndAlerts();
+        navigateTo("view-support");
+      });
 
-    $("supportTicketForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!state.user || !sb) return showToast("Login ဝင်ပြီးမှ Ticket တင်နိုင်ပါသည်။", true);
-      const btn = $("supportTicketSubmit");
-      btn.disabled = true; btn.textContent = t("ticketSubmitting");
-      let screenshot_path = null;
-      try {
-        const category = $("supportTicketCategory").value.trim();
-        const subject = $("supportTicketSubject").value.trim();
-        const description = $("supportTicketDescription").value.trim();
-        if (!category || !subject || !description) throw new Error("လိုအပ်သော အချက်အလက်များကို ဖြည့်ပါ။");
-        const file = $("supportTicketFile").files?.[0];
-        if (file) {
-          if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) throw new Error("ပုံဖိုင်သာတင်နိုင်ပြီး 5MB ထက်မကျော်ရပါ။");
-          const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-          const path = `${state.user.uid}/${crypto.randomUUID()}.${ext}`;
-          const up = await sb.storage.from("support-attachments").upload(path, file, { contentType: file.type, upsert: false });
-          if (up.error) throw up.error;
-          screenshot_path = path;
+      $("viewAllGamesBtn").addEventListener("click", () => {
+        renderAllGamesCatalog();
+        navigateTo("view-all-games");
+      });
+
+      $("gameSearchInput").addEventListener("input", renderAllGamesCatalog);
+      $("clearGameSearchBtn").addEventListener("click", () => {
+        $("gameSearchInput").value = "";
+        renderAllGamesCatalog();
+      });
+
+      $("stepProceedSummaryBtn").addEventListener("click", openGameStep3Summary);
+      $("qtyMinusBtn").addEventListener("click", () => {
+        state.orderQty = Math.max(1, Number(state.orderQty || 1) - 1);
+        renderStepSummary();
+      });
+      $("qtyPlusBtn").addEventListener("click", () => {
+        state.orderQty = Math.min(20, Number(state.orderQty || 1) + 1);
+        renderStepSummary();
+      });
+
+      $("howToFindIdBtn").addEventListener("click", () => {
+        openDetailModal({
+          category: t("playerInfoStep"),
+          title: t("howToFindId"),
+          bodyHtml:
+            state.lang === "en"
+              ? "<p>• <strong>MLBB:</strong> Tap your avatar in the top-left corner to view User ID and Zone ID (in parentheses).</p><p>• <strong>PUBG Mobile:</strong> Open your profile page to copy your numeric Character ID.</p>"
+              : "<p>• <strong>MLBB:</strong> ဘယ်ဘက်အပေါ်ရှိ Profile ပုံကို နှိပ်ပြီး User ID နှင့် ကွင်းစကွင်းပိတ်ထဲမှ Zone ID ကို ကြည့်ပါ။</p><p>• <strong>PUBG Mobile:</strong> Profile စာမျက်နှာတွင် Character ID နံပါတ်ကို ကြည့်ပါ။</p>",
+          icon: "help-circle"
+        });
+      });
+
+      $("stepCheckIgnBtn").addEventListener("click", async () => {
+        const pid = $("stepPlayerIdInput").value.trim();
+        const zid = $("stepZoneIdInput").value.trim();
+        if (!pid) return showToast(state.lang === "en" ? "Enter Player ID first." : "Player ID အရင်ထည့်ပါ။", true);
+        if (!IGN_ENDPOINT) {
+          $("stepIgnLabel").dataset.checkedIgn = "1";
+          $("stepIgnLabel").dataset.verifiedIgn = "";
+          $("stepIgnLabel").textContent = state.lang === "en" ? "Manual check" : "ကိုယ်တိုင်စစ်ဆေးမည်";
+          return showToast(state.lang === "en" ? "IGN checker is not configured. Continue with ID." : "IGN checker မချိတ်ဆက်ရသေးပါ။ ID ဖြင့် ဆက်သွားနိုင်ပါသည်။");
         }
-        const { error } = await sb.from("support_tickets").insert({ user_id: state.user.uid, category, subject, description, screenshot_path, status: "open" });
-        if (error) {
-          if (screenshot_path) await sb.storage.from("support-attachments").remove([screenshot_path]).catch(() => {});
-          throw error;
-        }
-        $("supportTicketForm").reset();
-        await attachUserSubs(state.user.uid);
-        showToast(t("ticketSent"));
-      } catch (err) {
-        showToast(err.message || "Ticket error", true);
-      } finally {
-        btn.disabled = false; btn.textContent = t("ticketSubmit");
-      }
-    });
+        $("stepIgnLabel").dataset.checkedIgn = "1";
+        $("stepIgnLabel").dataset.verifiedIgn = `${pid}${zid ? ` (${zid})` : ""}`;
+        $("stepIgnLabel").textContent = `${state.game} ID ${pid}`;
+      });
 
-    $("supportTicketList").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-support-ticket]");
-      if (!btn) return;
-      state.selectedSupportTicketId = btn.dataset.supportTicket;
-      renderSupportTickets();
-    });
+      $("savedAccountOrderSelect")?.addEventListener("change", (e) => {
+        const opt = e.target.selectedOptions?.[0];
+        if (!opt || !opt.value) return;
+        $("stepPlayerIdInput").value = opt.dataset.player || "";
+        $("stepZoneIdInput").value = opt.dataset.server || "";
+        $("stepIgnLabel").dataset.checkedIgn = "1";
+        $("stepIgnLabel").dataset.verifiedIgn = opt.textContent.trim();
+        $("stepIgnLabel").textContent = opt.textContent.trim();
+      });
 
-    $("copyTicketNumBtn")?.addEventListener("click", async () => {
-      const num = $("copyTicketNumBtn").dataset.ticketNumber || "";
-      if (!num) return;
-      const ok = await copyTextWithFallback(num);
-      showToast(ok ? `Ticket ID #${num} ကူးယူပြီးပါပြီ။` : "ကူးယူမှု မအောင်မြင်ပါ။", !ok);
-    });
+      $("stepConfirmToCheckoutBtn").addEventListener("click", openGameStep4Checkout);
+      $("checkoutTopupShortcutBtn").addEventListener("click", () => navigateTo("view-topup"));
+      $("checkoutPayBtn").addEventListener("click", handleCheckoutPayAction);
 
-    $("supportTicketReplyForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!state.user || !sb || !state.selectedSupportTicketId) return;
-      const msg = $("supportTicketReply").value.trim();
-      if (!msg) return;
-      const btn = $("supportTicketReplyBtn");
-      btn.disabled = true;
-      try {
-        const { error } = await sb.from("support_ticket_messages").insert({ ticket_id: state.selectedSupportTicketId, sender_id: state.user.uid, sender_role: "customer", message: msg });
-        if (error) throw error;
-        $("supportTicketReply").value = "";
-        await attachUserSubs(state.user.uid);
-        showToast(t("ticketReplySent"));
-      } catch (err) {
-        showToast(err.message || "Reply error", true);
-      } finally {
-        btn.disabled = false;
-      }
-    });
+      document.querySelectorAll("[data-copy-phone]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const phone = btn.dataset.copyPhone || "";
+          if (!phone || phone === "—") return;
+          const ok = await copyTextWithFallback(phone);
+          showToast(ok ? `Copied: ${phone}` : "Copy failed", !ok);
+        });
+      });
 
-    $("accountRequestForm").addEventListener("submit", handleAccountRequestSubmit);
-    $("editNameToggleBtn").addEventListener("click", () => { $("editNameRow").classList.toggle("hidden"); $("editNameInput").value = state.profile.displayName || ""; });
-    $("saveNameBtn").addEventListener("click", async () => {
-      const name = $("editNameInput").value.trim();
-      if (!name || !state.user || !sb) return;
-      const { error } = await sb.from("profiles").update({ name }).eq("id", state.user.uid);
-      if (error) return showToast(error.message, true);
-      state.profile.displayName = name; $("editNameRow").classList.add("hidden"); renderBalancesAndProfile(); showToast("Name updated.");
-    });
-    $("editEmailToggleBtn").addEventListener("click", () => { $("editEmailRow").classList.toggle("hidden"); $("editEmailInput").value = state.profile.email || ""; });
-    $("saveEmailBtn").addEventListener("click", async () => {
-      const email = $("editEmailInput").value.trim();
-      if (!email || !auth) return;
-      const { error } = await auth.updateUser({ email });
-      if (error) return showToast(error.message, true);
-      $("editEmailRow").classList.add("hidden"); showToast("Email change verification sent.");
-    });
-    $("editPasswordToggleBtn").addEventListener("click", () => $("editPasswordRow").classList.toggle("hidden"));
-    $("savePasswordBtn").addEventListener("click", async () => {
-      const password = $("editPasswordInput").value;
-      if (password.length < 6 || !auth) return showToast("Min 6 characters.", true);
-      const { error } = await auth.updateUser({ password });
-      if (error) return showToast(error.message, true);
-      $("editPasswordInput").value = ""; $("editPasswordRow").classList.add("hidden"); showToast("Password updated.");
-    });
-    $("copyUidBtn").addEventListener("click", async () => {
-      const uid = state.user?.uid || state.profile.uid || "";
-      if (!uid) return showToast("UID မရှိသေးပါ။", true);
-      const ok = await copyTextWithFallback(uid);
-      showToast(ok ? "UID ကူးယူပြီးပါပြီ။" : "ကူးယူမှု မအောင်မြင်ပါ။", !ok);
-    });
-    $("accountSendResetBtn").addEventListener("click", async () => {
-      const email = state.user?.email || state.profile.email || "";
-      if (!email || !auth) return;
-      const { error } = await auth.resetPasswordForEmail(email);
-      showToast(error ? error.message : "Password reset link sent.", Boolean(error));
-    });
-
-    $("menuItemAccountBtn").addEventListener("click", () => navigateTo("view-account"));
-    $("menuItemWalletBtn").addEventListener("click", () => navigateTo("view-topup"));
-    $("menuItemTopupHistoryBtn").addEventListener("click", () => { renderWalletTopupHistoryPage(); navigateTo("view-topup-history"); });
-    $("menuItemOrdersBtn").addEventListener("click", () => { renderTrackOrdersPage(); navigateTo("view-orders"); });
-    $("menuItemSupportBtn").addEventListener("click", () => navigateTo("view-support"));
-    $("menuItemAdminChatBtn").addEventListener("click", () => navigateTo("view-chat"));
-    $("menuItemFavoritesBtn").addEventListener("click", () => { renderFavoritePackagesPage(); navigateTo("view-favorites"); });
-    $("menuItemSavedAccountsBtn").addEventListener("click", () => { loadSavedAccounts(); navigateTo("view-saved-accounts"); });
-    $("menuItemRulesBtn").addEventListener("click", () => { renderRulesPage(); navigateTo("view-rules"); });
-    $("savedAccountSaveBtn").addEventListener("click", saveGameAccount);
-    $("menuLogoutBtn").addEventListener("click", async () => { if (auth) await auth.signOut(); exitToAuthGate(); });
-
-    // Banner touch/swipe navigation
-    let _bannerTouchStartX = 0;
-    const _bannerBox = $("wideBannerBox");
-    if (_bannerBox) {
-      _bannerBox.addEventListener("touchstart", (e) => { _bannerTouchStartX = e.changedTouches?.[0]?.clientX || 0; }, { passive: true });
-      _bannerBox.addEventListener("touchend", (e) => {
-        if ((state.bannerSlides || []).length < 2) return;
-        const dx = (e.changedTouches?.[0]?.clientX || 0) - _bannerTouchStartX;
-        if (Math.abs(dx) > 40) {
-          state.bannerIndex = (state.bannerIndex + (dx < 0 ? 1 : -1) + state.bannerSlides.length) % state.bannerSlides.length;
-          renderBannerSlide();
-          startBannerCarousel();
-        }
-      }, { passive: true });
-    }
-
-    // Boot
-    applyTheme(state.theme);
-    applyLanguage(state.lang);
-    updateConnectionLight();
-    window.addEventListener("online", updateConnectionLight);
-    window.addEventListener("offline", updateConnectionLight);
-
-    if (sb && auth) {
-      loadStoreConfig().catch(e => console.error(e));
-      loadCatalog().catch(e => console.error(e));
-      auth.onAuthStateChange(async (_event, session) => {
-        const u = session?.user || null;
-        if (!u) { exitToAuthGate(); return; }
-        state.user = { uid: u.id, email: u.email || "", displayName: u.user_metadata?.name || "" };
-        try {
-          const { data: profile, error } = await sb.from("profiles").select("id,name,email,role,status,password_set").eq("id", u.id).maybeSingle();
-          if (error) throw error;
-          if (!profile || profile.role !== "customer") return;
-          if (profile.status === "banned") { await auth.signOut(); exitToAuthGate(); showToast("Account is restricted.", true); return; }
-          if (profile.status === "pending") { showAccountApprovalScreen("pending"); attachUserSubs(u.id).catch(console.error); return; }
-          if (profile.password_set === false) { showSetPasswordStep("Admin 2 မှ သင့်အကောင့်ကို Approve လုပ်ပြီးပါပြီ။ Password အသစ် သတ်မှတ်ပါ။"); return; }
-          state.profile = { ...state.profile, uid: profile.id, displayName: profile.name || u.user_metadata?.name || "", email: profile.email || u.email || "", status: "active" };
-          await loadFavoritePackages(u.id);
-          await attachUserSubs(u.id);
-          enterStoreApp();
-        } catch (err) {
-          console.error(err);
-          showToast(err.message || "Session load error", true);
+      document.querySelectorAll("[data-open-qr]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const which = btn.dataset.openQr;
+          const qrUrl = which === "kpay" ? DEFAULT_IMAGES.kpayQrUrl : DEFAULT_IMAGES.waveQrUrl;
+          $("qrModalTitle").textContent = which === "kpay" ? "KBZPay QR Code" : "WavePay QR Code";
+          if (qrUrl) {
+            $("qrModalImg").src = qrUrl;
+            $("qrModalImg").classList.remove("hidden");
+            $("qrModalFallback").classList.add("hidden");
+          } else {
+            $("qrModalImg").classList.add("hidden");
+            $("qrModalFallback").classList.remove("hidden");
+          }
+          $("qrModal").classList.remove("hidden");
+          $("qrModal").classList.add("flex");
+        });
+      });
+      $("closeQrModalBtn").addEventListener("click", () => {
+        $("qrModal").classList.add("hidden");
+        $("qrModal").classList.remove("flex");
+      });
+      $("qrModal").addEventListener("click", (e) => {
+        if (e.target === $("qrModal")) {
+          $("qrModal").classList.add("hidden");
+          $("qrModal").classList.remove("flex");
         }
       });
+
+      $("fullTopupSlipFile").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) {
+          state.slipFile = null;
+          state.slipDataUrl = "";
+          $("slipPreviewImg").src = "";
+          $("slipPreviewImg").classList.add("hidden");
+          $("slipUploadPrompt").classList.remove("hidden");
+          return;
+        }
+        if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) {
+          e.target.value = "";
+          state.slipFile = null;
+          state.slipDataUrl = "";
+          return showToast("ပုံဖိုင်သာတင်နိုင်ပြီး 5MB ထက်မကျော်ရပါ။", true);
+        }
+        state.slipFile = file;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.slipDataUrl = String(reader.result || "");
+          $("slipPreviewImg").src = state.slipDataUrl;
+          $("slipPreviewImg").classList.remove("hidden");
+          $("slipUploadPrompt").classList.add("hidden");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      $("fullTopupForm").addEventListener("submit", handleTopupSubmit);
+      $("topupHistoryShortcutBtn").addEventListener("click", () => {
+        renderWalletTopupHistoryPage();
+        navigateTo("view-topup-history");
+      });
+      $("topupHistoryAddMoreBtn").addEventListener("click", () => navigateTo("view-topup"));
+
+      document.querySelectorAll(".wallet-history-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tab = btn.dataset.walletHistoryTab;
+          const isLedger = tab === "ledger";
+          document.querySelectorAll(".wallet-history-tab").forEach(el => {
+            const active = el.dataset.walletHistoryTab === tab;
+            el.className = active
+              ? "wallet-history-tab rounded-xl border border-white/30 bg-white px-2 py-2.5 text-xs font-black text-indigo-900"
+              : "wallet-history-tab rounded-xl border border-white/20 bg-black/20 px-2 py-2.5 text-xs font-black text-white";
+          });
+          $("walletHistoryTopupPanel")?.classList.toggle("hidden", isLedger);
+          $("walletHistoryLedgerPanel")?.classList.toggle("hidden", !isLedger);
+          $("topupDateFilterWrap")?.classList.toggle("hidden", isLedger);
+          if (isLedger) renderWalletLedgerHistory();
+          else renderWalletTopupHistoryPage();
+        });
+      });
+
+      document.querySelectorAll(".topup-filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.topupFilter = btn.dataset.topupFilter || "all";
+          renderWalletTopupHistoryPage();
+        });
+      });
+      $("topupDateFilter").addEventListener("change", (e) => {
+        state.topupDateFilter = e.target.value || "all";
+        renderWalletTopupHistoryPage();
+      });
+
+      document.querySelectorAll(".order-filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.orderFilter = btn.dataset.orderFilter || "all";
+          renderTrackOrdersPage();
+        });
+      });
+      $("orderSearchBtn").addEventListener("click", () => {
+        state.orderSearchQuery = $("orderSearchInput").value || "";
+        renderTrackOrdersPage();
+      });
+      $("orderSearchInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          state.orderSearchQuery = $("orderSearchInput").value || "";
+          renderTrackOrdersPage();
+        }
+      });
+
+      $("notiTabNewBtn").addEventListener("click", () => {
+        state.notiTab = "new";
+        renderNotiPage();
+      });
+      $("notiTabReadBtn").addEventListener("click", () => {
+        state.notiTab = "read";
+        renderNotiPage();
+      });
+
+      $("supportChatForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const text = $("supportChatInput").value.trim();
+        if (!text) return;
+        const ok = await sendAdminChatMessage(text);
+        if (ok) $("supportChatInput").value = "";
+      });
+
+      $("supportTicketForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!state.user || !sb) return showToast("Login ဝင်ပြီးမှ Ticket တင်နိုင်ပါသည်။", true);
+        const category = $("supportTicketCategory").value;
+        const subject = $("supportTicketSubject").value.trim();
+        const description = $("supportTicketDescription").value.trim();
+        const file = $("supportTicketFile").files?.[0];
+        if (!category || !subject || !description) return showToast("အချက်အလက်အားလုံး ဖြည့်ပါ။", true);
+
+        const btn = $("supportTicketSubmit");
+        btn.disabled = true;
+        btn.textContent = t("ticketSubmitting");
+        let screenshotPath = null;
+        try {
+          if (file) {
+            if (!["image/jpeg","image/png","image/webp"].includes(file.type)) throw new Error("JPG, PNG, WEBP ပုံသာ တင်နိုင်ပါသည်။");
+            if (file.size > 5 * 1024 * 1024) throw new Error("ပုံအရွယ်အစား 5MB ထက် မကျော်ရပါ။");
+            const ext = file.name.split(".").pop().toLowerCase() || "png";
+            screenshotPath = `${state.user.uid}/${crypto.randomUUID()}.${ext}`;
+            const up = await sb.storage.from("support-attachments").upload(screenshotPath, file);
+            if (up.error) throw up.error;
+          }
+          const { data: created, error } = await sb.from("support_tickets").insert({
+            user_id: state.user.uid, category, subject, description, screenshot_path: screenshotPath
+          }).select("id").single();
+          if (error) {
+            if (screenshotPath) await sb.storage.from("support-attachments").remove([screenshotPath]).catch(() => {});
+            throw error;
+          }
+          state.selectedSupportTicketId = created.id;
+          $("supportTicketForm").reset();
+          await loadSupportTickets(state.user.uid);
+          showToast(t("ticketSent"));
+        } catch (err) {
+          showToast(err.message || "Ticket error", true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = t("ticketSubmit");
+        }
+      });
+
+      $("supportTicketList")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-support-ticket]");
+        if (!btn) return;
+        state.selectedSupportTicketId = btn.dataset.supportTicket;
+        renderSupportTickets();
+      });
+
+      $("copyTicketNumBtn")?.addEventListener("click", async () => {
+        const ticketNum = $("copyTicketNumBtn").dataset.ticketNumber || "";
+        if (!ticketNum) return;
+        const ok = await copyTextWithFallback(ticketNum);
+        showToast(ok ? `Ticket ID Copied: #${ticketNum}` : "Copy failed", !ok);
+      });
+
+      $("supportTicketReplyForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!state.selectedSupportTicketId || !state.user || !sb) return;
+        const message = $("supportTicketReply").value.trim();
+        if (!message) return;
+        const btn = $("supportTicketReplyBtn");
+        btn.disabled = true;
+        try {
+          const { error } = await sb.from("support_ticket_messages").insert({
+            ticket_id: state.selectedSupportTicketId, sender_id: state.user.uid, sender_role: "customer", message
+          });
+          if (error) throw error;
+          $("supportTicketReply").value = "";
+          await loadSupportTickets(state.user.uid);
+          showToast(t("ticketReplySent"));
+        } catch (err) {
+          showToast(err.message || "Reply error", true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      $("editNameToggleBtn").addEventListener("click", () => {
+        $("editNameRow").classList.toggle("hidden");
+        $("editNameInput").value = state.profile.displayName || state.user?.displayName || "";
+      });
+      $("saveNameBtn").addEventListener("click", async () => {
+        const newName = $("editNameInput").value.trim();
+        if (!newName || !state.user || !sb) return;
+        const { error } = await sb.from("profiles").update({ name: newName }).eq("id", state.user.uid);
+        if (error) return showToast(error.message, true);
+        state.profile.displayName = newName;
+        renderBalancesAndProfile();
+        $("editNameRow").classList.add("hidden");
+        showToast("Name updated.");
+      });
+
+      $("editEmailToggleBtn").addEventListener("click", () => {
+        $("editEmailRow").classList.toggle("hidden");
+        $("editEmailInput").value = state.profile.email || state.user?.email || "";
+      });
+      $("saveEmailBtn").addEventListener("click", async () => {
+        const newEmail = $("editEmailInput").value.trim().toLowerCase();
+        if (!newEmail || !newEmail.includes("@") || !auth) return showToast("Valid Gmail ထည့်ပါ။", true);
+        const { error } = await auth.updateUser({ email: newEmail });
+        if (error) return showToast(error.message, true);
+        $("editEmailRow").classList.add("hidden");
+        showToast("Verification link sent to new Gmail.");
+      });
+
+      $("editPasswordToggleBtn").addEventListener("click", () => {
+        $("editPasswordRow").classList.toggle("hidden");
+        $("editPasswordInput").value = "";
+      });
+      $("savePasswordBtn").addEventListener("click", async () => {
+        const newPw = $("editPasswordInput").value;
+        if (!newPw || newPw.length < 6 || !auth) return showToast("Password အနည်းဆုံး ၆ လုံး ထည့်ပါ။", true);
+        const { error } = await auth.updateUser({ password: newPw });
+        if (error) return showToast(error.message, true);
+        $("editPasswordRow").classList.add("hidden");
+        showToast("Password updated.");
+      });
+
+      $("copyUidBtn").addEventListener("click", async () => {
+        const uid = $("accountDetailUid").textContent || "";
+        if (!uid) return;
+        const ok = await copyTextWithFallback(uid);
+        showToast(ok ? "UID copied." : "Copy failed", !ok);
+      });
+      $("accountSendResetBtn").addEventListener("click", handleResetPassword);
+      $("accountRequestForm").addEventListener("submit", handleAccountRequestSubmit);
+
+      $("menuItemAccountBtn").addEventListener("click", () => {
+        renderBalancesAndProfile();
+        loadAccountRequests().catch(() => {});
+        navigateTo("view-account");
+      });
+      $("menuItemWalletBtn").addEventListener("click", () => navigateTo("view-topup"));
+      $("menuItemTopupHistoryBtn").addEventListener("click", () => {
+        renderWalletTopupHistoryPage();
+        navigateTo("view-topup-history");
+      });
+      $("menuItemOrdersBtn").addEventListener("click", () => {
+        renderTrackOrdersPage();
+        navigateTo("view-orders");
+      });
+      $("menuItemSupportBtn").addEventListener("click", () => {
+        renderSupportAndAlerts();
+        navigateTo("view-support");
+      });
+      $("menuItemAdminChatBtn").addEventListener("click", () => {
+        renderSupportChatBox();
+        navigateTo("view-chat");
+      });
+      $("menuItemFavoritesBtn").addEventListener("click", () => {
+        renderFavoritePackagesPage();
+        navigateTo("view-favorites");
+      });
+      $("menuItemSavedAccountsBtn").addEventListener("click", () => {
+        loadSavedAccounts();
+        navigateTo("view-saved-accounts");
+      });
+      $("savedAccountSaveBtn").addEventListener("click", saveGameAccount);
+      $("menuItemRulesBtn").addEventListener("click", () => {
+        renderRulesPage();
+        navigateTo("view-rules");
+      });
+      $("menuLogoutBtn").addEventListener("click", handleLogout);
+
+      window.addEventListener("online", updateConnectionLight);
+      window.addEventListener("offline", updateConnectionLight);
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn && typeof conn.addEventListener === "function") {
+        conn.addEventListener("change", updateConnectionLight);
+      }
     }
-    lucide.createIcons();
+
+    async function boot() {
+      $("copyrightYear").textContent = String(new Date().getFullYear());
+      applyImgSlot($("authLogoImg"), $("authLogoFallback"), DEFAULT_IMAGES.logoUrl);
+      applyImgSlot($("topLogoImg"), $("topLogoFallback"), DEFAULT_IMAGES.logoUrl);
+      applyImgSlot($("waveLogoImg"), $("waveLogoPlaceholder"), DEFAULT_IMAGES.waveLogoUrl);
+      applyImgSlot($("kpayLogoImg"), $("kpayLogoPlaceholder"), DEFAULT_IMAGES.kpayLogoUrl);
+
+      updateConnectionLight();
+      wireEvents();
+      applyLanguage(state.lang);
+
+      if (!isSupabaseConfigured || !auth) {
+        applyAuthModeUI("login");
+        return;
+      }
+
+      const { data: { session } } = await auth.getSession();
+      if (!session?.user) {
+        exitToAuthGate();
+        return;
+      }
+      state.user = { uid: session.user.id, email: session.user.email, displayName: session.user.user_metadata?.name || session.user.email.split("@")[0] };
+      const { data: prof } = await sb.from("profiles").select("role,status,name,password_set").eq("id", session.user.id).maybeSingle();
+      const role = String(prof?.role || "customer").toLowerCase();
+      const status = String(prof?.status || "pending").toLowerCase();
+      if (role !== "customer") {
+        await auth.signOut();
+        exitToAuthGate();
+        return;
+      }
+      if (status !== "active") {
+        showAccountApprovalScreen(status);
+        return;
+      }
+      state.profile.status = "active";
+      state.profile.displayName = prof?.name || state.user.displayName;
+      await enterStoreShell();
+    }
+
+    boot();
   </script>
 </body>
 </html>
